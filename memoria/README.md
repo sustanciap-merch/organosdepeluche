@@ -23,6 +23,13 @@ Registro de decisiones para que cualquier persona (o sesión de Claude) entienda
 - Foto de la chica: **textura original**, solo color mejorado (se tomó el tono de cada tela de la versión de ChatGPT). En celular se usa una versión ampliada a los lados para que el corazón y el cerebro no se corten; el centro es la foto original.
 - Rechazado por Paula: que ChatGPT redibuje la felpa; retocar color sin avisar.
 
+## Inicio de la tienda única (`sitio/inicio-opciones.html`)
+Tres propuestas para el inicio de Sustancia P Merch (el hero actual habla solo de órganos). Se comparan con `?op=a|b|c`; se rearma con `python3 inicio/build_inicio.py` desde `sitio/`.
+- **A · Dos colecciones:** pantalla dividida, órganos (azul, «Para regalar») y pijamas (morado, «Para la guardia»), título «Para quienes viven la medicina».
+- **B · Cinemático:** fondo azul noche, título «Vístete y abraza tu vocación», productos flotando alrededor; al deslizar salen volando y aparece «Para regalar. Para la guardia.»
+- **C · Vitrina:** fondo claro, «Sustancia P Merch» gigante y una vitrina de productos que se mueve sola.
+Pendiente: que Paula elija (o combine).
+
 ## Pendientes y dudas para Paula
 - Fotos reales de los pijamas.
 - La landing de pijamas decía «tallas XS–XXL» en un texto, pero solo vendía S, M, L y XL. Se dejó S–XL.
