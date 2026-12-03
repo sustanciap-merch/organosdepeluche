@@ -1,5 +1,5 @@
 # Arma prueba-cinematica.html a partir de index.html.
-# Uso, desde la carpeta organosdepeluche:  python3 prueba/build.py
+# Uso, desde la carpeta sitio:  python3 prueba/build.py
 import os
 import re
 s=open('index.html',encoding='utf-8',newline='').read().replace('\r\n','\n')

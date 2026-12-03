@@ -1,0 +1,32 @@
+# Sustancia P Merch — tienda única
+
+Tienda en línea de Sustancia P: órganos de peluche y pijamas en un solo catálogo, un solo carrito y un solo pago.
+Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué cambia para la clienta, no cómo funciona por dentro.
+
+## Carpetas
+- `sitio/` → lo que se publica. `index.html` es toda la tienda (HTML, CSS y JS en un archivo). Fotos en `sitio/fotos/`.
+- `sitio/prueba/` y `sitio/prueba-cinematica.html` → prueba del hero animado (GSAP). Se rearma con `python3 prueba/build.py` desde `sitio/`. Sin Tag Manager, sin cobros, sin indexar.
+- `memoria/` → decisiones, historia y material (fotos de ChatGPT, comparaciones). No se publica. Lee `memoria/README.md` antes de cambiar diseño, imágenes o precios.
+
+## Publicación (importante)
+- Hoy la tienda en vivo sale de la rama `main` por GitHub Pages en organosdepeluche.sustanciap.com. **Subir a `main` = publicar al instante.** Nunca subir a `main` sin un sí explícito de Paula.
+- La tienda unificada vive en la rama `tienda-merch` y se publicará en Vercel (carpeta raíz del proyecto: `sitio`) en merch.sustanciap.com.
+- El dominio sustanciap.com se administra en **Wix** (registros DNS). Los cambios en Wix los hace Paula; tú le dices exactamente qué poner.
+- Plan de migración sin caídas: ver `memoria/README.md` → «Migración».
+
+## Cobros y pedidos (no romper)
+- Wompi: llave pública de producción en `index.html`; la firma de integridad la hace un Worker de Cloudflare (`wompi-firma…workers.dev`, acepta cualquier dominio). El monto sale de `sum(false)`.
+- Pedidos (Wompi y contraentrega): webhook de n8n `…/webhook/wompifirmaparaorganosdepeluchepedidos`, campo `productos` con nombre, talla/color y cantidad.
+- Contraentrega: +$5.000.
+- Tag Manager GTM-WN76HX43 solo en `index.html` (eventos `add_to_cart`, `initiate_checkout`).
+- Para probar compras usa `prueba-cinematica.html` (cobros desactivados). No hagas pedidos reales ni envíes datos al webhook sin permiso.
+
+## Precios (fuente de verdad: el código, sección «Precios» de `index.html`)
+- Órganos de peluche: 2 por $125.000; uno suelto a su precio. Envío gratis.
+- Pijamas: camiseta $45.000, pantalón $70.000; camiseta + pantalón = $99.900 con envío. Prendas sueltas sin combo ni órganos: envío $10.000.
+- Variantes (color de iris, talla) = renglones distintos en el carrito.
+
+## Reglas de trabajo
+- Las imágenes deben verse como el producto real. ChatGPT puede limpiar fondos o ampliar bordes, pero no redibujar la felpa ni cambiar formas. Siempre mostrar antes/después.
+- Cambios de CSS: Paula puede pedir su «revisor anti IA» (tokens `var(--…)`, nada fuera de alcance, sin tocar contenido no pedido).
+- Probar en computador y celular (390×844 y 375×667) antes de entregar.

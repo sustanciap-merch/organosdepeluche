@@ -5,7 +5,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="fotos/favicon.png">
   <link rel="shortcut icon" type="image/png" href="fotos/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Órganos de Peluche · Sustancia P</title>
+<title>Prueba cinemática · Órganos de Peluche</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -458,6 +458,12 @@ h1 .c-navy{color:var(--navy);}
 .cat-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--border);}
 
 .cat-label h2{font-size:clamp(22px,2.5vw,32px);font-weight:900;letter-spacing:-0.5px;}
+/* ── PESTAÑAS DEL CATÁLOGO (tienda única) ── */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.filt{font-family:var(--font);font-size:13px;font-weight:800;padding:8px 16px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;transition:all .18s;}
+.filt:hover{border-color:var(--navy);color:var(--navy);}
+.filt.on{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.pcard-vis .pij-vis{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
 
 
 
@@ -1577,25 +1583,16 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 }
 
 </style>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WN76HX43');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="prueba/cine.css?v=1796307027">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WN76HX43"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <!-- TOP BAR eliminado — integrado al hero -->
 
 <!-- TOP BAR -->
 <div class="top-bar">
-  🚚 Envío gratis para toda Colombia —
+  🚚 Envío gratis en órganos de peluche y pijamas completas —
   <a href="#catalogo">Ver colección →</a>
 </div>
 
@@ -1603,7 +1600,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>
   <a class="logo" href="#">
     <img src="fotos/logo.jpg" alt="Sustancia P" style="height:44px;width:auto;object-fit:contain;flex-shrink:0;">
-    <div class="logo-name">Órganos de Peluche<small>por Sustancia P</small></div>
+    <div class="logo-name">Sustancia P Merch<small>Órganos de peluche · Pijamas</small></div>
   </a>
   <div class="nav-row">
     <a href="#catalogo">Catálogo</a>
@@ -1617,17 +1614,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-
-  <div class="hero-left">
+<!-- PORTADA CINEMÁTICA -->
+<section class="cine cine-full ch">
+  <div class="ch-night"></div>
+  <div class="fl f1" aria-hidden="true"><div class="fl-m"><img class="i-corazon-ia" src="prueba/img/corazon-ia.avif" alt=""></div></div><div class="fl f2" aria-hidden="true"><div class="fl-m"><img class="i-utero-ia" src="prueba/img/utero-ia.avif" alt=""></div></div><div class="fl f3" aria-hidden="true"><div class="fl-m"><img class="i-pulmones-ia" src="prueba/img/pulmones-ia.avif" alt=""></div></div>
+  <div class="ch-frame"><div class="ch-plate"></div><div class="ch-who"><img src="prueba/img/chica-color.avif" alt="Mujer abrazando un corazón y un cerebro de peluche"></div></div>
+  <div class="fl f4" aria-hidden="true"><div class="fl-m"><img class="i-ojo-ia" src="prueba/img/ojo-ia.avif" alt=""></div></div><div class="fl f5" aria-hidden="true"><div class="fl-m"><img class="i-higado-ia" src="prueba/img/higado-ia.avif" alt=""></div></div><div class="fl f6" aria-hidden="true"><div class="fl-m"><img class="i-cerebro-ia" src="prueba/img/cerebro-ia.avif" alt=""></div></div>
+  <div class="ch-copy">
     <div class="section-tag"><span class="section-tag-dot"></span> Colección 2026 · Anatomía</div>
-    <h1>El regalo que<br>ningún <span class="c-blue">médico</span><br>esperaba</h1>
-    <p class="hero-desc">Órganos de peluche con rigor científico y ternura máxima. Relleno hipoalergénico y bordados a detalle. Para médicos, enfermeras, odontólogos, estudiantes de ciencias de la salud y cualquier curioso del cuerpo humano.</p>
-    <div class="hero-btns">
-      <a href="#catalogo" class="btn btn-green">Ver todos los órganos →</a>
-      <a href="#testimonios" class="btn btn-outline" style="background:transparent;border-color:var(--border);color:var(--text);">Ver reseñas ★ 4.7</a>
-    </div>
+    <h1><span>El regalo que</span><span>ningún médico</span><span>esperaba</span></h1>
+    <p>Órganos de peluche con rigor científico y ternura máxima. Relleno hipoalergénico y bordados a detalle. Para médicos, enfermeras, odontólogos, estudiantes de ciencias de la salud y cualquier curioso del cuerpo humano.</p>
+    <div class="ch-btns"><a href="#catalogo" class="btn btn-green">Ver todos los órganos →</a><a href="#testimonios" class="btn ghost">Ver reseñas ★ 4.7</a></div>
     <div class="hero-metrics">
       <div class="metric"><div class="metric-val">3.200+</div><div class="metric-label">Enviados</div></div>
       <div class="metric"><div class="metric-val">4.7 ★</div><div class="metric-label">Calificación</div></div>
@@ -1635,19 +1632,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="metric"><div class="metric-val">12</div><div class="metric-label">Modelos</div></div>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hgallery">
-      <div class="hgal-main">
-        <img id="hgalImg" src="fotos/chica_hero.jpg" alt="Órganos de Peluche">
-        <div class="hgal-overlay"></div>
-      </div>
-      <div class="hgal-thumbs">
-        <button class="hgal-thumb hgal-thumb-on" data-src="fotos/chica_hero.jpg"><img src="fotos/chica_hero.jpg" alt=""></button>
-        <button class="hgal-thumb" data-src="fotos/aleja.jpg"><img src="fotos/aleja.jpg" alt=""></button>
-        <button class="hgal-thumb" data-src="fotos/cama.jpg"><img src="fotos/cama.jpg" alt=""></button>
-      </div>
-    </div>
-  </div>
+  <div class="ch-line">Rigor científico.<br>Ternura máxima.</div>
 </section>
 
 <!-- TRUST BAR -->
@@ -1709,7 +1694,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cat-hdr">
     <div class="cat-label">
       <div style="display:inline-flex;align-items:center;gap:8px;background:var(--blue-pale);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:6px 14px;border-radius:60px;margin-bottom:12px;"><span style="width:7px;height:7px;background:var(--navy);border-radius:50%;display:inline-block;"></span>Colección completa</div>
-      <h2 style="font-size:clamp(22px,2.5vw,32px);font-weight:900;line-height:1.1;letter-spacing:-0.5px;">Elige tu órgano favorito</h2>
+      <h2 id="catTitle" style="font-size:clamp(22px,2.5vw,32px);font-weight:900;line-height:1.1;letter-spacing:-0.5px;">Elige tu favorito</h2>
+      <div class="cat-tabs" role="tablist" aria-label="Productos"><button class="filt on" role="tab" aria-selected="true" data-cat="todo" onclick="doFilter('todo',this)">Todo</button><button class="filt" role="tab" aria-selected="false" data-cat="organos" onclick="doFilter('organos',this)">Órganos de peluche</button><button class="filt" role="tab" aria-selected="false" data-cat="pijamas" onclick="doFilter('pijamas',this)">Pijamas</button></div>
 
     </div>
     
@@ -1756,7 +1742,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>Apto mayores de 3 años</li>
       </ul>
       <div id="mVariantes" style="display:none;margin-bottom:12px;">
-        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Color de iris</div>
+        <div id="mVarLabel" style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Color de iris</div>
         <div id="mVariantesBtns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
       </div>
       <div class="price-row">
@@ -1820,7 +1806,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="cp-sum-val cp-sum-green" id="cpEnvio">Gratis 🎉</span>
     </div>
     <div class="cp-summary-row" id="cpPromoRow" style="display:none">
-      <span>Descuento promo 2×</span>
+      <span>Descuento promo</span>
       <span class="cp-sum-val cp-sum-green" id="cpDescuento"></span>
     </div>
     <div class="cp-summary-row total">
@@ -2004,7 +1990,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="footer-name">Órganos de Peluche</div>
+      <div class="footer-name">Sustancia P Merch</div>
       <div class="footer-tag">El regalo definitivo para el mundo médico. Hecho con amor en Barranquilla, Colombia.</div>
     </div>
     <div class="footer-cols">
@@ -2059,6 +2045,37 @@ const P=[
   {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:'nuevo',p:69900,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
 ];
 
+// ── PIJAMAS ──
+// Dibujos traídos de la landing de pijamas; se reemplazan por fotos cuando las haya.
+const PIJ_M={
+  neuro_top:'<ellipse cx="60" cy="58" rx="14" ry="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="60" y1="48" x2="60" y2="42" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="74" y1="58" x2="80" y2="56" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="46" y1="58" x2="40" y2="56" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>',
+  cardio_top:'<path d="M51 52 Q51 46 57 46 Q60 46 60 50 Q60 46 63 46 Q69 46 69 52 Q69 58 60 65 Q51 58 51 52Z" fill="rgba(255,255,255,.28)"/>',
+  mix_top:'<circle cx="60" cy="57" r="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="60" y1="47" x2="60" y2="67" stroke="rgba(255,255,255,.2)" stroke-width="1"/><line x1="50" y1="57" x2="70" y2="57" stroke="rgba(255,255,255,.2)" stroke-width="1"/>',
+  neuro_pants:'<circle cx="30" cy="42" r="5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/><circle cx="80" cy="42" r="5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>',
+  cardio_pants:'<path d="M24 38 Q24 34 27 34 Q30 34 30 37 Q30 34 33 34 Q36 34 36 38 Q36 42 30 46 Q24 42 24 38Z" fill="rgba(255,255,255,.22)"/><path d="M74 38 Q74 34 77 34 Q80 34 80 37 Q80 34 83 34 Q86 34 86 38 Q86 42 80 46 Q74 42 74 38Z" fill="rgba(255,255,255,.22)"/>',
+  mix_pants:'<circle cx="35" cy="60" r="4" fill="rgba(255,255,255,.15)"/><circle cx="75" cy="60" r="4" fill="rgba(255,255,255,.15)"/>'
+};
+function pijTop(c,m,h){h=h||110;return'<svg style="height:'+h+'px;width:auto" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg"><path d="M30 10 L10 30 L25 35 L22 100 L98 100 L95 35 L110 30 L90 10 Q75 18 60 18 Q45 18 30 10Z" fill="'+c+'" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 18 Q52 22 47 30 L60 28 L73 30 Q68 22 60 18Z" fill="rgba(255,255,255,.12)"/>'+m+'</svg>';}
+function pijPants(c,m,h){h=h||130;return'<svg style="height:'+h+'px;width:auto" viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="8" width="90" height="22" rx="4" fill="'+c+'" stroke="rgba(255,255,255,.4)" stroke-width="2"/><path d="M10 28 L10 75 Q10 105 35 118 L55 118 L55 65 L55 118 L75 118 Q100 105 100 75 L100 28Z" fill="'+c+'" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linejoin="round"/><line x1="55" y1="28" x2="55" y2="118" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>'+m+'</svg>';}
+const TALLAS=['S','M','L','XL'];
+const pijItem=(id,tipo,nombre,ref,p,bg,color,m)=>({id,cat:'pijamas',tipo,e:tipo==='top'?'👕':'👖',n:nombre,c:'Pijama · '+(tipo==='top'?'Camiseta':'Pantalón'),t:null,p,o:null,
+  d:(tipo==='top'?'Camiseta':'Pantalón')+' de pijama, diseño '+nombre.split(' ').pop()+' ('+ref+'). Combínala con cualquier '+(tipo==='top'?'pantalón':'camiseta')+': la pijama completa sale $99.900 con envío incluido.',
+  s:'',varLabel:'Talla',variantes:TALLAS.map(t=>'Talla '+t),bg,color,m});
+const PIJ=[
+  pijItem(101,'top','Camiseta Neuro','REF 01',45000,'#2d1b3d','#3d2550','neuro_top'),
+  pijItem(102,'top','Camiseta Cardio','REF 02',45000,'#1a1a2e','#1a1a2e','cardio_top'),
+  pijItem(103,'top','Camiseta Mix','REF 03',45000,'#2d1b3d','#2d1b3d','mix_top'),
+  pijItem(201,'pants','Pantalón Neuro','REF 01',70000,'#2d1b3d','#3d2550','neuro_pants'),
+  pijItem(202,'pants','Pantalón Cardio','REF 02',70000,'#1a1a2e','#1a1a2e','cardio_pants'),
+  pijItem(203,'pants','Pantalón Mix','REF 03',70000,'#2d1b3d','#2d1b3d','mix_pants'),
+];
+P.push(...PIJ);
+const esPij=p=>p.cat==='pijamas';
+const pijSvg=(p,h)=>p.tipo==='top'?pijTop(p.color,PIJ_M[p.m],h):pijPants(p.color,PIJ_M[p.m],h);
+const visual=(p,h)=>PIMGS[p.id]?`<img src="${PIMGS[p.id]}" style="width:100%;height:100%;object-fit:cover;object-position:center top;">`
+  : esPij(p)?`<div class="pij-vis" style="background:${p.bg}">${pijSvg(p,h)}</div>`
+  : `<span style="font-size:62px">${p.e}</span>`;
+
 const fmt=n=>'$'+n.toLocaleString('es-CO');
 let cart=[],cur=null,qty=1,isContra=false,panelOpen=false;
 
@@ -2074,7 +2091,7 @@ function renderGrid(lista){
     d.innerHTML=`
       <div class="pcard-vis">
         ${p.t?`<div class="ptag ${tagClass}">${tagLabel}</div>`:''}
-        ${PIMGS[p.id]?`<img src="${PIMGS[p.id]}" style="width:100%;height:100%;object-fit:cover;object-position:center top;">` : `<span style="font-size:62px">${p.e}</span>`}
+        ${visual(p,150)}
         <button class="padd" onclick="quickAdd(${p.id});event.stopPropagation()">+ Carrito</button>
       </div>
       <div class="pcard-body">
@@ -2086,7 +2103,7 @@ function renderGrid(lista){
           <div class="pcard-stars">${p.s}</div>
         </div>
         <div style="font-size:10px;font-weight:700;color:var(--green);padding:6px 0 0;border-top:1px solid var(--border);margin-top:6px;display:flex;align-items:center;gap:4px;">
-          <span>🎁</span> Envío gratis · Lleva 2 por $125.000
+          ${esPij(p)?'<span>🌙</span> Camiseta + pantalón · $99.900 con envío':'<span>🎁</span> Envío gratis · Lleva 2 por $125.000'}
         </div>
       </div>`;
     d.addEventListener('click',()=>openModal(p.id));
@@ -2096,19 +2113,12 @@ function renderGrid(lista){
 renderGrid(P);
 
 function doFilter(t,btn){
-  document.querySelectorAll('.filt').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  renderGrid(t==='all'?P:P);
-  // Resaltar el banner promo cuando se activa oferta
-  const banner = document.querySelector('.promo-cat');
-  if(banner){
-    banner.style.transform = t==='oferta' ? 'scale(1.02)' : '';
-    banner.style.boxShadow = t==='oferta'
-      ? '0 0 0 2.5px var(--navy), 0 8px 32px rgba(1,33,101,0.18)'
-      : '';
-    banner.style.transition = 'all .3s ease';
-  }
+  document.querySelectorAll('.filt').forEach(b=>{ b.classList.toggle('on',b===btn); b.setAttribute('aria-selected',b===btn); });
+  renderGrid(t==='todo'?P:P.filter(p=>(p.cat||'organos')===t));
+  document.getElementById('catTitle').textContent={todo:'Elige tu favorito',organos:'Elige tu órgano favorito',pijamas:'Arma tu pijama de guardia'}[t];
 }
+// ?cat=pijamas o ?cat=organos abre esa pestaña (sirve para las direcciones viejas)
+(function(){ const c=new URLSearchParams(location.search).get('cat'); const b=c&&document.querySelector('.filt[data-cat="'+c+'"]'); if(b) doFilter(c,b); })();
 
 // MODAL
 function openModal(id){
@@ -2118,7 +2128,7 @@ function openModal(id){
   if(PIMGS[p.id]){
     mVis.innerHTML=`<img src="${PIMGS[p.id]}" style="width:100%;height:100%;object-fit:cover;object-position:center top;">`;
   } else {
-    mVis.innerHTML=`<span id="mEmo">${p.e}</span>`;
+    mVis.innerHTML=esPij(p)?visual(p,220):`<span id="mEmo">${p.e}</span>`;
   }
   document.getElementById('mCat').textContent=p.c;
   document.getElementById('mName').textContent=p.n;
@@ -2132,6 +2142,7 @@ function openModal(id){
   const varBtns = document.getElementById('mVariantesBtns');
   if(p.variantes && p.variantes.length){
     varDiv.style.display='block';
+    document.getElementById('mVarLabel').textContent=p.varLabel||'Color de iris';
     varBtns.innerHTML = p.variantes.map((v,i)=>
       `<button class="vbtn${i===0?' on':''}" onclick="selectVar(this)">${v}</button>`
     ).join('');
@@ -2142,7 +2153,7 @@ function openModal(id){
     cur.varSeleccionada = null;
   }
   document.getElementById('ov').classList.add('on');
-  if(window.innerWidth <= 640){
+  if(false){
     document.body.style.top = '-' + window.scrollY + 'px';
     document.body.style.position = 'fixed';
     document.body.style.width = '100%';
@@ -2157,7 +2168,7 @@ function selectVar(el){
 }
 function closeM(){
   document.getElementById('ov').classList.remove('on');
-  if(window.innerWidth <= 640){
+  if(false){
     const scrollY = document.body.style.top;
     document.body.style.position = '';
     document.body.style.top = '';
@@ -2187,7 +2198,7 @@ function buyNow(){
 }
 function quickAdd(id){
   const p=P.find(x=>x.id===id);if(!p)return;
-  // Con variantes (color de iris) hay que elegir antes de agregar
+  // Con variantes (color de iris, talla) hay que elegir antes de agregar
   if(p.variantes&&p.variantes.length){openModal(id);return;}
   addToCart(p,1);
 }
@@ -2210,47 +2221,50 @@ function changeQ(key,d){
   const it=cart.find(i=>i.key===key);if(!it)return;
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
-const PROMO_PAIR_PRICE = 125000;
-const CONTRA_FEE      = 5000;
+const PROMO_PAIR_PRICE = 125000;  // 2 órganos de peluche
+const PIJ_COMBO_PRICE  = 99900;   // camiseta + pantalón, envío incluido
+const PIJ_ENVIO        = 10000;   // solo prendas sueltas de pijama
+const CONTRA_FEE       = 5000;
 const rawTotal = () => cart.reduce((s,i)=>s+i.p*i.qty, 0);
 const totalQty = () => cart.reduce((s,i)=>s+i.qty, 0);
-const promoActive = () => totalQty() >= 2;
+const qtyDe = f => cart.filter(f).reduce((s,i)=>s+i.qty, 0);
+const organosQty = () => qtyDe(i=>!esPij(i));
+const nTops  = () => qtyDe(i=>esPij(i)&&i.tipo==='top');
+const nPants = () => qtyDe(i=>esPij(i)&&i.tipo==='pants');
+const pijCombos = () => Math.min(nTops(), nPants());
+const promoActive = () => organosQty() >= 2 || pijCombos() > 0;
 
-// Lógica: cada par de peluches = $125.000
-// Si qty impar, el último paga su precio normal
-// Ej: 1→normal, 2→$125k, 3→$125k+precio3, 4→$250k, 5→$250k+precio5
-const promoTotal = () => {
-  const qty = totalQty();
-  const pairs = Math.floor(qty / 2);
-  const hasOdd = qty % 2 === 1;
-  let base = pairs * PROMO_PAIR_PRICE;
-  if(hasOdd){
-    // El peluche impar: el más caro del carrito (o el único)
-    // Tomamos el precio del último artículo agregado (más representativo)
-    // En realidad tomamos el precio unitario más alto sin par
-    // Simplificación: precio del item con menor qty o del único item impar
-    // Para simplicidad: suma todos los precios unitarios, resta los de los pares
-    // Orden por precio desc, pares van de dos en dos
-    const allItems = [];
-    cart.forEach(it=>{ for(let i=0;i<it.qty;i++) allItems.push(it.p); });
-    allItems.sort((a,b)=>b-a);
-    // Pares: índices 0-1, 2-3, etc. El impar es el último
-    const oddPrice = allItems[allItems.length-1];
-    base += oddPrice;
-  }
-  return base;
+// Órganos: cada par = $125.000; si queda uno suelto, paga su precio (el más barato)
+const organosTotal = () => {
+  const precios=[];
+  cart.filter(i=>!esPij(i)).forEach(it=>{ for(let k=0;k<it.qty;k++) precios.push(it.p); });
+  precios.sort((a,b)=>b-a);
+  const pares=Math.floor(precios.length/2);
+  return pares*PROMO_PAIR_PRICE + (precios.length%2 ? precios[precios.length-1] : 0);
 };
-
-const sum = (contra=false) => {
-  const qty = totalQty();
-  let base;
-  if(qty === 0) base = 0;
-  else if(qty === 1) base = rawTotal();
-  else base = promoTotal();
-  return base + (contra ? CONTRA_FEE : 0);
+// Pijamas: cada camiseta + pantalón = $99.900; lo que sobre, a precio normal
+const pijTotal = () => {
+  const c=pijCombos();
+  const pTop=PIJ.find(x=>x.tipo==='top').p, pPants=PIJ.find(x=>x.tipo==='pants').p;
+  return c*PIJ_COMBO_PRICE + (nTops()-c)*pTop + (nPants()-c)*pPants;
 };
+// Envío: gratis con cualquier órgano o pijama completa; $10.000 si solo hay prendas sueltas
+const envio = () => (!cart.length || organosQty()>0 || pijCombos()>0) ? 0 : PIJ_ENVIO;
 
-const promoDiscount = () => rawTotal() - sum(false);
+const sum = (contra=false) => cart.length ? organosTotal()+pijTotal()+envio()+(contra?CONTRA_FEE:0) : 0;
+const promoDiscount = () => rawTotal() - organosTotal() - pijTotal();
+
+// Mensajes de promo para el carrito y el formulario
+function mensajePromo(){
+  const o=organosQty(), c=pijCombos(), t=nTops(), pa=nPants(), ok=[], falta=[];
+  if(o>=2){ const pares=Math.floor(o/2); ok.push(pares+' par'+(pares>1?'es':'')+' de órganos × $125.000'+(o%2?' + 1 al precio normal':'')); }
+  else if(o===1) falta.push('Agrega <b>1 órgano más</b> y lleva 2 por <b>$125.000</b>');
+  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $99.900');
+  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$99.900</b> con envío');
+  else if(pa>t) falta.push('Suma <b>una camiseta</b> y tu pijama completa sale <b>$99.900</b> con envío');
+  const env = envio() ? ' · Envío '+fmt(envio()) : ' · Envío gratis';
+  return { ok, falta, env };
+}
 const count=()=>cart.reduce((s,i)=>s+i.qty,0);
 
 function renderCart(){
@@ -2276,13 +2290,13 @@ function renderCart(){
   const qty2 = totalQty();
   if(pb){
     pb.style.display='block';
-    if(promoActive()){
-      const pairs = Math.floor(qty2/2);
-      pb.style.cssText='display:block;background:linear-gradient(135deg,#012165,#0f2d7a);color:white;font-size:12px;font-weight:700;text-align:center;padding:10px 16px;border-bottom:1px solid rgba(46,204,64,0.3);';
-      pb.innerHTML='🎉 <b style="color:#2ECC40;">¡Promo activa!</b> '+pairs+' par'+(pairs>1?'es':'')+' × $125.000' + (qty2%2===1?' + 1 unidad al precio normal':'') + ' · envío gratis';
+    const mp = mensajePromo();
+    if(mp.ok.length){
+      pb.style.cssText='display:block;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:var(--white);font-size:12px;font-weight:700;text-align:center;padding:10px 16px;border-bottom:1px solid var(--border);';
+      pb.innerHTML='🎉 <b style="color:var(--green);">¡Promo activa!</b> '+mp.ok.join(' · ')+mp.env+(mp.falta.length?'<br><span style="opacity:.8;font-weight:600;">💡 '+mp.falta[0]+'</span>':'');
     } else {
       pb.style.cssText='display:block;background:var(--off);color:var(--muted);font-size:11px;font-weight:700;text-align:center;padding:9px 16px;border-bottom:1px dashed var(--border);';
-      pb.innerHTML='💡 Agrega <b style="color:var(--navy);">1 órgano más</b> y lleva 2 por solo <b style="color:var(--navy);">$125.000</b> · Tu envío ya es gratis';
+      pb.innerHTML='💡 '+(mp.falta[0]||'Elige tus productos')+mp.env;
     }
   }
 
@@ -2292,6 +2306,7 @@ function renderCart(){
 
   document.getElementById('cpRawTotal').textContent = fmt(rawT);
   document.getElementById('cpTotal').textContent = fmt(total);
+  document.getElementById('cpEnvio').textContent = envio() ? fmt(envio()) : 'Gratis 🎉';
   document.getElementById('coTotalVal').textContent = fmt(total);
 
   const promoRow = document.getElementById('cpPromoRow');
@@ -2360,14 +2375,9 @@ function openCo(contra){
   // Hint promo en checkout
   const hint = document.getElementById('co-promo-hint');
   if(hint){
-    if(promoActive()){
-      hint.style.display='block';
-      hint.innerHTML='🎉 <b>¡Promo aplicada!</b> 2 modelos a elegir por $125.000 · Envío gratis';
-    } else {
-      const falta = 2 - totalQty();
-      hint.style.display='block';
-      hint.innerHTML='💡 Agrega <b>'+(falta===1?'1 órgano más':falta+' más')+'</b> al carrito y llevas 2 modelos por solo <b>$125.000</b> · Tu envío ya es gratis';
-    }
+    const mp = mensajePromo();
+    hint.style.display='block';
+    hint.innerHTML = mp.ok.length ? '🎉 <b>¡Promo aplicada!</b> '+mp.ok.join(' · ')+mp.env : '💡 '+(mp.falta[0]||'')+mp.env;
   }
   if(contra){
     document.getElementById('co-contra-notice').style.display='none';
@@ -3087,5 +3097,10 @@ function mkCard(t) {
 })();
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="prueba/cine.js?v=1796307027"></script>
 </body>
 </html>
