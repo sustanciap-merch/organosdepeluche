@@ -1661,7 +1661,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div>
       <div class="stat-val">Envío gratis</div>
-      <div class="stat-desc">Incluido en tu promo 2 × $125.000 · Todo Colombia</div>
+      <div class="stat-desc">Desde 1 peluche · Toda Colombia</div>
     </div>
   </div>
 
@@ -2086,7 +2086,7 @@ function renderGrid(lista){
           <div class="pcard-stars">${p.s}</div>
         </div>
         <div style="font-size:10px;font-weight:700;color:var(--green);padding:6px 0 0;border-top:1px solid var(--border);margin-top:6px;display:flex;align-items:center;gap:4px;">
-          <span>🎁</span> 2 modelos a elegir · $125.000 con envío
+          <span>🎁</span> Envío gratis · Lleva 2 por $125.000
         </div>
       </div>`;
     d.addEventListener('click',()=>openModal(p.id));
@@ -2185,22 +2185,30 @@ function buyNow(){
     addToCart(item,qty);closeM();openCo(false);
   }
 }
-function quickAdd(id){const p=P.find(x=>x.id===id);if(p)addToCart(p,1);}
+function quickAdd(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  // Con variantes (color de iris) hay que elegir antes de agregar
+  if(p.variantes&&p.variantes.length){openModal(id);return;}
+  addToCart(p,1);
+}
 
 // CART
+// Cada variante es un renglón distinto del carrito
+const cartKey=p=>p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id);
 function addToCart(p,q){
-  const ex=cart.find(i=>i.id===p.id);
-  ex?ex.qty+=q:cart.push({...p,qty:q});
+  const key=cartKey(p);
+  const ex=cart.find(i=>i.key===key);
+  ex?ex.qty+=q:cart.push({...p,key,qty:q});
   renderCart();bump();
   if(!panelOpen)openPanel();
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'add_to_cart' });
 }
-function removeItem(id){cart=cart.filter(i=>i.id!==id);renderCart();}
-function changeQ(id,d){
-  const it=cart.find(i=>i.id===id);if(!it)return;
-  it.qty+=d;it.qty<=0?removeItem(id):renderCart();
+function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
+function changeQ(key,d){
+  const it=cart.find(i=>i.key===key);if(!it)return;
+  it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PROMO_PAIR_PRICE = 125000;
 const CONTRA_FEE      = 5000;
@@ -2271,10 +2279,10 @@ function renderCart(){
     if(promoActive()){
       const pairs = Math.floor(qty2/2);
       pb.style.cssText='display:block;background:linear-gradient(135deg,#012165,#0f2d7a);color:white;font-size:12px;font-weight:700;text-align:center;padding:10px 16px;border-bottom:1px solid rgba(46,204,64,0.3);';
-      pb.innerHTML='🎉 <b style="color:#2ECC40;">¡Promo activa!</b> '+pairs+' par'+(pairs>1?'es':'')+' × $125.000' + (qty2%2===1?' + 1 unidad al precio normal':'') + ' · envío incluido';
+      pb.innerHTML='🎉 <b style="color:#2ECC40;">¡Promo activa!</b> '+pairs+' par'+(pairs>1?'es':'')+' × $125.000' + (qty2%2===1?' + 1 unidad al precio normal':'') + ' · envío gratis';
     } else {
       pb.style.cssText='display:block;background:var(--off);color:var(--muted);font-size:11px;font-weight:700;text-align:center;padding:9px 16px;border-bottom:1px dashed var(--border);';
-      pb.innerHTML='💡 Agrega <b style="color:var(--navy);">1 órgano más</b> y lleva 2 con envío por solo <b style="color:var(--navy);">$125.000</b>';
+      pb.innerHTML='💡 Agrega <b style="color:var(--navy);">1 órgano más</b> y lleva 2 por solo <b style="color:var(--navy);">$125.000</b> · Tu envío ya es gratis';
     }
   }
 
@@ -2309,13 +2317,13 @@ function renderCart(){
         <div class="ci-cat">${it.c||'Órgano de peluche'}</div>
         <div class="ci-price-each">Precio unitario: <b>${fmt(it.p)}</b></div>
         <div class="ci-row">
-          <button class="cqb" onclick="changeQ(${it.id},-1)">−</button>
+          <button class="cqb" onclick="changeQ('${it.key}',-1)">−</button>
           <span class="cqn">${it.qty}</span>
-          <button class="cqb" onclick="changeQ(${it.id},1)">+</button>
+          <button class="cqb" onclick="changeQ('${it.key}',1)">+</button>
         </div>
         <div class="ci-subtotal">${fmt(it.p*it.qty)}</div>
       </div>
-      <button class="ci-del" onclick="removeItem(${it.id})" title="Eliminar">×</button>
+      <button class="ci-del" onclick="removeItem('${it.key}')" title="Eliminar">×</button>
     </div>`).join('');
 }
 
@@ -2354,11 +2362,11 @@ function openCo(contra){
   if(hint){
     if(promoActive()){
       hint.style.display='block';
-      hint.innerHTML='🎉 <b>¡Promo aplicada!</b> 2 modelos a elegir + envío incluido por $125.000';
+      hint.innerHTML='🎉 <b>¡Promo aplicada!</b> 2 modelos a elegir por $125.000 · Envío gratis';
     } else {
       const falta = 2 - totalQty();
       hint.style.display='block';
-      hint.innerHTML='💡 Agrega <b>'+(falta===1?'1 órgano más':falta+' más')+'</b> al carrito y llevas 2 modelos con envío por solo <b>$125.000</b>';
+      hint.innerHTML='💡 Agrega <b>'+(falta===1?'1 órgano más':falta+' más')+'</b> al carrito y llevas 2 modelos por solo <b>$125.000</b> · Tu envío ya es gratis';
     }
   }
   if(contra){

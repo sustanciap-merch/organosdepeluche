@@ -1,0 +1,102 @@
+/* Prueba cinemática del hero — capa sobre los estilos de la landing */
+:root{
+  --hh:109px;
+  /* Tonos propios del hero (cielo de estudio); el resto sale de los tokens de la landing */
+  --ch-cielo:   #6FB3FA;
+  --ch-cielo-2: #3A82DC;
+  --ch-marco:   #8CC5FF;
+  --ch-marco-2: #2F78D6;
+  --ch-sombra:  #011446;
+}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:hidden}
+section[id]{scroll-margin-top:var(--hh)}
+.cart-fab{z-index:490}
+
+.cine{position:relative;overflow:hidden;color:var(--white)}
+.cine-full{height:calc(100svh - var(--hh));min-height:540px}
+.cine a.btn{text-decoration:none}
+.fl{position:absolute;z-index:2;pointer-events:none;will-change:transform}
+.fl-m,.fl img{display:block;width:100%}
+.fl img{height:auto;filter:drop-shadow(0 26px 30px color-mix(in srgb,var(--ch-sombra) 38%,transparent))}
+
+.ch{background:radial-gradient(90% 90% at 70% 45%,var(--ch-cielo) 0%,var(--ch-cielo-2) 34%,var(--navy-mid) 68%,var(--navy) 100%)}
+.ch-night{position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 45%,var(--navy-mid) 0%,var(--navy) 70%);opacity:0}
+.ch-copy{position:absolute;z-index:5;left:max(48px,calc(50vw - 600px));top:50%;transform:translateY(-50%);width:min(52vw,620px)}
+.ch-copy .section-tag{margin-bottom:18px}
+.ch-copy h1{font-size:clamp(40px,5.2vw,78px);font-weight:900;line-height:.98;letter-spacing:-.035em;color:var(--white);margin:0}
+.ch-copy h1 > span{display:block}
+.ch-copy p{margin:20px 0 26px;max-width:50ch;font-size:15px;font-weight:600;line-height:1.6;color:color-mix(in srgb,var(--white) 90%,transparent)}
+.ch-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.ch-btns .ghost{background:color-mix(in srgb,var(--navy) 28%,transparent);border:1.5px solid color-mix(in srgb,var(--white) 55%,transparent);color:var(--white)}
+.ch-frame{position:absolute;z-index:3;right:max(6vw,calc(50vw - 560px));bottom:7%;height:min(66%,560px);aspect-ratio:4/5;will-change:transform}
+.ch-plate{position:absolute;inset:0;border-radius:30px;background:linear-gradient(180deg,var(--ch-marco),var(--ch-marco-2));box-shadow:0 40px 90px color-mix(in srgb,var(--ch-sombra) 45%,transparent)}
+.ch-who{position:absolute;inset:0;clip-path:inset(-40% 0 0 0 round 0 0 30px 30px)}
+.ch-who img{position:absolute;left:0;bottom:-1px;width:100%;height:auto;transform-origin:50% 100%}
+.ch-line{position:absolute;z-index:6;left:0;right:0;bottom:9%;text-align:center;font-size:clamp(36px,7.4vw,120px);font-weight:900;line-height:.95;letter-spacing:-.04em;text-shadow:0 8px 50px color-mix(in srgb,var(--ch-sombra) 65%,transparent);padding:0 4vw;visibility:hidden}
+.f1{width:15vw;left:46%;top:9%}.f2{width:11vw;left:2%;top:7%}.f3{width:12vw;right:1%;top:10%}
+.f4{width:19vw;left:38%;bottom:-9%;z-index:4}.f5{width:17vw;right:-5%;bottom:-4%;z-index:4}.f6{width:8vw;left:1.5%;bottom:-3%}
+.f2 img,.f6 img{opacity:.92}
+
+@media(max-width:1024px){:root{--hh:60px}}
+@media(max-width:768px){
+  /* En celular el hero crece con su contenido: texto, métricas y foto uno debajo del otro */
+  .ch.cine-full{height:auto;min-height:calc(100svh - var(--hh));display:flex;flex-direction:column;align-items:center;padding:28px 20px 28px}
+  .ch-copy{order:1;position:relative;left:auto;right:auto;top:auto;transform:none;width:100%;text-align:center}
+  .ch-copy .section-tag{margin:0 auto 14px}
+  .ch-copy .hero-metrics{margin:0 auto}
+  .ch-copy h1{font-size:clamp(36px,11.6vw,52px)}
+  .ch-copy p{font-size:14px;line-height:1.5;margin:14px auto 18px}
+  .ch-btns{justify-content:center}.ch-btns .ghost{display:none}
+  .ch-frame{order:2;position:relative;right:auto;left:auto;bottom:auto;margin:34px auto 0;height:min(58svh,108vw);flex:none}
+  .f1{width:27vw;left:-6%;top:47%}.f2{display:none}.f3{width:24vw;right:-6%;top:45%}
+  .f4{width:34vw;left:-9%;bottom:-3%}.f5{width:33vw;right:-9%;bottom:-2%}.f6{display:none}
+  .ch-line{bottom:14%}
+
+  /* Con animación: hero de una pantalla. Título arriba, foto grande al centro, botón abajo;
+     la descripción y las métricas aparecen al deslizar */
+  .cine-on .ch.cine-full{height:calc(100svh - var(--hh) - var(--tb,0px));min-height:560px;display:block;padding:0}
+  .cine-on .ch-copy{position:absolute;inset:0;pointer-events:none}
+  .cine-on .ch-copy > *{pointer-events:auto}
+  .cine-on .ch-copy .section-tag{position:absolute;top:18px;left:0;right:0;margin:0 auto}
+  .cine-on .ch-copy h1{position:absolute;top:56px;left:14px;right:14px;font-size:clamp(34px,11vw,48px)}
+  .cine-on .ch-copy p{position:absolute;left:22px;right:22px;bottom:218px;margin:0}
+  .cine-on .ch-copy .hero-metrics{position:absolute;left:14px;right:14px;bottom:150px;margin:0;max-width:none;display:grid;grid-template-columns:repeat(4,1fr)}
+  .cine-on .ch-copy .metric{padding:10px 4px;border-top:none;border-right:1px solid var(--border)}
+  .cine-on .ch-copy .metric:last-child{border-right:none}
+  .cine-on .ch-copy .metric-val{font-size:16px}
+  .cine-on .ch-copy .metric-label{font-size:8.5px;letter-spacing:.04em}
+  .cine-on .ch-btns{position:absolute;left:0;right:0;bottom:20px;margin:0}
+  .cine-on .ch-frame{--fh:min(calc(100svh - var(--hh) - var(--tb,0px) - 320px),96vw);position:absolute;left:50%;bottom:84px;height:var(--fh);margin:0 0 0 calc(var(--fh)*-.4)}
+  .cine-on .ch-line{display:none}
+  .cine-on .f1{display:block;width:22vw;left:auto;right:1%;top:35%}
+  .cine-on .f2{display:block;width:22vw;left:1%;top:37%}
+  .cine-on .f3{width:21vw;right:-6%;left:auto;top:57%}
+  .cine-on .f4{width:30vw;left:-8%;bottom:13%}
+  .cine-on .f5{width:27vw;right:-7%;bottom:12%}
+  .cine-on .f6{display:block;width:20vw;left:-5%;top:58%}
+}
+.quieto .ch-line{display:none}
+
+/* Selector de versiones del hero en celular (solo para comparar en la prueba) */
+.mv-sw{display:none}
+@media(max-width:768px){
+  .cine-on .mv-sw{position:fixed;z-index:495;left:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--navy) 88%,transparent);box-shadow:var(--sh-lg);transition:opacity .3s}
+  .cine-on .mv-sw a{color:var(--white);text-decoration:none;font:900 13px var(--font);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .cine-on .mv-sw a.on{background:var(--green);color:var(--navy)}
+  .cine-on .mv-sw.fuera{opacity:0;pointer-events:none}
+
+  /* B · Portada: la chica ocupa la pantalla y el título va encima */
+  .cine-on.mv-b .ch-plate{display:none}
+  .cine-on.mv-b .ch-frame{left:50%;right:auto;width:min(100%,calc((100svh - var(--hh) - var(--tb,0px) - 150px)/1.25));margin:0;transform:translateX(-50%);bottom:0;height:auto;aspect-ratio:799/1000}
+  /* Los bordes rectos de la foto original se funden con el fondo en vez de verse cortados */
+  .cine-on.mv-b .ch-who{clip-path:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+  .cine-on.mv-b .ch-copy h1{text-shadow:0 4px 30px color-mix(in srgb,var(--ch-sombra) 70%,transparent)}
+  .cine-on.mv-b .ch-copy::before{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,color-mix(in srgb,var(--navy) 88%,transparent),transparent);pointer-events:none}
+  .cine-on.mv-b .f2,.cine-on.mv-b .f3,.cine-on.mv-b .f6{display:none}
+  .cine-on.mv-b .f1{right:-6%;top:27%;width:24vw}
+
+  /* C · Órbita: los peluches los ubica el script alrededor de la chica */
+  .cine-on.mv-c .fl{display:block;left:0;top:0;right:auto;bottom:auto;width:21vw}
+}
