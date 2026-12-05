@@ -218,6 +218,14 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   var _bp=bump; bump=function(){ _bp(); n.classList.add('bump'); setTimeout(function(){ n.classList.remove('bump'); },300); };
   pinta();
 })();
+// Vista previa: estética de las colecciones (?colecciones=a|b|c|d)
+(function(){ var v=new URLSearchParams(location.search).get('colecciones');
+  // Elegido por Paula (2026-12-05): A · Fondo suave. ?colecciones=actual muestra el estilo viejo.
+  if(v==='actual') return; if(['a','b','c','d'].indexOf(v)<0) v='a';
+  var sec=document.getElementById('colecciones'); sec.classList.add('cl-'+v);
+  sec.querySelectorAll('.col-card').forEach(function(c){ var n=c.querySelector('.col-name'), b=c.querySelector('.col-body');
+    if(n && b){ var t=document.createElement('div'); t.className='col-titulo'; t.textContent=n.textContent; b.insertBefore(t,b.firstChild); } });
+})();
 // Colección Maya: elegir la tela cambia la foto y lo que se agrega al carrito
 document.querySelectorAll('.m1-elige button').forEach(function(b){
   b.addEventListener('click',function(){
