@@ -27,6 +27,8 @@
   --light:      #8A96B0;
   --border:     rgba(1,33,101,0.12);
   --gold:       #D97706;
+  --foto-azul:  #3F9FE9; /* fondo azul de las fotos de producto */
+  --oferta:     #FFD43B; /* sello de oferta (amarillo de los posts del catálogo) */
   --r:          14px;
   --r-sm:       8px;
   --r-lg:       20px;
@@ -463,9 +465,142 @@ h1 .c-navy{color:var(--navy);}
 .filt{font-family:var(--font);font-size:13px;font-weight:800;padding:8px 16px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;transition:all .18s;}
 .filt:hover{border-color:var(--navy);color:var(--navy);}
 .filt.on{background:var(--navy);border-color:var(--navy);color:var(--white);}
-.pcard-vis .pij-vis{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.pij-vis{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--foto-azul);}
+.pcard-vis .pij-vis img{width:86%;height:78%;margin-top:14%;object-fit:contain;filter:drop-shadow(0 10px 14px color-mix(in srgb,var(--navy) 35%,transparent));}
+.pij-rot{position:absolute;top:12px;right:14px;text-align:right;color:var(--white);font-family:var(--font);font-size:11px;font-weight:700;line-height:1.1;}
+.pij-rot b{display:block;font-size:24px;font-weight:900;letter-spacing:-0.5px;}
+.modal-vis .pij-vis img{width:80%;height:72%;margin-top:12%;object-fit:contain;}
+/* Pijamas con foto real: la foto llena el cuadro y el nombre se lee sobre una sombra suave */
+.pcard-vis .pij-vis.foto img,.modal-vis .pij-vis.foto img{width:100%;height:100%;margin:0;padding:0;object-fit:cover;filter:none;}
+.pij-vis.foto::before{content:"";position:absolute;inset:0 0 auto 0;height:42%;background:linear-gradient(to bottom,color-mix(in srgb,var(--navy) 55%,transparent),transparent);pointer-events:none;}
+.pij-vis.foto .pij-rot{z-index:1;}
+/* Pestaña Pijamas: 3 por fila (suéteres arriba, pantalones abajo) */
+@media(min-width:1025px){ .pgrid.solo-pij{grid-template-columns:repeat(3,1fr);} }
+.modal-vis:has(.pij-vis.foto){align-self:stretch;}
+/* Pijamas con más de una foto: puntos abajo para pasar de foto en el detalle */
+.pij-fotos{position:absolute;left:0;right:0;bottom:14px;z-index:1;display:flex;justify-content:center;gap:8px;}
+.pij-fotos button{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid var(--white);background:transparent;cursor:pointer;box-shadow:var(--sh-lg);}
+.pij-fotos button.on{background:var(--white);}
+.pij-fotos button:focus-visible{outline:2px solid var(--blue-acc);outline-offset:2px;}
+/* En el detalle el nombre ya está al lado: sin letrero encima, para que no tape el bordado */
+.modal-vis .pij-vis.foto .pij-rot,.modal-vis .pij-vis.foto::before{display:none;}
 
 
+
+/* ── Estrellas, más vendidos y sello de oferta ── */
+.pst{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.pst .est{color:var(--gold);letter-spacing:1px;}
+.pst b{color:var(--text);font-weight:900;}
+.mas-vend{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--navy);color:var(--white);font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:var(--r-pill);}
+.sello{position:absolute;top:10px;left:10px;z-index:2;width:62px;height:62px;border-radius:50%;background:var(--oferta);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;transform:rotate(-10deg);box-shadow:var(--sh-lg);}
+.sello b{font-size:19px;letter-spacing:-0.5px;}
+.sello span{font-size:8.5px;letter-spacing:.08em;margin-top:2px;}
+
+/* ── Pestaña Pijamas: primero las completas, luego las prendas sueltas ── */
+#pijBlock{max-width:1200px;}
+.pij-sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;}
+.pij-sec-h h3{font-size:22px;font-weight:900;letter-spacing:-0.4px;}
+.pij-sec-h p{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px;}
+.pij-ahorro{background:var(--green-pale);color:var(--green-d);font-size:12px;font-weight:900;padding:6px 12px;border-radius:var(--r-pill);}
+.pij-combos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pij-combos .pcard-vis{height:360px;}
+.pcard-incl{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px;}
+.pcard-ver{display:block;width:100%;margin-top:10px;padding:11px;border:none;border-radius:var(--r-pill);background:var(--blue-acc);color:var(--white);font-family:var(--font);font-weight:800;font-size:14px;cursor:pointer;}
+.pcard-ver:hover{background:var(--blue-acc-d);}
+.pij-separa{display:flex;align-items:center;gap:14px;margin:34px 0 8px;color:var(--muted);font-weight:800;font-size:14px;text-align:center;}
+.pij-separa::before,.pij-separa::after{content:"";flex:1;height:1px;background:var(--border);}
+.pij-fila{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--light);margin:0 0 10px;text-align:center;}
+.pij-ind{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+.pij-ind .pcard-vis{height:auto;aspect-ratio:4/5;}
+.pij-ind .pcard-body{padding:10px 12px 12px;}
+.pij-ind .pcard-name{font-size:14px;}
+.pij-ind .pst{font-size:11px;margin-bottom:2px;}
+.pij-ind .pcard-price{font-size:16px;}
+.pij-todo-h{margin:44px 0 18px;padding-top:28px;border-top:1px solid var(--border);}
+@media(max-width:1024px){ .pij-ind{grid-template-columns:repeat(3,1fr);} .pij-combos{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:640px){ .pij-combos{grid-template-columns:1fr;} .pij-combos .pcard-vis{height:340px;} .pij-ind{grid-template-columns:repeat(2,1fr);gap:10px;} }
+
+/* ── Página del producto ── */
+.ppage{position:fixed;inset:0;z-index:560;background:var(--white);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:var(--font);}
+.ppage[hidden]{display:none;}
+.pp-bar{position:sticky;top:0;z-index:3;background:var(--white);border-bottom:1px solid var(--border);}
+.pp-bar-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pp-volver{display:inline-flex;align-items:center;gap:6px;background:var(--off);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:8px 16px;font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
+.pp-volver:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.pp-marca{font-weight:900;font-size:16px;color:var(--navy);}
+.pp-in{max-width:1200px;margin:0 auto;padding:20px 24px 120px;}
+.pp-migas{font-size:12.5px;color:var(--light);font-weight:700;margin-bottom:18px;}
+.pp-migas b{color:var(--muted);}
+.pp-top{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start;}
+.pp-gal-main{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--foto-azul);}
+.pp-gal-main img{width:100%;height:100%;object-fit:cover;}
+.pp-gal-main .sello{top:14px;left:14px;width:72px;height:72px;}
+.pp-gal-main .sello b{font-size:22px;}
+.pp-gal-main .mas-vend{left:14px;bottom:14px;font-size:12px;padding:6px 12px;}
+.pp-th{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;}
+.pp-th button{padding:0;border:2px solid transparent;border-radius:var(--r-sm);overflow:hidden;cursor:pointer;background:var(--foto-azul);aspect-ratio:1/1;}
+.pp-th button.on{border-color:var(--blue-acc);}
+.pp-th img{width:100%;height:100%;object-fit:cover;}
+.pp-info{display:flex;flex-direction:column;gap:14px;}
+.pp-cat{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-acc);}
+.pp-info h1{margin:0;font-size:clamp(28px,3.4vw,38px);font-weight:900;letter-spacing:-1px;line-height:1.05;}
+.pp-info .pst{font-size:14px;margin:0;}
+.pp-precio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.pp-precio .p{font-size:34px;font-weight:900;letter-spacing:-0.5px;}
+.pp-precio s{font-size:18px;color:var(--light);font-weight:700;}
+.pp-ahorro{background:var(--green-pale);color:var(--green-d);font-weight:900;font-size:13px;padding:6px 12px;border-radius:var(--r-pill);}
+.pp-desc{font-size:15px;color:var(--muted);line-height:1.6;font-weight:600;}
+.pp-incl{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pp-incl div{display:flex;gap:10px;align-items:center;background:var(--off);border-radius:var(--r);padding:8px;}
+.pp-incl img{width:54px;height:54px;object-fit:cover;border-radius:var(--r-sm);flex-shrink:0;}
+.pp-incl b{display:block;font-size:13.5px;} .pp-incl span{font-size:12px;color:var(--muted);font-weight:600;}
+.pp-var-lbl{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px;}
+.pp-var-lbl a{color:var(--blue-acc);text-transform:none;letter-spacing:0;font-size:12.5px;cursor:pointer;}
+.pp-vars{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.pp-vars button{min-width:50px;padding:9px 14px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
+.pp-vars button.on{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.pp-vars.falta button{border-color:var(--gold);}
+.pp-acc{display:flex;gap:10px;align-items:stretch;}
+.pp-cant{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-pill);overflow:hidden;}
+.pp-cant button{width:40px;height:100%;border:none;background:var(--white);font-size:18px;font-weight:900;color:var(--navy);cursor:pointer;}
+.pp-cant span{min-width:26px;text-align:center;font-weight:900;}
+.pp-btn{flex:1;border:none;border-radius:var(--r-pill);padding:15px 18px;font-family:var(--font);font-weight:800;font-size:15px;cursor:pointer;color:var(--white);}
+.pp-btn.add{background:var(--blue-acc);} .pp-btn.add:hover{background:var(--blue-acc-d);}
+.pp-btn.buy{background:var(--green);width:100%;} .pp-btn.buy:hover{background:var(--green-d);}
+.pp-conf{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);}
+.pp-conf div{display:flex;gap:8px;align-items:center;background:var(--off);border-radius:var(--r-sm);padding:9px 10px;}
+.pp-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+.pp-secs.dos{grid-template-columns:repeat(2,1fr);}
+.pp-sec{background:var(--off);border-radius:var(--r-lg);padding:18px 20px;}
+.pp-sec h4{font-size:16px;font-weight:900;margin-bottom:8px;}
+.pp-sec p,.pp-sec li{font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.6;}
+.pp-sec ul{padding-left:18px;}
+.pp-med{width:100%;border-collapse:collapse;font-size:13.5px;font-weight:700;}
+.pp-med th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--light);text-align:left;padding:4px 0;}
+.pp-med td{padding:5px 0;border-top:1px solid var(--border);}
+.pp-h2{font-size:22px;font-weight:900;letter-spacing:-0.4px;margin:40px 0 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.pp-h2 .pst{font-size:14px;margin:0;}
+.pp-res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.pp-re{background:var(--off);border-radius:var(--r-lg);padding:16px 18px;}
+.pp-re .est{color:var(--gold);letter-spacing:1px;font-size:13px;}
+.pp-re p{font-size:13.5px;color:var(--text);font-weight:600;line-height:1.55;margin:6px 0 10px;}
+.pp-re b{display:block;font-size:13px;} .pp-re span{font-size:12px;color:var(--muted);font-weight:600;}
+.pp-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.pp-rel .pcard-vis{height:220px;}
+@media(max-width:900px){
+  .pp-top,.pp-secs,.pp-secs.dos,.pp-res{grid-template-columns:1fr;}
+  .pp-top{gap:20px;}
+  .pp-rel{grid-template-columns:repeat(2,1fr);}
+  .pp-rel .pcard-vis{height:160px;}
+}
+@media(max-width:640px){
+  .pp-bar-in{padding:10px 14px;}
+  .pp-in{padding:14px 14px 120px;}
+  .pp-marca{font-size:14px;}
+  .pp-conf{grid-template-columns:1fr;}
+  .pp-incl{grid-template-columns:1fr;}
+  .pp-precio .p{font-size:30px;}
+}
 
 /* Grid */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:1200px;}
@@ -1592,7 +1727,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 
 <!-- TOP BAR -->
 <div class="top-bar">
-  🚚 Envío gratis en órganos de peluche y pijamas completas —
+  🚚 Envío gratis en compras desde $100.000 —
   <a href="#catalogo">Ver colección →</a>
 </div>
 
@@ -1646,7 +1781,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     </div>
     <div>
       <div class="stat-val">Envío gratis</div>
-      <div class="stat-desc">Desde 1 peluche · Toda Colombia</div>
+      <div class="stat-desc">Desde $100.000 · Toda Colombia</div>
     </div>
   </div>
 
@@ -1701,8 +1836,11 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     
   </div>
   <div class="pgrid" id="pgrid"></div>
+  <div id="pijBlock"></div>
   </div>
 </section>
+<!-- PÁGINA DEL PRODUCTO (se llena desde el script) -->
+<div class="ppage" id="ppage" hidden role="dialog" aria-modal="true" aria-label="Producto"></div>
 
 <!-- TESTIMONIOS -->
 <section class="testi-section reveal" id="testimonios">
@@ -2033,47 +2171,98 @@ const PIMGS={
   11:'fotos/ojo.jpg',
 };
 const P=[
-  {id:1,e:'🫀',n:'Corazón',c:'Sistema cardiovascular',t:'nuevo',p:75000,o:null,d:'Cuatro cámaras perfectamente diferenciadas, aorta y vena cava incluidas. El favorito de cardiólogos y sus pacientes.',s:'★★★★★'},
-  {id:2,e:'🧠',n:'Cerebro',c:'Sistema nervioso',t:null,p:75000,o:null,d:'Dos hemisferios con surcos y circunvoluciones en alto relieve. Para los que piensan demasiado (o no suficiente).',s:'★★★★★'},
-  {id:3,e:'🫁',n:'Pulmones',c:'Sistema respiratorio',t:null,p:69900,o:null,d:'El par dinámico del tórax. Árbol bronquial bordado en detalle. Vienen siempre juntos, como deben ser.',s:'★★★★☆'},
-  {id:4,e:'🫘',n:'Riñón',c:'Sistema urinario',t:null,p:69900,o:null,d:'Con cápsula fibrosa, pelvis renal y vasos sanguíneos bordados. Filtra hasta las malas energías.',s:'★★★★★'},
-  {id:6,e:'🦠',n:'Neurona',c:'Sistema nervioso',t:'nuevo',p:69900,o:null,d:'Axón, mielina y dendritas en versión abrazable. La más científica y única de la colección. ¡La viste en Instagram!',s:'★★★★★'},
-  {id:7,e:'🦷',n:'Muela',c:'Odontología',t:null,p:69900,o:null,d:'Raíces, esmalte y dentina bordados. Con garantía 30 días por defectos de fábrica. Para odontólogos que ya lo tienen todo.',s:'★★★★☆'},
-  {id:8,e:'🩻',n:'Hueso Fémur',c:'Sistema óseo',t:null,p:69900,o:null,d:'50 cm de puro hueso abrazable. Epífisis y diáfisis perfectamente diferenciadas. La más imponente.',s:'★★★★★'},
-  {id:9,e:'🫀',n:'Útero',c:'Sistema reproductivo',t:'nuevo',p:69900,o:null,d:'Con ovarios, trompas de Falopio y cuerpo uterino. Un regalo que rompe estereotipos y celebra la medicina.',s:'★★★★★'},
-  {id:10,e:'🫀',n:'Hígado',c:'Sistema digestivo',t:null,p:69900,o:null,d:'Con vesícula biliar incluida, vena porta y arteria hepática bordadas. Imponente y educativo.',s:'★★★★★'},
-  {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:'nuevo',p:69900,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
+  {id:1,e:'🫀',n:'Corazón',c:'Sistema cardiovascular',t:'nuevo',p:65000,o:null,d:'Cuatro cámaras perfectamente diferenciadas, aorta y vena cava incluidas. El favorito de cardiólogos y sus pacientes.',s:'★★★★★'},
+  {id:2,e:'🧠',n:'Cerebro',c:'Sistema nervioso',t:null,p:65000,o:null,d:'Dos hemisferios con surcos y circunvoluciones en alto relieve. Para los que piensan demasiado (o no suficiente).',s:'★★★★★'},
+  {id:3,e:'🫁',n:'Pulmones',c:'Sistema respiratorio',t:null,p:65000,o:null,d:'El par dinámico del tórax. Árbol bronquial bordado en detalle. Vienen siempre juntos, como deben ser.',s:'★★★★☆'},
+  {id:4,e:'🫘',n:'Riñón',c:'Sistema urinario',t:null,p:65000,o:null,d:'Con cápsula fibrosa, pelvis renal y vasos sanguíneos bordados. Filtra hasta las malas energías.',s:'★★★★★'},
+  {id:6,e:'🦠',n:'Neurona',c:'Sistema nervioso',t:'nuevo',p:65000,o:null,d:'Axón, mielina y dendritas en versión abrazable. La más científica y única de la colección. ¡La viste en Instagram!',s:'★★★★★'},
+  {id:7,e:'🦷',n:'Muela',c:'Odontología',t:null,p:65000,o:null,d:'Raíces, esmalte y dentina bordados. Con garantía 30 días por defectos de fábrica. Para odontólogos que ya lo tienen todo.',s:'★★★★☆'},
+  {id:8,e:'🩻',n:'Hueso Fémur',c:'Sistema óseo',t:null,p:65000,o:null,d:'50 cm de puro hueso abrazable. Epífisis y diáfisis perfectamente diferenciadas. La más imponente.',s:'★★★★★'},
+  {id:9,e:'🫀',n:'Útero',c:'Sistema reproductivo',t:'nuevo',p:65000,o:null,d:'Con ovarios, trompas de Falopio y cuerpo uterino. Un regalo que rompe estereotipos y celebra la medicina.',s:'★★★★★'},
+  {id:10,e:'🫀',n:'Hígado',c:'Sistema digestivo',t:null,p:65000,o:null,d:'Con vesícula biliar incluida, vena porta y arteria hepática bordadas. Imponente y educativo.',s:'★★★★★'},
+  {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:'nuevo',p:65000,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
 ];
 
 // ── PIJAMAS ──
-// Dibujos traídos de la landing de pijamas; se reemplazan por fotos cuando las haya.
-const PIJ_M={
-  neuro_top:'<ellipse cx="60" cy="58" rx="14" ry="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="60" y1="48" x2="60" y2="42" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="74" y1="58" x2="80" y2="56" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="46" y1="58" x2="40" y2="56" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>',
-  cardio_top:'<path d="M51 52 Q51 46 57 46 Q60 46 60 50 Q60 46 63 46 Q69 46 69 52 Q69 58 60 65 Q51 58 51 52Z" fill="rgba(255,255,255,.28)"/>',
-  mix_top:'<circle cx="60" cy="57" r="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="60" y1="47" x2="60" y2="67" stroke="rgba(255,255,255,.2)" stroke-width="1"/><line x1="50" y1="57" x2="70" y2="57" stroke="rgba(255,255,255,.2)" stroke-width="1"/>',
-  neuro_pants:'<circle cx="30" cy="42" r="5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/><circle cx="80" cy="42" r="5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>',
-  cardio_pants:'<path d="M24 38 Q24 34 27 34 Q30 34 30 37 Q30 34 33 34 Q36 34 36 38 Q36 42 30 46 Q24 42 24 38Z" fill="rgba(255,255,255,.22)"/><path d="M74 38 Q74 34 77 34 Q80 34 80 37 Q80 34 83 34 Q86 34 86 38 Q86 42 80 46 Q74 42 74 38Z" fill="rgba(255,255,255,.22)"/>',
-  mix_pants:'<circle cx="35" cy="60" r="4" fill="rgba(255,255,255,.15)"/><circle cx="75" cy="60" r="4" fill="rgba(255,255,255,.15)"/>'
-};
-function pijTop(c,m,h){h=h||110;return'<svg style="height:'+h+'px;width:auto" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg"><path d="M30 10 L10 30 L25 35 L22 100 L98 100 L95 35 L110 30 L90 10 Q75 18 60 18 Q45 18 30 10Z" fill="'+c+'" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 18 Q52 22 47 30 L60 28 L73 30 Q68 22 60 18Z" fill="rgba(255,255,255,.12)"/>'+m+'</svg>';}
-function pijPants(c,m,h){h=h||130;return'<svg style="height:'+h+'px;width:auto" viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="8" width="90" height="22" rx="4" fill="'+c+'" stroke="rgba(255,255,255,.4)" stroke-width="2"/><path d="M10 28 L10 75 Q10 105 35 118 L55 118 L55 65 L55 118 L75 118 Q100 105 100 75 L100 28Z" fill="'+c+'" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linejoin="round"/><line x1="55" y1="28" x2="55" y2="118" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>'+m+'</svg>';}
+// Fotos reales del catálogo de Canva (memoria/material-ia/pijamas-canva/paneles).
 const TALLAS=['S','M','L','XL'];
-const pijItem=(id,tipo,nombre,ref,p,bg,color,m)=>({id,cat:'pijamas',tipo,e:tipo==='top'?'👕':'👖',n:nombre,c:'Pijama · '+(tipo==='top'?'Camiseta':'Pantalón'),t:null,p,o:null,
-  d:(tipo==='top'?'Camiseta':'Pantalón')+' de pijama, diseño '+nombre.split(' ').pop()+' ('+ref+'). Combínala con cualquier '+(tipo==='top'?'pantalón':'camiseta')+': la pijama completa sale $99.900 con envío incluido.',
-  s:'',varLabel:'Talla',variantes:TALLAS.map(t=>'Talla '+t),bg,color,m});
+const PIJ_MODELOS={
+  Cardio:{sueter:'Suéter blanco con un corazón bordado',tela:'tela morada con corazones, electros y dibujos de cardiología'},
+  Neuro:{sueter:'Suéter blanco con un cerebro bordado',tela:'tela blanca con cerebros, neuronas y dibujos de neurología'},
+  General:{sueter:'Suéter negro con cápsulas bordadas («CAPS 500 mg»)',tela:'tela negra con jeringas, curitas, ADN y dibujos de medicina general'},
+};
+// Prendas sueltas: 1.ª foto (y la de la tarjeta) = doblada en la cama (fotos/pijamas/cama; Paula la prefiere a la estirada estilo H&M),
+// luego colgada en gancho (fotos/pijamas/gancho) y con modelo en «cuarto blanco». Material en memoria/material-ia/ropa-suelta/estilos.
+// «pos» es el encuadre de la foto con modelo; «mas» = fotos extra que se ven al abrir el producto.
+const pijItem=(id,tipo,modelo,p,pos,mas=[])=>{
+  const top=tipo==='top', m=PIJ_MODELOS[modelo], nombre=(top?'sueter-':'pantalon-')+modelo.toLowerCase()+'.avif';
+  return {id,cat:'pijamas',tipo,e:top?'👕':'👖',n:(top?'Suéter ':'Pantalón ')+modelo,c:'Pijama · '+(top?'Suéter':'Pantalón'),t:null,p,o:null,
+  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $99.900.'
+       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $99.900.',
+  s:'',varLabel:'Talla',variantes:TALLAS.map(t=>'Talla '+t),modelo,
+  foto:'fotos/pijamas/cama/'+nombre,pos:'50% 50%',
+  ganchoFoto:{foto:'fotos/pijamas/gancho/'+nombre,pos:'50% 45%'},
+  modeloFoto:{foto:'fotos/pijamas/cuarto-blanco/'+nombre,pos},
+  mas:[{foto:'fotos/pijamas/gancho/'+nombre,pos:'50% 45%'},{foto:'fotos/pijamas/cuarto-blanco/'+nombre,pos},...mas]};
+};
+const fitCss = f => f&&f.fit==='contain' ? 'object-fit:contain;background:var(--white);padding:4%;' : '';
 const PIJ=[
-  pijItem(101,'top','Camiseta Neuro','REF 01',45000,'#2d1b3d','#3d2550','neuro_top'),
-  pijItem(102,'top','Camiseta Cardio','REF 02',45000,'#1a1a2e','#1a1a2e','cardio_top'),
-  pijItem(103,'top','Camiseta Mix','REF 03',45000,'#2d1b3d','#2d1b3d','mix_top'),
-  pijItem(201,'pants','Pantalón Neuro','REF 01',70000,'#2d1b3d','#3d2550','neuro_pants'),
-  pijItem(202,'pants','Pantalón Cardio','REF 02',70000,'#1a1a2e','#1a1a2e','cardio_pants'),
-  pijItem(203,'pants','Pantalón Mix','REF 03',70000,'#2d1b3d','#2d1b3d','mix_pants'),
+  pijItem(101,'top','Cardio',45000,'50% 30%'),
+  pijItem(102,'top','Neuro',45000,'50% 25%'),
+  pijItem(103,'top','General',45000,'50% 35%'),
+  pijItem(201,'pants','Cardio',75000,'50% 80%'),
+  pijItem(202,'pants','Neuro',75000,'50% 90%',[{foto:'fotos/pijamas/cuarto-blanco/pantalon-neuro-2.avif',pos:'50% 70%'}]),
+  pijItem(203,'pants','General',75000,'50% 85%'),
 ];
+// Detalle del producto: cambia a otra foto de la misma pijama
+function pijFoto(i){
+  if(!cur||!esPij(cur)) return;
+  const f=i?cur.mas[i-1]:{foto:cur.foto,pos:cur.pos};
+  const im=document.querySelector('#mVis .pij-vis img'); if(!im) return;
+  im.src=f.foto; im.style.cssText='object-position:'+f.pos+';'+fitCss(f);
+  document.querySelectorAll('#mVis .pij-fotos button').forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); });
+}
 P.push(...PIJ);
 const esPij=p=>p.cat==='pijamas';
-const pijSvg=(p,h)=>p.tipo==='top'?pijTop(p.color,PIJ_M[p.m],h):pijPants(p.color,PIJ_M[p.m],h);
+
+// ── COLECCIÓN MAYA: pañoletas para perritos, $25.000 cada una ──
+// El 100 % de las ganancias va a una fundación que esteriliza y alimenta perritos (dato de Paula, 2026-12-04).
+// No entran en la promo de órganos ni en la de pijamas.
+const MAYA=[
+  {id:301,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif'},
+  {id:302,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Cardio negra',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/cardio-negra.avif'},
+];
+const esPan=p=>p.cat==='panoletas';
+function addMaya(id){ const p=MAYA.find(x=>x.id===id); if(p) addToCart(p,1); }
+
+// ── Más vendidos, ventas y calificación ──
+// Datos de Paula (2026-12-04): más de 4.000 peluches vendidos; corazón ≈50 %, cerebro ≈30 %.
+// Pijamas: la más vendida es la Cardio. Calificación: la promedio de la tienda (4,7).
+const CALIFICACION = '4,7';
+const VENTAS = {1:2000, 2:1200};          // id → ventas aproximadas (se muestra «+2.000 vendidos»)
+const MAS_VENDIDOS = [1,2,6, 301];         // Corazón, Cerebro, Neurona y la Pijama Cardio
+const ORDEN_ORGANOS = [1,2,6];             // estos van primero en el catálogo
+P.sort((a,b)=>{ const r=x=>{ const i=ORDEN_ORGANOS.indexOf(x.id); return esPij(x)?99:(i<0?50:i); }; return r(a)-r(b); });
+const estrellas = p => `<div class="pst"><span class="est">★★★★★</span><b>${CALIFICACION}</b>${VENTAS[p.id]?` · +${VENTAS[p.id].toLocaleString('es-CO')} vendid${esPij(p)?'as':'os'}`:''}</div>`;
+const masVend = p => MAS_VENDIDOS.includes(p.id)?`<span class="mas-vend">★ Más vendid${esPij(p)?'a':'o'}</span>`:'';
+
+// ── Pijamas completas (suéter + pantalón del mismo modelo) ──
+const PIJ_COMBO_INFO = {
+  // Fotos de cuerpo entero: fotos reales del catálogo con luz y color de «cuarto blanco» (memoria/material-ia/ropa-suelta)
+  Cardio:{foto:'fotos/pijamas/cuarto-blanco/pijama-cardio.avif',pos:'50% 35%',lema:'La pijama de guardia para los que llevan el corazón en la mano.',incl:'Suéter con corazón bordado + pantalón morado'},
+  Neuro:{foto:'fotos/pijamas/cuarto-blanco/pijama-neuro.avif',pos:'50% 60%',lema:'Para los que viven entre neuronas, sinapsis y plexos.',incl:'Suéter con cerebro bordado + pantalón blanco'},
+  General:{foto:'fotos/pijamas/cuarto-blanco/pijama-general.avif',pos:'50% 45%',lema:'La de medicina general: jeringas, curitas, ADN y cápsulas.',incl:'Suéter negro con cápsulas + pantalón negro'},
+};
+const COMBOS = ['Cardio','Neuro','General'].map((modelo,i)=>{
+  const top=PIJ.find(x=>x.tipo==='top'&&x.modelo===modelo), pants=PIJ.find(x=>x.tipo==='pants'&&x.modelo===modelo), info=PIJ_COMBO_INFO[modelo];
+  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:99900 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
+    foto:info.foto,pos:info.pos,incl:info.incl,top,pants,
+    mas:[{foto:top.foto,pos:top.pos},{foto:pants.foto,pos:pants.pos},top.ganchoFoto,pants.ganchoFoto,top.modeloFoto,pants.modeloFoto],
+    d:info.lema+' '+PIJ_MODELOS[modelo].sueter+', 100% algodón, y pantalón largo y elástico, '+PIJ_MODELOS[modelo].tela+'. No destiñe.'};
+});
+const porId = id => P.find(x=>x.id===id) || COMBOS.find(x=>x.id===id);
 const visual=(p,h)=>PIMGS[p.id]?`<img src="${PIMGS[p.id]}" style="width:100%;height:100%;object-fit:cover;object-position:center top;">`
-  : esPij(p)?`<div class="pij-vis" style="background:${p.bg}">${pijSvg(p,h)}</div>`
+  : esPij(p)?`<div class="pij-vis foto"><img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos}"><span class="pij-rot"><b>${p.modelo}</b>pijama · ${p.tipo==='top'?'suéter':'pantalón'}</span></div>`
   : `<span style="font-size:62px">${p.e}</span>`;
 
 const fmt=n=>'$'+n.toLocaleString('es-CO');
@@ -2097,30 +2286,187 @@ function renderGrid(lista){
       <div class="pcard-body">
         <div class="pcard-cat">${p.c}</div>
         <div class="pcard-name">${p.n}</div>
+        ${estrellas(p)}
         <div class="pcard-desc">${p.d.substring(0,68)}…</div>
         <div class="pcard-foot">
           <div><span class="pcard-price">${fmt(p.p)}</span>${p.o?`<span class="pcard-old">${fmt(p.o)}</span>`:''}</div>
-          <div class="pcard-stars">${p.s}</div>
         </div>
         <div style="font-size:10px;font-weight:700;color:var(--green);padding:6px 0 0;border-top:1px solid var(--border);margin-top:6px;display:flex;align-items:center;gap:4px;">
-          ${esPij(p)?'<span>🌙</span> Camiseta + pantalón · $99.900 con envío':'<span>🎁</span> Envío gratis · Lleva 2 por $125.000'}
+          <span>🎁</span> Lleva 2 por $125.000 · envío gratis
         </div>
       </div>`;
-    d.addEventListener('click',()=>openModal(p.id));
+    d.querySelector('.pcard-vis').insertAdjacentHTML('beforeend',masVend(p));
+    d.addEventListener('click',()=>openProduct(p.id));
     g.appendChild(d);
   });
 }
-renderGrid(P);
 
+// Tarjetas de pijama: grandes para las completas, pequeñas para las prendas sueltas
+function pijCard(p,grande){
+  const combo=p.tipo==='combo';
+  const ahorro=p.o?Math.round((1-p.p/p.o)*100):0;
+  return `<div class="pcard" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter')openProduct(${p.id})">
+    <div class="pcard-vis"${p.fit?' style="background:var(--white)"':''}>
+      ${combo?`<span class="sello" aria-label="Oferta: ${ahorro}% menos"><b>-${ahorro}%</b><span>OFERTA</span></span>`:''}
+      <img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos};${fitCss(p)}" loading="lazy">
+      ${masVend(p)}
+    </div>
+    <div class="pcard-body">
+      ${grande?`<div class="pcard-cat">${p.c}</div>`:''}
+      <div class="pcard-name">${p.n}</div>
+      ${estrellas(p)}
+      ${combo?`<div class="pcard-incl">${p.incl}</div>`:''}
+      <div><span class="pcard-price"${grande?' style="font-size:22px"':''}>${fmt(p.p)}</span>${p.o?`<span class="pcard-old"${grande?' style="font-size:13px"':''}>${fmt(p.o)}</span>`:''}</div>
+      ${grande?`<button class="pcard-ver" type="button">Elegir tallas</button>`:''}
+    </div>
+  </div>`;
+}
+function renderPij(conTitulo){
+  const sueltas=[...PIJ.filter(x=>x.tipo==='top'),...PIJ.filter(x=>x.tipo==='pants')];
+  document.getElementById('pijBlock').innerHTML=`
+    ${conTitulo?`<div class="pij-todo-h"><h2 style="font-size:clamp(22px,2.5vw,32px);font-weight:900;letter-spacing:-0.5px;">Pijamas de guardia</h2></div>`:''}
+    <div class="pij-sec-h"><div><h3>Pijama completa</h3><p>Suéter bordado + pantalón del mismo modelo</p></div><span class="pij-ahorro">Ahorras ${fmt(COMBOS[0].o-COMBOS[0].p)} en cada pijama</span></div>
+    <div class="pij-combos">${COMBOS.map(c=>pijCard(c,true)).join('')}</div>
+    <div class="pij-separa">¿Solo una prenda? Cómprala por separado</div>
+    <div class="pij-fila">Suéteres ${fmt(PIJ.find(x=>x.tipo==='top').p)} · Pantalones ${fmt(PIJ.find(x=>x.tipo==='pants').p)}</div>
+    <div class="pij-ind">${sueltas.map(x=>pijCard(x,false)).join('')}</div>`;
+}
+const ORGANOS=P.filter(p=>!esPij(p));
 function doFilter(t,btn){
-  document.querySelectorAll('.filt').forEach(b=>{ b.classList.toggle('on',b===btn); b.setAttribute('aria-selected',b===btn); });
-  renderGrid(t==='todo'?P:P.filter(p=>(p.cat||'organos')===t));
+  if(btn) document.querySelectorAll('.filt').forEach(b=>{ b.classList.toggle('on',b===btn); b.setAttribute('aria-selected',b===btn); });
+  const g=document.getElementById('pgrid'), pb=document.getElementById('pijBlock');
+  if(t==='pijamas'){ g.innerHTML=''; g.style.display='none'; }
+  else { g.style.display=''; renderGrid(ORGANOS); }
+  if(t==='organos'){ pb.innerHTML=''; pb.style.display='none'; }
+  else { pb.style.display=''; renderPij(t==='todo'); }
   document.getElementById('catTitle').textContent={todo:'Elige tu favorito',organos:'Elige tu órgano favorito',pijamas:'Arma tu pijama de guardia'}[t];
 }
+doFilter('todo');
 // ?cat=pijamas o ?cat=organos abre esa pestaña (sirve para las direcciones viejas)
 (function(){ const c=new URLSearchParams(location.search).get('cat'); const b=c&&document.querySelector('.filt[data-cat="'+c+'"]'); if(b) doFilter(c,b); })();
 
-// MODAL
+// ── PÁGINA DEL PRODUCTO ──
+// Cada producto tiene su página (dirección #p-nombre). Atrás del navegador vuelve a la tienda.
+const slug = p => p.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const FEATS_ORGANO = ['Relleno hipoalergénico premium','Costuras reforzadas doble hilo','Garantía 30 días por defectos de fábrica','Apto mayores de 3 años'];
+const MEDIDAS = [['S','72 cm','100 cm'],['M','76 cm','104 cm'],['L','84 cm','108 cm'],['XL','92 cm','110 cm']];
+const RESENA_CLAVE = {1:/coraz/i,2:/cerebro/i,3:/pulm/i,4:/ri[ñn][oó]n/i,6:/neurona/i,7:/muela/i,8:/f[eé]mur|hueso/i,9:/[uú]tero/i,10:/h[ií]gado/i,11:/ojo|ocular/i};
+let pp=null; // estado de la página abierta: {p, fotos, sel:{}, q}
+function pijDetalles(m){ return {
+  Cardio:['Corazón anatómico bordado','Estampado: corazones, aorta, stents, EKG, DAI y fonendos'],
+  Neuro:['Cerebro bordado','Estampado: cerebros, neuronas, sinapsis, plexos y vértebras'],
+  General:['Cápsulas «CAPS 500 mg» bordadas','Estampado: jeringas, curitas, ADN, tabletas y fonendos'],
+}[m]; }
+function openProduct(id,sinHistorial){
+  const p=porId(id); if(!p) return;
+  const pij=esPij(p), combo=p.tipo==='combo';
+  const vistas=new Set(), fotos=[];
+  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'}]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
+  pp={p,fotos,sel:{},q:1};
+  const vars = combo ? [{k:'top',lbl:'Talla del suéter',ops:TALLAS,medidas:true},{k:'pants',lbl:'Talla del pantalón',ops:TALLAS}]
+    : p.variantes&&p.variantes.length ? [{k:'v',lbl:p.varLabel||'Color de iris',ops:p.variantes.map(v=>v.replace(/^Talla /,'')),medidas:pij}] : [];
+  pp.vars=vars;
+  const ahorro=p.o?p.o-p.p:0;
+  const detalles = pij
+    ? (combo? [PIJ_MODELOS[p.modelo].sueter+', 100% algodón, manga corta','Pantalón largo con resorte, tela que no destiñe',...pijDetalles(p.modelo)]
+             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $99.900']
+             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $99.900'])
+    : FEATS_ORGANO;
+  const res = RESENA_CLAVE[p.id] ? TESTIMONIOS.filter(t=>RESENA_CLAVE[p.id].test(t.text)).slice(0,3) : [];
+  const rel = (pij ? [porId(1),porId(2),porId(6)] : [...[1,2,6].filter(x=>x!==p.id).map(porId),COMBOS[0]]).slice(0,3);
+  const cat = pij?'Pijamas':'Órganos de peluche';
+  const page=document.getElementById('ppage');
+  page.innerHTML=`
+  <div class="pp-bar"><div class="pp-bar-in"><button class="pp-volver" type="button" onclick="closeProduct()">← Volver a la tienda</button><span class="pp-marca">Sustancia P Merch</span></div></div>
+  <div class="pp-in">
+    <div class="pp-migas">Inicio › ${cat} › <b>${p.n}</b></div>
+    <div class="pp-top">
+      <div>
+        <div class="pp-gal-main">${combo?`<span class="sello"><b>-${Math.round(ahorro/p.o*100)}%</b><span>OFERTA</span></span>`:''}<img id="ppImg" src="${fotos[0].foto}" alt="${p.n}" style="object-position:${fotos[0].pos};${fitCss(fotos[0])}">${masVend(p)}</div>
+        ${fotos.length>1?`<div class="pp-th">${fotos.map((f,k)=>`<button type="button" class="${k?'':'on'}" aria-label="Foto ${k+1} de ${fotos.length}" onclick="ppFoto(${k})"><img src="${f.foto}" alt="" style="object-position:${f.pos};${fitCss(f)}" loading="lazy"></button>`).join('')}</div>`:''}
+      </div>
+      <div class="pp-info">
+        <div class="pp-cat">${p.c}</div>
+        <h1>${p.n}</h1>
+        ${estrellas(p)}
+        <div class="pp-precio"><span class="p">${fmt(p.p)}</span>${p.o?`<s>${fmt(p.o)}</s><span class="pp-ahorro">Ahorras ${fmt(ahorro)}</span>`:''}</div>
+        <p class="pp-desc">${p.d}</p>
+        ${combo?`<div class="pp-incl">
+          <div><img src="${p.top.foto}" alt="" style="object-position:55% 60%"><span><b>${p.top.n}</b>${fmt(p.top.p)} por separado</span></div>
+          <div><img src="${p.pants.foto}" alt="" style="object-position:50% 55%"><span><b>${p.pants.n}</b>${fmt(p.pants.p)} por separado</span></div></div>`:''}
+        ${!pij?`<div class="pp-conf" style="grid-template-columns:1fr"><div>🎁 Lleva 2 órganos por $125.000 y el envío es gratis</div></div>`:''}
+        ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
+          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false" onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div></div>`).join('')}
+        <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
+          <button class="pp-btn add" type="button" onclick="ppAgregar(false)">Agregar al carrito</button></div>
+        <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">⚡ Comprar ahora</button>
+        <div class="pp-conf">
+          <div>🚚 Envío gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</div>
+          <div>💵 Pago contraentrega (+${fmt(CONTRA_FEE)})</div>
+          <div>📦 Despacho en 1 día hábil</div>
+          <div>🛡️ Garantía por defectos de fábrica</div>
+        </div>
+      </div>
+    </div>
+    <div class="pp-secs${pij?'':' dos'}">
+      <div class="pp-sec"><h4>Detalles</h4><ul>${detalles.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      ${pij?`<div class="pp-sec" id="ppMedidas"><h4>Tabla de medidas</h4><table class="pp-med"><tr><th>Talla</th><th>Cintura</th><th>Largo</th></tr>${MEDIDAS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`:''}
+      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 día hábil y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir (+${fmt(CONTRA_FEE)}).</p></div>
+    </div>
+    ${res.length?`<div class="pp-h2">Reseñas ${estrellas(p)}</div><div class="pp-res">${res.map(t=>`<div class="pp-re"><span class="est">${t.stars}</span><p>${t.text}</p><b>${t.name}</b><span>${t.role}</span></div>`).join('')}</div>`:''}
+    <div class="pp-h2">Completa tu pedido</div>
+    <div class="pp-rel">${rel.map(r=>`<div class="pcard" role="button" tabindex="0" onclick="openProduct(${r.id})" onkeydown="if(event.key==='Enter')openProduct(${r.id})"><div class="pcard-vis">${esPij(r)?`<img src="${r.foto}" alt="${r.n}" style="object-position:${r.pos};${fitCss(r)}">`:`<img src="${PIMGS[r.id]}" alt="${r.n}">`}${masVend(r)}</div><div class="pcard-body"><div class="pcard-name">${r.n}</div>${estrellas(r)}<span class="pcard-price">${fmt(r.p)}</span>${r.o?`<span class="pcard-old">${fmt(r.o)}</span>`:''}</div></div>`).join('')}</div>
+  </div>`;
+  if(!sinHistorial && location.hash!=='#p-'+slug(p)) history.pushState({pp:p.id},'','#p-'+slug(p));
+  page.hidden=false; page.scrollTop=0;
+  document.body.style.overflow='hidden';
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'view_item', item_name: p.n });
+}
+function ppFoto(k){
+  const f=pp.fotos[k], im=document.getElementById('ppImg'); im.src=f.foto; im.style.objectPosition=f.pos;
+  document.querySelectorAll('.pp-th button').forEach((b,i)=>b.classList.toggle('on',i===k));
+}
+function ppSel(k,o,btn){
+  pp.sel[k]=o;
+  const g=document.getElementById('ppVar'+k); g.classList.remove('falta');
+  g.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+}
+function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; }
+function ppAgregar(comprar){
+  const {p,vars,sel,q}=pp;
+  const falta=vars.findIndex((v,k)=>!sel[k]);
+  if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
+  const conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
+  if(p.tipo==='combo'){
+    addToCart(conVar(p.top,'Talla '+sel[0]),q);
+    addToCart(conVar(p.pants,'Talla '+sel[1]),q);
+  } else if(vars.length){
+    const v=p.variantes.find(x=>x.replace(/^Talla /,'')===sel[0]);
+    addToCart(conVar(p,v),q);
+  } else addToCart(p,q);
+  if(comprar){ closeProduct(); openCo(false); }
+}
+function closeProduct(){
+  if(location.hash.startsWith('#p-') && history.state && history.state.pp){ history.back(); return; }
+  cerrarPagina();
+  if(location.hash.startsWith('#p-')) history.replaceState(null,'',location.pathname+location.search);
+}
+function cerrarPagina(){
+  const page=document.getElementById('ppage'); if(page.hidden) return;
+  page.hidden=true; page.innerHTML=''; pp=null;
+  document.body.style.overflow='';
+}
+function abrirDesdeDireccion(){
+  const h=decodeURIComponent(location.hash);
+  if(h.startsWith('#p-')){ const p=[...P,...COMBOS].find(x=>'#p-'+slug(x)===h); if(p){ openProduct(p.id,true); return; } }
+  cerrarPagina();
+}
+window.addEventListener('popstate',abrirDesdeDireccion);
+window.addEventListener('load',abrirDesdeDireccion); // si alguien entra con el enlace de un producto
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && pp && !document.getElementById('coOv')?.classList.contains('on')) closeProduct(); });
+
+// MODAL (ya no se usa para abrir productos; se deja por compatibilidad)
 function openModal(id){
   const p=P.find(x=>x.id===id);if(!p)return;
   cur=p;qty=1;
@@ -2129,6 +2475,10 @@ function openModal(id){
     mVis.innerHTML=`<img src="${PIMGS[p.id]}" style="width:100%;height:100%;object-fit:cover;object-position:center top;">`;
   } else {
     mVis.innerHTML=esPij(p)?visual(p,220):`<span id="mEmo">${p.e}</span>`;
+    if(esPij(p)&&p.mas.length){
+      const n=p.mas.length+1;
+      mVis.querySelector('.pij-vis').insertAdjacentHTML('beforeend',`<div class="pij-fotos">${Array.from({length:n},(_,k)=>`<button type="button" class="${k?'':'on'}" aria-pressed="${!k}" aria-label="Foto ${k+1} de ${n}" onclick="pijFoto(${k});event.stopPropagation()"></button>`).join('')}</div>`);
+    }
   }
   document.getElementById('mCat').textContent=p.c;
   document.getElementById('mName').textContent=p.n;
@@ -2137,6 +2487,8 @@ function openModal(id){
   document.getElementById('mQty').textContent=1;
   const o=document.getElementById('mOld');
   p.o?(o.textContent=fmt(p.o),o.style.display='inline'):(o.style.display='none');
+  // La lista de características es de los peluches; no aplica a las pijamas
+  document.querySelector('.modal-feats').style.display=esPij(p)?'none':'';
   // Variantes
   const varDiv = document.getElementById('mVariantes');
   const varBtns = document.getElementById('mVariantesBtns');
@@ -2199,7 +2551,7 @@ function buyNow(){
 function quickAdd(id){
   const p=P.find(x=>x.id===id);if(!p)return;
   // Con variantes (color de iris, talla) hay que elegir antes de agregar
-  if(p.variantes&&p.variantes.length){openModal(id);return;}
+  if(p.variantes&&p.variantes.length){openProduct(id);return;}
   addToCart(p,1);
 }
 
@@ -2222,13 +2574,14 @@ function changeQ(key,d){
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PROMO_PAIR_PRICE = 125000;  // 2 órganos de peluche
-const PIJ_COMBO_PRICE  = 99900;   // camiseta + pantalón, envío incluido
-const PIJ_ENVIO        = 10000;   // solo prendas sueltas de pijama
+const PIJ_COMBO_PRICE  = 99900;   // suéter + pantalón
+const ENVIO            = 15000;   // si la compra no llega a $100.000
+const ENVIO_GRATIS_DESDE = 100000; // envío gratis desde este valor (ya con promos)
 const CONTRA_FEE       = 5000;
 const rawTotal = () => cart.reduce((s,i)=>s+i.p*i.qty, 0);
 const totalQty = () => cart.reduce((s,i)=>s+i.qty, 0);
 const qtyDe = f => cart.filter(f).reduce((s,i)=>s+i.qty, 0);
-const organosQty = () => qtyDe(i=>!esPij(i));
+const organosQty = () => qtyDe(i=>!esPij(i)&&!esPan(i));
 const nTops  = () => qtyDe(i=>esPij(i)&&i.tipo==='top');
 const nPants = () => qtyDe(i=>esPij(i)&&i.tipo==='pants');
 const pijCombos = () => Math.min(nTops(), nPants());
@@ -2237,22 +2590,25 @@ const promoActive = () => organosQty() >= 2 || pijCombos() > 0;
 // Órganos: cada par = $125.000; si queda uno suelto, paga su precio (el más barato)
 const organosTotal = () => {
   const precios=[];
-  cart.filter(i=>!esPij(i)).forEach(it=>{ for(let k=0;k<it.qty;k++) precios.push(it.p); });
+  cart.filter(i=>!esPij(i)&&!esPan(i)).forEach(it=>{ for(let k=0;k<it.qty;k++) precios.push(it.p); });
   precios.sort((a,b)=>b-a);
   const pares=Math.floor(precios.length/2);
   return pares*PROMO_PAIR_PRICE + (precios.length%2 ? precios[precios.length-1] : 0);
 };
-// Pijamas: cada camiseta + pantalón = $99.900; lo que sobre, a precio normal
+// Pijamas: cada suéter + pantalón = $99.900; lo que sobre, a precio normal
 const pijTotal = () => {
   const c=pijCombos();
   const pTop=PIJ.find(x=>x.tipo==='top').p, pPants=PIJ.find(x=>x.tipo==='pants').p;
   return c*PIJ_COMBO_PRICE + (nTops()-c)*pTop + (nPants()-c)*pPants;
 };
-// Envío: gratis con cualquier órgano o pijama completa; $10.000 si solo hay prendas sueltas
-const envio = () => (!cart.length || organosQty()>0 || pijCombos()>0) ? 0 : PIJ_ENVIO;
+// Envío: gratis desde $100.000 (ya con promos); si no, $15.000
+// Pañoletas de la Colección Maya: siempre a su precio ($25.000), sin promo
+const panTotal = () => cart.filter(esPan).reduce((s,i)=>s+i.p*i.qty, 0);
+const subtotal = () => organosTotal()+pijTotal()+panTotal();
+const envio = () => (!cart.length || subtotal()>=ENVIO_GRATIS_DESDE) ? 0 : ENVIO;
 
-const sum = (contra=false) => cart.length ? organosTotal()+pijTotal()+envio()+(contra?CONTRA_FEE:0) : 0;
-const promoDiscount = () => rawTotal() - organosTotal() - pijTotal();
+const sum = (contra=false) => cart.length ? subtotal()+envio()+(contra?CONTRA_FEE:0) : 0;
+const promoDiscount = () => rawTotal() - organosTotal() - pijTotal() - panTotal();
 
 // Mensajes de promo para el carrito y el formulario
 function mensajePromo(){
@@ -2260,8 +2616,9 @@ function mensajePromo(){
   if(o>=2){ const pares=Math.floor(o/2); ok.push(pares+' par'+(pares>1?'es':'')+' de órganos × $125.000'+(o%2?' + 1 al precio normal':'')); }
   else if(o===1) falta.push('Agrega <b>1 órgano más</b> y lleva 2 por <b>$125.000</b>');
   if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $99.900');
-  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$99.900</b> con envío');
-  else if(pa>t) falta.push('Suma <b>una camiseta</b> y tu pijama completa sale <b>$99.900</b> con envío');
+  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$99.900</b>');
+  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$99.900</b>');
+  if(cart.length && envio()) falta.push('Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-subtotal())+'</b> para el <b>envío gratis</b>');
   const env = envio() ? ' · Envío '+fmt(envio()) : ' · Envío gratis';
   return { ok, falta, env };
 }
@@ -2307,6 +2664,7 @@ function renderCart(){
   document.getElementById('cpRawTotal').textContent = fmt(rawT);
   document.getElementById('cpTotal').textContent = fmt(total);
   document.getElementById('cpEnvio').textContent = envio() ? fmt(envio()) : 'Gratis 🎉';
+  document.getElementById('cpEnvio').classList.toggle('cp-sum-green', !envio());
   document.getElementById('coTotalVal').textContent = fmt(total);
 
   const promoRow = document.getElementById('cpPromoRow');

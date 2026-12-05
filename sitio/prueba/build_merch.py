@@ -1,0 +1,225 @@
+# Arma inicio-merch.html (inicio elegido) y guardado-inicio-chico-pijamas.html (para después) de Sustancia P Merch) a partir de index.html.
+# Uso, desde la carpeta sitio:  python3 prueba/build_merch.py
+# Sin Tag Manager, sin cobros y sin indexar. No toca index.html.
+import os
+import re
+s=open('index.html',encoding='utf-8',newline='').read().replace('\r\n','\n')
+def sub(a,b,flags=re.S):
+    global s
+    n=len(re.findall(a,s,flags)); assert n==1,(n,a[:60]); s=re.sub(a,lambda m:b,s,flags=flags)
+def rep(a,b,k=1):
+    global s
+    assert s.count(a)==k,(s.count(a),a); s=s.replace(a,b)
+ver=lambda f:str(int(os.path.getmtime(f)))
+
+sub(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->\n','')
+sub(r'<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(noscript\) -->\n','')
+rep('</head>','<meta name="robots" content="noindex">\n<link rel="stylesheet" href="prueba/cine.css?v='+ver('prueba/cine.css')+'">\n<link rel="stylesheet" href="prueba/merch.css?v='+ver('prueba/merch.css')+'">\n</head>')
+sub(r'<title>.*?</title>','<title>Vista previa · Inicio Sustancia P Merch</title>')
+rep('<a href="#catalogo">Catálogo</a>','<a href="#colecciones">Colecciones</a>\n    <a href="#catalogo">Catálogo</a>')
+
+CANDADO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+PIN='''<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="56" r="42" fill="var(--white)"/><circle cx="60" cy="56" r="34" fill="var(--blue-pale)"/><path d="M60 78 38 57a12 12 0 0 1 22-15 12 12 0 0 1 22 15Z" fill="var(--navy)"/><rect x="56" y="96" width="8" height="18" rx="3" fill="var(--white)"/></svg>'''
+
+def tarjeta_activa(cat,nombre,img,alt,desc,cta):
+    return f'''    <a class="col-card" href="#catalogo" data-ir-cat="{cat}">
+      <div class="col-vis"><span class="col-pill"><i></i>Disponible</span><img src="{img}" alt="{alt}" loading="lazy"><span class="col-name">{nombre}</span></div>
+      <div class="col-body"><p class="col-desc">{desc}</p><span class="col-cta">{cta} →</span></div>
+    </a>
+'''
+
+# ── Hero cinemático (como el de órganos) con pijamas + peluches. Tres versiones para comparar ──
+fl=lambda c,i:f'<div class="fl {c}" aria-hidden="true"><div class="fl-m"><img class="i-{i}" src="prueba/img/{i}.avif" alt=""></div></div>'
+OPS={
+ 'd':('Hero de órganos',
+      '<img src="prueba/img/chica-color.avif" data-movil="prueba/img/chica-ancha.avif" alt="Mujer abrazando un corazón y un cerebro de peluche">',
+      'Rigor científico.<br>Ternura máxima.'),
+ 'f':('Día y noche · hombre y perrito',
+      '<img class="dia" src="prueba/img/chica-color.avif" data-movil="prueba/img/chica-ancha.avif" alt="Mujer abrazando un corazón y un cerebro de peluche"><img class="noche" src="prueba/img/hombre-estudio.avif" alt="Hombre con la pijama Cardio abrazando a su perrito con pañoleta Cardio (foto de ejemplo)">',
+      'Para regalar.<br>Para descansar.'),
+ 'e':('Dueña y perrito',
+      '<img src="prueba/img/duena-perrito.avif" alt="Mujer con la pijama Cardio abrazando a su perrito con pañoleta Cardio (foto de ejemplo)">',
+      'Rigor científico.<br>Ternura máxima.'),
+ 'a':('Chica en pijama',
+      '<img src="prueba/img/pij-chica-cocina.avif" alt="Chica con la pijama Cardio tomando café">',
+      'Ciencia de día.<br>Ternura de noche.'),
+ 'b':('Día y noche',
+      '<img class="dia" src="prueba/img/chica-color.avif" data-movil="prueba/img/chica-ancha.avif" alt="Mujer abrazando un corazón y un cerebro de peluche"><img class="noche" src="prueba/img/pij-chica-cocina.avif" alt="Chica con la pijama Cardio tomando café">',
+      'Para regalar.<br>Para descansar.'),
+ 'c':('Pareja',
+      '<img src="prueba/img/pij-pareja.avif" alt="Pareja con la pijama Cardio brindando con café">',
+      'Rigor científico.<br>Ternura máxima.'),
+}
+def hero(op):
+    nombre,fotos,linea=OPS[op]
+    sw=''
+    ef='3' if op=='f' else '1'
+    return f'''<!-- HERO · SUSTANCIA P MERCH (versión {op.upper()} · {nombre}) -->
+<section class="cine cine-full ch op-{op}" data-efecto="{ef}">
+  <div class="ch-night"></div>
+  '''+fl('f1','corazon-ia')+fl('f2','utero-ia')+fl('f3','pulmones-ia')+f'''
+  <div class="ch-frame"><div class="ch-plate"></div><div class="ch-who">{fotos}</div></div>
+  '''+fl('f4','ojo-ia')+fl('f5','higado-ia')+fl('f6','cerebro-ia')+f'''
+  '''+(fl('fn g1','flota-panoleta-negra')+fl('fn g2','flota-panoleta-morada')+fl('fn g3','flota-pantalon')+fl('fn g4','flota-camiseta') if op=='f' else '')+f'''
+  <div class="ch-copy">
+    <div class="section-tag"><span class="section-tag-dot"></span> Sustancia P Merch · 2026</div>
+    <h1><span>Merch para</span><span>quienes viven</span><span>la medicina</span></h1>
+    <p>Órganos de peluche para regalar y pijamas para descansar después del turno. Con rigor científico, ternura máxima y envío a toda Colombia.</p>
+    <div class="ch-btns"><a href="#colecciones" class="btn btn-green">Ver colecciones →</a><a href="#catalogo" class="btn ghost">Ir a la tienda</a></div>
+    <div class="hero-metrics">
+      <div class="metric"><div class="metric-val">3.200+</div><div class="metric-label">Enviados</div></div>
+      <div class="metric"><div class="metric-val">4.7 ★</div><div class="metric-label">Calificación</div></div>
+      <div class="metric"><div class="metric-val">1 día</div><div class="metric-label">Despacho</div></div>
+      <div class="metric"><div class="metric-val">3</div><div class="metric-label">Colecciones</div></div>
+    </div>
+  </div>
+  <div class="ch-line">{linea}</div>
+</section>
+{sw}
+
+'''
+
+colecciones='''<!-- COLECCIONES -->
+<section class="col-section" id="colecciones">
+  <div class="col-inner">
+  <div class="col-hdr">
+    <div class="section-tag"><span class="section-tag-dot"></span> Nuestras colecciones</div>
+    <h2>Elige por dónde empezar</h2>
+    <p>Todo se compra en un solo carrito y se paga una sola vez.</p>
+  </div>
+  <div class="col-grid">
+'''+tarjeta_activa('organos','Órganos de peluche','prueba/img/chica-color.avif','Mujer abrazando un corazón y un cerebro de peluche','10 modelos anatómicos con relleno hipoalergénico. 2 por $125.000 y envío gratis.','Ver órganos')+tarjeta_activa('pijamas','Pijamas de dormir','prueba/img/pij-estudiando-blanco.avif','Pareja con la pijama Neuro estudiando','Suéter bordado 100% algodón y pantalón elástico que no destiñe. Tallas S a XL.','Ver pijamas')+f'''    <div class="col-card col-off" aria-label="Pines, agotados">
+      <div class="col-vis col-ilus"><span class="col-pill agotado"><i></i>Agotado</span>{PIN}<span class="col-name">Pines</span></div>
+      <div class="col-body"><p class="col-desc">Se agotaron. Te contamos cuando vuelvan.</p><span class="col-cta">Agotado</span></div>
+    </div>
+    <a class="col-card col-maya" href="#maya" aria-label="Colección Maya, disponible">
+      <div class="col-vis"><span class="col-pill"><i></i>Disponible</span><span class="col-100">100 %<small>para los perritos</small></span><img src="fotos/maya/neuro-blanca.avif" alt="Perrita sonriendo con la pañoleta Neuro blanca" loading="lazy"><span class="col-name">Colección Maya</span></div>
+      <div class="col-body"><p class="col-desc">Pañoletas para perritos a $25.000. El 100 % de las ganancias va a esterilizar y alimentar perritos.</p><span class="col-cta">Ver colección →</span></div>
+    </a>
+  </div>
+  </div>
+</section>
+
+'''
+
+# ── Colección Maya: pañoletas para perritos ($25.000). El 100 % de las ganancias va a esterilizar y alimentar perritos.
+# Diseño elegido por Paula: «Historia» (foto grande + eliges la tela). Las otras dos opciones quedan solo como fotos en
+# memoria/material-ia/perrito-real/opciones-seccion-maya/. El botón usa addMaya() de index.html (carrito real).
+HISTORIA='Esta colección lleva el nombre de Maya, una perrita que la fundadora rescató de la calle y que nos dejó este año.'
+op1=f'''<div class="m1">
+  <div class="m1-foto"><span class="m-sello"><b>100 %</b>para los<br>perritos</span><img id="m1Img" src="fotos/maya/neuro-blanca.avif" alt="Perrita sonriendo con la pañoleta Neuro blanca"></div>
+  <div class="m1-txt">
+    <div class="m-tag"><i></i>Colección Maya · Disponible</div>
+    <h2>Cada pañoleta ayuda a un perrito de la calle</h2>
+    <p class="m-lead">{HISTORIA}</p>
+    <div class="m1-impacto"><b>100 %</b><span>de las ganancias va a una fundación para <strong>esterilizar y alimentar</strong> perritos.</span></div>
+    <div class="m1-elige" role="group" aria-label="Elige la tela">
+      <button class="on" aria-pressed="true" data-i="301" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
+      <button aria-pressed="false" data-i="302" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
+    </div>
+    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="301">Agregar al carrito</button></div>
+  </div>
+</div>'''
+
+maya=f'''<!-- COLECCIÓN MAYA -->
+<section class="maya" id="maya">
+  <div class="maya-inner">{op1}</div>
+</section>
+
+'''
+sub(r'<!-- HERO -->\n<section class="hero">.*?</section>\n\n(?=<!-- TRUST BAR -->)','@@HERO@@')
+# sin body fijo en celular: rompe los pins
+rep('if(window.innerWidth <= 640){\n    document.body.style.top','if(false){\n    document.body.style.top')
+rep('if(window.innerWidth <= 640){\n    const scrollY','if(false){\n    const scrollY')
+rep('<!-- CATÁLOGO -->',colecciones+'<!-- CATÁLOGO -->')
+# Prueba (2026-12-05): fotos de órganos en estudio azul con el peluche REAL pegado encima (memoria/material-ia/organos-estudio/)
+# (2026-12-05) Paula pidió volver a la foto original del corazón; las fotos se trabajan después.
+# rep("  1:'fotos/corazon.jpg',","  1:'fotos/nitidas/corazon.avif',")
+# Paula: foto hecha por ChatGPT (primera versión de estudio + manos realistas), sin letras: el nombre y las medidas los pone la página.
+# Cuatro formas de mostrarlos para elegir: ?medidas=a|b|c|d (por ahora solo el Corazón tiene la foto nueva).
+rep('<!-- PÁGINA DEL PRODUCTO',maya+'<!-- PÁGINA DEL PRODUCTO')
+
+js='''<script>
+// Vista previa: aquí no se cobra ni se envían pedidos
+window.pagarWompi = window.pedirContraentrega = function(){
+  alert('Vista previa: aquí no se cobra ni se envían pedidos.');
+};
+// Vista previa: nombre y medidas encima de la foto del órgano (?medidas=a|b|c|d). Datos tomados de las fotos originales.
+const MED_ORG={1:{n:'Corazón',alto:'45 cm',ancho:'28 cm',t:'45 × 28 × 16 cm'}};
+// Paula (2026-12-05): por ahora fotos SIN nombre ni medidas; se decide cuando estén todas. Sin ?medidas= no se muestra nada.
+const MED_OP=(['a','b','c','d'].indexOf(new URLSearchParams(location.search).get('medidas'))>-1)?new URLSearchParams(location.search).get('medidas'):'';
+if(MED_OP) document.body.classList.add('med-'+MED_OP);
+function medHTML(id){ const m=MED_ORG[id]; if(!m) return '';
+  const regla='<span class="med-regla" aria-hidden="true"></span>';
+  if(MED_OP==='a') return `<div class="med med-a"><span class="med-nom">${m.n}<small>de peluche</small></span>${regla}<span class="med-alto">${m.alto}</span><span class="med-tam"><b>Tamaño:</b> ${m.t}<br><b>Material:</b> tela hipoalergénica</span></div>`;
+  if(MED_OP==='b') return `<div class="med med-b"><span class="med-et"><b>${m.n}</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="currentColor" stroke-width="2"/></svg>${m.t}</span></span></div>`;
+  if(MED_OP==='c') return `<div class="med med-c"><span class="med-nom">${m.n}<small>de peluche</small></span><span class="med-v"><i></i><em>${m.alto}</em></span><span class="med-h"><i></i><em>${m.ancho}</em></span></div>`;
+  return '';
+}
+function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div class="med-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="currentColor" stroke-width="2"/></svg><span><b>Tamaño</b> ${m.t}</span></div>`:''; }
+(function(){
+  const _rg=renderGrid; renderGrid=function(lista){ _rg(lista);
+    document.querySelectorAll('#pgrid .pcard').forEach(function(c,i){ const p=lista[i]; if(!p||!MED_ORG[p.id]) return;
+      c.querySelector('.pcard-vis').insertAdjacentHTML('beforeend',medHTML(p.id));
+      const nom=c.querySelector('.pcard-name'); if(nom) nom.insertAdjacentHTML('afterend',medDebajo(p.id)); }); };
+  const _op=openProduct; openProduct=function(id,sh){ _op(id,sh); if(!MED_ORG[id]) return;
+    const g=document.querySelector('#ppage .pp-gal-main'); if(g) g.insertAdjacentHTML('beforeend',medHTML(id));
+    const pr=document.querySelector('#ppage .pp-price, #ppage .pp-precio'); const h=document.querySelector('#ppage h1');
+    (pr||h)&&(pr||h).insertAdjacentHTML('afterend',medDebajo(id)); };
+  const b=document.querySelector('.filt.on'); if(b) doFilter(b.dataset.cat,b);
+})();
+// Vista previa: estética de las tarjetas de producto (?tarjeta=1..5)
+(function(){ var n=new URLSearchParams(location.search).get('tarjeta'); if(['1','2','3','4','5'].indexOf(n)>-1) document.body.classList.add('tj-'+n); })();
+(function(){ var q=new URLSearchParams(location.search), v=q.get('v2');
+  if(['1','2','3','4','5'].indexOf(v)>-1) document.body.classList.add('tj-2','v2-'+v);
+  // Elegida por Paula (2026-12-05): tarjeta 2.5 · Editorial con fondo suave. Es la de siempre si no se pide otra.
+  else if(!q.get('tarjeta')) document.body.classList.add('tj-2','v2-5'); })();
+// Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
+(function(){ var c=new URLSearchParams(location.search).get('carrito');
+  // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
+  if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';
+  document.body.classList.add('cart-'+c);
+  var EMO=/[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{2190}-\\u{21FF}]️?\\s?/gu;
+  function sinEmojis(root){ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n; while((n=w.nextNode())){ if(EMO.test(n.nodeValue)){ n.nodeValue=n.nodeValue.replace(EMO,''); } EMO.lastIndex=0; } }
+  var fotoDe=function(it){ return it.foto || (typeof PIMGS!=='undefined' && PIMGS[it.id]) || ''; };
+  var _rc=renderCart; renderCart=function(){ _rc();
+    var fichas=document.querySelectorAll('#cpItems .ci');
+    cart.forEach(function(it,i){ var f=fotoDe(it), b=fichas[i] && fichas[i].querySelector('.ci-emoji'); if(b && f) b.innerHTML='<img class="ci-foto" src="'+f+'" alt="'+it.n+'">'; });
+    sinEmojis(document.getElementById('cpanel')); };
+  sinEmojis(document.getElementById('cpanel'));
+})();
+// Colección Maya: elegir la tela cambia la foto y lo que se agrega al carrito
+document.querySelectorAll('.m1-elige button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.m1-elige button').forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
+    var im=document.getElementById('m1Img'); im.src='fotos/maya/'+b.dataset.k+'.avif'; im.alt='Perrita sonriendo con la pañoleta '+b.dataset.n;
+    document.getElementById('m1Add').dataset.i=b.dataset.i;
+  });
+});
+// Vista previa: estilo de la foto de los chicos estudiando (?pij=0 original, 1 azul, 2 cuarto blanco, 3 estudio liso, 4 azul pastel, 5 solo luz y color)
+(function(){ var n=new URLSearchParams(location.search).get('pij'); var im=document.querySelector('[data-ir-cat="pijamas"] img');
+  var f={'0':'merch-pij','1':'pij-estudiando-azul','2':'pij-estudiando-blanco','3':'pij-estudiando-liso','4':'pij-estudiando-pastel','5':'pij-estudiando-luz'};
+  if(im && f[n]) im.src='prueba/img/'+f[n]+'.avif'; })();
+// Vista previa: Pijama Cardio completa sin IA (?cardio=sinia): la foto real solo con más luz, sin cambiar el fondo
+(function(){ if(new URLSearchParams(location.search).get('cardio')!=='sinia') return;
+  COMBOS[0].foto='fotos/pijamas/cuarto-blanco/pijama-cardio-sinIA.avif'; COMBOS[0].pos='50% 40%';
+  var b=document.querySelector('.filt.on'); if(b) doFilter(b.dataset.cat,b); })();
+// Tarjeta de colección → abre esa pestaña del catálogo
+document.querySelectorAll('[data-ir-cat]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var cat=a.getAttribute('data-ir-cat');
+    var tab=document.querySelector('.filt[data-cat="'+cat+'"]');
+    if(tab && typeof doFilter==='function') doFilter(cat,tab);
+    document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>'''
+js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js')])
+rep('</body>',js+'\n</body>')
+# Elegido: hero de órganos (D) con paralaje suave. Guardado para después: chico con su perrito y pijamas (F).
+SALIDAS={'inicio-merch.html':'d','guardado-inicio-chico-pijamas.html':'f'}
+for nombre,op in SALIDAS.items():
+    open(nombre,'w',encoding='utf-8').write(s.replace('@@HERO@@',hero(op))); print(nombre)
+for viejo in [f'inicio-merch-{k}.html' for k in 'abcdef']:
+    if os.path.exists(viejo): os.remove(viejo)  # vistas previas de comparación ya decididas

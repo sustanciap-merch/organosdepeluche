@@ -22,9 +22,12 @@ Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué camb
 - Para probar compras usa `prueba-cinematica.html` (cobros desactivados). No hagas pedidos reales ni envíes datos al webhook sin permiso.
 
 ## Precios (fuente de verdad: el código, sección «Precios» de `index.html`)
-- Órganos de peluche: 2 por $125.000; uno suelto a su precio. Envío gratis.
-- Pijamas: camiseta $45.000, pantalón $70.000; camiseta + pantalón = $99.900 con envío. Prendas sueltas sin combo ni órganos: envío $10.000.
+- Órganos de peluche: todos a $65.000; 2 por $125.000.
+- Pijamas (modelos Cardio, Neuro y General): suéter $45.000, pantalón $75.000; suéter + pantalón = $99.900.
+- Envío: gratis si la compra (ya con promos) llega a $100.000; si no, $15.000. Una pijama completa sola ($99.900) paga envío: decisión de Paula.
 - Variantes (color de iris, talla) = renglones distintos en el carrito.
+- La «Pijama completa» (Cardio/Neuro/General) no es un producto aparte en el carrito: agrega el suéter y el pantalón con sus tallas y el carrito cobra $99.900.
+- Más vendidos, ventas y calificación: constantes `VENTAS`, `MAS_VENDIDOS`, `ORDEN_ORGANOS` y `CALIFICACION` en `index.html` (números de Paula, no inventar).
 
 ## Reglas de trabajo
 - Las imágenes deben verse como el producto real. ChatGPT puede limpiar fondos o ampliar bordes, pero no redibujar la felpa ni cambiar formas. Siempre mostrar antes/después.
