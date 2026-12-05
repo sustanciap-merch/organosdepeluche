@@ -457,9 +457,9 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 
 /* Menú en celular: «Comprar ahora» se acorta a «Comprar» para que quepa el carrito */
 @media(max-width:640px){
-  .cart-menu header .btn-hdr-green{font-size:0;padding:8px 12px;gap:0;}
-  .cart-menu header .btn-hdr-green::after{content:"Comprar";font-size:12px;}
-  .cart-menu header .hdr-actions{gap:6px;}
+  header .btn-hdr-green{font-size:0;padding:8px 12px;gap:0;}
+  header .btn-hdr-green::after{content:"Comprar";font-size:12px;}
+  header .hdr-actions{gap:6px;}
 }
 /* Estilos del carrito en el menú (vista previa ?menu=1..4; 1 = pastilla con borde) */
 /* 2 · Solo ícono con número */
@@ -567,6 +567,31 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
   .cl-d .col-titulo{font-size:16px;}
   .cl-a .col-titulo{font-size:16px;}
 }
+
+/* ── Inicio: Colecciones → Reseñas → Mapa. Catálogo, Maya y «Cómo funciona» solo dentro de cada colección ── */
+#catalogo,#maya,#proceso,.col-volver{display:none;}
+.modo-col .pin-spacer:has(.cine),.modo-col .cine,.modo-col .stats,.modo-col #colecciones,.modo-col #testimonios,.modo-col #mapa{display:none !important;}
+.modo-col .col-volver{display:flex;align-items:center;gap:14px;max-width:1200px;margin:24px auto 0;padding:0 80px;box-sizing:content-box;}
+.col-volver-btn{display:inline-flex;align-items:center;padding:8px 16px;border-radius:var(--r-pill);background:var(--off);color:var(--navy);font-weight:800;font-size:13.5px;text-decoration:none;}
+.col-volver-btn:hover{background:var(--blue-pale);}
+.col-volver-migas{font-size:13px;font-weight:600;color:var(--muted);}
+.col-volver-migas b{color:var(--navy);font-weight:800;}
+.modo-col[data-col="organos"] #catalogo,.modo-col[data-col="pijamas"] #catalogo{display:block;}
+.modo-col[data-col="maya"] #maya{display:block;}
+.modo-col #catalogo .cat-tabs,.modo-col #catalogo .cat-label>div:first-child{display:none !important;}
+.modo-col #catalogo{padding-top:20px;}
+.nav-row a.on{background:var(--blue-pale);color:var(--navy);}
+@media(max-width:1024px){
+  .modo-col .col-volver{padding:0 20px;}
+  /* En tablet y celular el menú de colecciones va en una franja debajo del encabezado */
+  header{height:auto;flex-wrap:wrap;row-gap:0;padding-top:10px;}
+  header .nav-row{display:flex !important;order:3;flex:0 0 100%;gap:5px;margin:10px -20px 0;padding:8px 16px;border-top:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+  header .nav-row::-webkit-scrollbar{display:none;}
+  header .nav-row a{white-space:nowrap;background:var(--off);border-radius:var(--r-pill);padding:7px 11px;font-size:12.5px;color:var(--navy);font-weight:700;}
+  header .nav-row a.on{background:var(--navy);color:var(--white);}
+  .col-section,#testimonios,#mapa{scroll-margin-top:130px;}
+}
+@media(max-width:640px){ .modo-col .col-volver{padding:0 16px;margin-top:16px;} .col-volver-migas{display:none;} }
 
 /* ── Tablet ── */
 @media(max-width:1024px){

@@ -17,12 +17,16 @@ sub(r'<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(n
 rep('</head>','<meta name="robots" content="noindex">\n<link rel="stylesheet" href="prueba/cine.css?v='+ver('prueba/cine.css')+'">\n<link rel="stylesheet" href="prueba/merch.css?v='+ver('prueba/merch.css')+'">\n</head>')
 sub(r'<title>.*?</title>','<title>Vista previa · Inicio Sustancia P Merch</title>')
 rep('<a href="#catalogo">Catálogo</a>','<a href="#colecciones">Colecciones</a>\n    <a href="#catalogo">Catálogo</a>')
+# Paula (2026-12-05): el menú solo lleva a las colecciones; el inicio queda Colecciones → Reseñas → Mapa.
+sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#c-organos">Órganos de peluche</a>\n    <a href="#c-pijamas">Pijamas</a>\n    <a href="#c-maya">Colección Maya</a>\n  </div>')
+rep('<a href="#catalogo">Ver colección →</a>','<a href="#colecciones">Ver colecciones →</a>')
+rep('<a href="#catalogo" class="btn-hdr-green">Comprar ahora →</a>','<a href="#colecciones" class="btn-hdr-green">Comprar ahora →</a>')
 
 CANDADO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
 PIN='''<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="56" r="42" fill="var(--white)"/><circle cx="60" cy="56" r="34" fill="var(--blue-pale)"/><path d="M60 78 38 57a12 12 0 0 1 22-15 12 12 0 0 1 22 15Z" fill="var(--navy)"/><rect x="56" y="96" width="8" height="18" rx="3" fill="var(--white)"/></svg>'''
 
 def tarjeta_activa(cat,nombre,img,alt,desc,cta):
-    return f'''    <a class="col-card" href="#catalogo" data-ir-cat="{cat}">
+    return f'''    <a class="col-card" href="#c-{cat}" data-ir-cat="{cat}">
       <div class="col-vis"><span class="col-pill"><i></i>Disponible</span><img src="{img}" alt="{alt}" loading="lazy"><span class="col-name">{nombre}</span></div>
       <div class="col-body"><p class="col-desc">{desc}</p><span class="col-cta">{cta} →</span></div>
     </a>
@@ -65,7 +69,7 @@ def hero(op):
     <div class="section-tag"><span class="section-tag-dot"></span> Sustancia P Merch · 2026</div>
     <h1><span>Merch para</span><span>quienes viven</span><span>la medicina</span></h1>
     <p>Órganos de peluche para regalar y pijamas para descansar después del turno. Con rigor científico, ternura máxima y envío a toda Colombia.</p>
-    <div class="ch-btns"><a href="#colecciones" class="btn btn-green">Ver colecciones →</a><a href="#catalogo" class="btn ghost">Ir a la tienda</a></div>
+    <div class="ch-btns"><a href="#colecciones" class="btn btn-green">Ver colecciones →</a><a href="#c-organos" class="btn ghost">Ver órganos</a></div>
     <div class="hero-metrics">
       <div class="metric"><div class="metric-val">3.200+</div><div class="metric-label">Enviados</div></div>
       <div class="metric"><div class="metric-val">4.7 ★</div><div class="metric-label">Calificación</div></div>
@@ -92,7 +96,7 @@ colecciones='''<!-- COLECCIONES -->
       <div class="col-vis col-ilus"><span class="col-pill agotado"><i></i>Agotado</span>{PIN}<span class="col-name">Pines</span></div>
       <div class="col-body"><p class="col-desc">Se agotaron. Te contamos cuando vuelvan.</p><span class="col-cta">Agotado</span></div>
     </div>
-    <a class="col-card col-maya" href="#maya" aria-label="Colección Maya, disponible">
+    <a class="col-card col-maya" href="#c-maya" aria-label="Colección Maya, disponible">
       <div class="col-vis"><span class="col-pill"><i></i>Disponible</span><span class="col-100">100 %<small>para los perritos</small></span><img src="fotos/maya/neuro-blanca.avif" alt="Perrita sonriendo con la pañoleta Neuro blanca" loading="lazy"><span class="col-name">Colección Maya</span></div>
       <div class="col-body"><p class="col-desc">Pañoletas para perritos a $25.000. El 100 % de las ganancias va a esterilizar y alimentar perritos.</p><span class="col-cta">Ver colección →</span></div>
     </a>
@@ -131,7 +135,11 @@ sub(r'<!-- HERO -->\n<section class="hero">.*?</section>\n\n(?=<!-- TRUST BAR --
 # sin body fijo en celular: rompe los pins
 rep('if(window.innerWidth <= 640){\n    document.body.style.top','if(false){\n    document.body.style.top')
 rep('if(window.innerWidth <= 640){\n    const scrollY','if(false){\n    const scrollY')
-rep('<!-- CATÁLOGO -->',colecciones+'<!-- CATÁLOGO -->')
+volver='''<!-- VISTA DE UNA COLECCIÓN: barra para volver al inicio -->
+<div class="col-volver" id="colVolver"><a href="#colecciones" class="col-volver-btn">← Inicio</a><span class="col-volver-migas">Colecciones · <b id="colVolverNombre"></b></span></div>
+
+'''
+rep('<!-- CATÁLOGO -->',colecciones+volver+'<!-- CATÁLOGO -->')
 # Prueba (2026-12-05): fotos de órganos en estudio azul con el peluche REAL pegado encima (memoria/material-ia/organos-estudio/)
 # (2026-12-05) Paula pidió volver a la foto original del corazón; las fotos se trabajan después.
 # rep("  1:'fotos/corazon.jpg',","  1:'fotos/nitidas/corazon.avif',")
@@ -242,16 +250,31 @@ document.querySelectorAll('.m1-elige button').forEach(function(b){
 (function(){ if(new URLSearchParams(location.search).get('cardio')!=='sinia') return;
   COMBOS[0].foto='fotos/pijamas/cuarto-blanco/pijama-cardio-sinIA.avif'; COMBOS[0].pos='50% 40%';
   var b=document.querySelector('.filt.on'); if(b) doFilter(b.dataset.cat,b); })();
-// Tarjeta de colección → abre esa pestaña del catálogo
-document.querySelectorAll('[data-ir-cat]').forEach(function(a){
-  a.addEventListener('click',function(e){
-    e.preventDefault();
-    var cat=a.getAttribute('data-ir-cat');
-    var tab=document.querySelector('.filt[data-cat="'+cat+'"]');
-    if(tab && typeof doFilter==='function') doFilter(cat,tab);
-    document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
-  });
-});
+// Colecciones como vistas propias: #c-organos, #c-pijamas, #c-maya (Paula, 2026-12-05).
+// El inicio muestra hero → colecciones → reseñas → mapa; al entrar a una colección solo se ven sus productos.
+var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Colección Maya'};
+function refrescarScroll(){ if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },60); }
+function verColeccion(c,sinHist){ if(!NOMBRE_COL[c]) return;
+  document.body.classList.add('modo-col'); document.body.dataset.col=c;
+  document.getElementById('colVolverNombre').textContent=NOMBRE_COL[c];
+  if(c!=='maya' && typeof doFilter==='function') doFilter(c,document.querySelector('.filt[data-cat="'+c+'"]'));
+  document.querySelectorAll('.nav-row a').forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#c-'+c); });
+  if(!sinHist && location.hash!=='#c-'+c) history.pushState({col:c},'','#c-'+c);
+  window.scrollTo(0,0); if(window.lenis) lenis.scrollTo(0,{immediate:true}); refrescarScroll(); }
+function verInicio(destino,sinHist){ var estaba=document.body.classList.contains('modo-col');
+  document.body.classList.remove('modo-col'); delete document.body.dataset.col;
+  document.querySelectorAll('.nav-row a').forEach(function(a){ a.classList.remove('on'); });
+  if(!sinHist && location.hash.indexOf('#c-')===0) history.pushState({},'',location.pathname+location.search+(destino||''));
+  refrescarScroll();
+  if(destino){ setTimeout(function(){ var el=document.querySelector(destino); if(el) el.scrollIntoView({behavior:estaba?'auto':'smooth'}); },estaba?120:0); }
+  else if(estaba) window.scrollTo(0,0); }
+document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href');
+  if(h.indexOf('#c-')===0){ e.preventDefault(); verColeccion(h.slice(3)); return; }
+  if(h==='#' && a.classList.contains('logo')){ e.preventDefault(); verInicio('',false); window.scrollTo(0,0); return; }
+  if(document.body.classList.contains('modo-col') && ['#colecciones','#testimonios','#mapa'].indexOf(h)>-1){ e.preventDefault(); verInicio(h); } });
+function rutaColeccion(){ var h=location.hash; if(h.indexOf('#c-')===0) verColeccion(h.slice(3),true); else if(h.indexOf('#p-')!==0 && document.body.classList.contains('modo-col')) verInicio('',true); }
+window.addEventListener('popstate',rutaColeccion);
+rutaColeccion();
 </script>'''
 js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js')])
 rep('</body>',js+'\n</body>')
