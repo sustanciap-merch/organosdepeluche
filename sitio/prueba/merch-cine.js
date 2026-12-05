@@ -33,7 +33,7 @@
 
   // Scroll suave; se detiene mientras haya carrito, ficha o formulario abiertos
   if(window.Lenis){
-    const lenis = new Lenis({ lerp:.1, anchors:{ offset:-hh() } });
+    const lenis = window.lenis = new Lenis({ lerp:.1, anchors:{ offset:-hh() } });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t=>lenis.raf(t*1000));
     gsap.ticker.lagSmoothing(0);

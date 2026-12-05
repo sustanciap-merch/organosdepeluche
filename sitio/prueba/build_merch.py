@@ -17,8 +17,8 @@ sub(r'<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(n
 rep('</head>','<meta name="robots" content="noindex">\n<link rel="stylesheet" href="prueba/cine.css?v='+ver('prueba/cine.css')+'">\n<link rel="stylesheet" href="prueba/merch.css?v='+ver('prueba/merch.css')+'">\n</head>')
 sub(r'<title>.*?</title>','<title>Vista previa · Inicio Sustancia P Merch</title>')
 rep('<a href="#catalogo">Catálogo</a>','<a href="#colecciones">Colecciones</a>\n    <a href="#catalogo">Catálogo</a>')
-# Paula (2026-12-05): el menú solo lleva a las colecciones; el inicio queda Colecciones → Reseñas → Mapa.
-sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#c-organos">Órganos de peluche</a>\n    <a href="#c-pijamas">Pijamas</a>\n    <a href="#c-maya">Mascotas</a>\n  </div>')
+# Paula (2026-12-05): menú como antes (Colecciones · Reseñas · Dónde llegamos · Contacto); inicio Colecciones → Reseñas → Mapa.
+sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#colecciones">Colecciones</a>\n    <a href="#testimonios">Reseñas</a>\n    <a href="#mapa">Dónde llegamos</a>\n    <a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20los%20%C3%B3rganos%20de%20peluche" target="_blank" rel="noopener">Contacto</a>\n  </div>')
 rep('<a href="#catalogo">Ver colección →</a>','<a href="#colecciones">Ver colecciones →</a>')
 rep('<a href="#catalogo" class="btn-hdr-green">Comprar ahora →</a>','<a href="#colecciones" class="btn-hdr-green">Comprar ahora →</a>')
 
@@ -135,8 +135,8 @@ sub(r'<!-- HERO -->\n<section class="hero">.*?</section>\n\n(?=<!-- TRUST BAR --
 # sin body fijo en celular: rompe los pins
 rep('if(window.innerWidth <= 640){\n    document.body.style.top','if(false){\n    document.body.style.top')
 rep('if(window.innerWidth <= 640){\n    const scrollY','if(false){\n    const scrollY')
-volver='''<!-- VISTA DE UNA COLECCIÓN: barra para volver al inicio -->
-<div class="col-volver" id="colVolver"><a href="#colecciones" class="col-volver-btn">← Inicio</a><span class="col-volver-migas">Colecciones · <b id="colVolverNombre"></b></span></div>
+volver='''<!-- COLECCIÓN ABIERTA: nombre y botón para cerrarla -->
+<div class="col-volver" id="colVolver"><span class="col-volver-migas">Colección<b id="colVolverNombre"></b></span><button type="button" class="col-volver-btn" id="colCerrar">Cerrar ✕</button></div>
 
 '''
 rep('<!-- CATÁLOGO -->',colecciones+volver+'<!-- CATÁLOGO -->')
@@ -250,31 +250,24 @@ document.querySelectorAll('.m1-elige button').forEach(function(b){
 (function(){ if(new URLSearchParams(location.search).get('cardio')!=='sinia') return;
   COMBOS[0].foto='fotos/pijamas/cuarto-blanco/pijama-cardio-sinIA.avif'; COMBOS[0].pos='50% 40%';
   var b=document.querySelector('.filt.on'); if(b) doFilter(b.dataset.cat,b); })();
-// Colecciones como vistas propias: #c-organos, #c-pijamas, #c-maya (Paula, 2026-12-05).
-// El inicio muestra hero → colecciones → reseñas → mapa; al entrar a una colección solo se ven sus productos.
-var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Mascotas'};
+// Colecciones: al tocar una tarjeta se abren sus productos justo debajo, en la misma página (Paula, 2026-12-05).
+// Tocar la misma otra vez (o «Cerrar») la cierra. El inicio sigue: colecciones → reseñas → mapa.
+var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Colección Maya'};
 function refrescarScroll(){ if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },60); }
-function verColeccion(c,sinHist){ if(!NOMBRE_COL[c]) return;
-  document.body.classList.add('modo-col'); document.body.dataset.col=c;
+function irA(el){ var y=el.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+16);
+  if(window.lenis) lenis.scrollTo(y,{duration:.8}); else window.scrollTo({top:y,behavior:'smooth'}); }
+function abrirColeccion(c){ if(!NOMBRE_COL[c]) return;
+  if(document.body.dataset.abierta===c){ cerrarColeccion(); return; }
+  document.body.dataset.abierta=c;
   document.getElementById('colVolverNombre').textContent=NOMBRE_COL[c];
   if(c!=='maya' && typeof doFilter==='function') doFilter(c,document.querySelector('.filt[data-cat="'+c+'"]'));
-  document.querySelectorAll('.nav-row a').forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#c-'+c); });
-  if(!sinHist && location.hash!=='#c-'+c) history.pushState({col:c},'','#c-'+c);
-  window.scrollTo(0,0); if(window.lenis) lenis.scrollTo(0,{immediate:true}); refrescarScroll(); }
-function verInicio(destino,sinHist){ var estaba=document.body.classList.contains('modo-col');
-  document.body.classList.remove('modo-col'); delete document.body.dataset.col;
-  document.querySelectorAll('.nav-row a').forEach(function(a){ a.classList.remove('on'); });
-  if(!sinHist && location.hash.indexOf('#c-')===0) history.pushState({},'',location.pathname+location.search+(destino||''));
-  refrescarScroll();
-  if(destino){ setTimeout(function(){ var el=document.querySelector(destino); if(el) el.scrollIntoView({behavior:estaba?'auto':'smooth'}); },estaba?120:0); }
-  else if(estaba) window.scrollTo(0,0); }
-document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href');
-  if(h.indexOf('#c-')===0){ e.preventDefault(); verColeccion(h.slice(3)); return; }
-  if(h==='#' && a.classList.contains('logo')){ e.preventDefault(); verInicio('',false); window.scrollTo(0,0); return; }
-  if(document.body.classList.contains('modo-col') && ['#colecciones','#testimonios','#mapa'].indexOf(h)>-1){ e.preventDefault(); verInicio(h); } });
-function rutaColeccion(){ var h=location.hash; if(h.indexOf('#c-')===0) verColeccion(h.slice(3),true); else if(h.indexOf('#p-')!==0 && document.body.classList.contains('modo-col')) verInicio('',true); }
-window.addEventListener('popstate',rutaColeccion);
-rutaColeccion();
+  document.querySelectorAll('#colecciones .col-card').forEach(function(k){ k.classList.toggle('abierta',k.getAttribute('href')==='#c-'+c); });
+  refrescarScroll(); setTimeout(function(){ irA(document.getElementById('colVolver')); },80); }
+function cerrarColeccion(){ delete document.body.dataset.abierta;
+  document.querySelectorAll('#colecciones .col-card').forEach(function(k){ k.classList.remove('abierta'); });
+  refrescarScroll(); setTimeout(function(){ irA(document.getElementById('colecciones')); },80); }
+document.getElementById('colCerrar').addEventListener('click',cerrarColeccion);
+document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#c-"]'); if(!a) return; e.preventDefault(); abrirColeccion(a.getAttribute('href').slice(3)); });
 </script>'''
 js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js')])
 rep('</body>',js+'\n</body>')

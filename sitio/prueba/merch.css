@@ -568,30 +568,23 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
   .cl-a .col-titulo{font-size:16px;}
 }
 
-/* ── Inicio: Colecciones → Reseñas → Mapa. Catálogo, Maya y «Cómo funciona» solo dentro de cada colección ── */
+/* ── Inicio: Colecciones → (colección abierta) → Reseñas → Mapa ──
+   Debajo de las tarjetas no se ve nada hasta que la clienta toca una colección; ahí se abren sus productos (Paula, 2026-12-05). */
 #catalogo,#maya,#proceso,.col-volver{display:none;}
-.modo-col .pin-spacer:has(.cine),.modo-col .cine,.modo-col .stats,.modo-col #colecciones,.modo-col #testimonios,.modo-col #mapa{display:none !important;}
-.modo-col .col-volver{display:flex;align-items:center;gap:14px;max-width:1200px;margin:24px auto 0;padding:0 80px;box-sizing:content-box;}
-.col-volver-btn{display:inline-flex;align-items:center;padding:8px 16px;border-radius:var(--r-pill);background:var(--off);color:var(--navy);font-weight:800;font-size:13.5px;text-decoration:none;}
+[data-abierta] .col-volver{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1200px;margin:8px auto 0;padding:14px 80px 0;box-sizing:content-box;scroll-margin-top:120px;}
+.col-volver-migas{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.col-volver-migas b{display:block;font-size:24px;letter-spacing:-.5px;text-transform:none;color:var(--text);font-weight:900;margin-top:2px;}
+.col-volver-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:0;border-radius:var(--r-pill);background:var(--off);color:var(--navy);font-family:var(--font);font-weight:800;font-size:13.5px;cursor:pointer;}
 .col-volver-btn:hover{background:var(--blue-pale);}
-.col-volver-migas{font-size:13px;font-weight:600;color:var(--muted);}
-.col-volver-migas b{color:var(--navy);font-weight:800;}
-.modo-col[data-col="organos"] #catalogo,.modo-col[data-col="pijamas"] #catalogo{display:block;}
-.modo-col[data-col="maya"] #maya{display:block;}
-.modo-col #catalogo .cat-tabs,.modo-col #catalogo .cat-label>div:first-child{display:none !important;}
-.modo-col #catalogo{padding-top:20px;}
-.nav-row a.on{background:var(--blue-pale);color:var(--navy);}
-@media(max-width:1024px){
-  .modo-col .col-volver{padding:0 20px;}
-  /* En tablet y celular el menú de colecciones va en una franja debajo del encabezado */
-  header{height:auto;flex-wrap:wrap;row-gap:0;padding-top:10px;}
-  header .nav-row{display:flex !important;order:3;flex:0 0 100%;gap:5px;margin:10px -20px 0;padding:8px 16px;border-top:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
-  header .nav-row::-webkit-scrollbar{display:none;}
-  header .nav-row a{white-space:nowrap;background:var(--off);border-radius:var(--r-pill);padding:7px 11px;font-size:12.5px;color:var(--navy);font-weight:700;}
-  header .nav-row a.on{background:var(--navy);color:var(--white);}
-  .col-section,#testimonios,#mapa{scroll-margin-top:130px;}
-}
-@media(max-width:640px){ .modo-col .col-volver{padding:0 16px;margin-top:16px;} .col-volver-migas{display:none;} }
+[data-abierta="organos"] #catalogo,[data-abierta="pijamas"] #catalogo{display:block;}
+[data-abierta="maya"] #maya{display:block;}
+[data-abierta] #catalogo .cat-tabs,[data-abierta] #catalogo .cat-label>div:first-child{display:none !important;}
+[data-abierta] #catalogo{padding-top:16px;}
+/* la tarjeta de la colección abierta queda marcada */
+.col-card.abierta{box-shadow:0 0 0 2px var(--navy);}
+.col-card.abierta .col-cta{color:var(--navy);}
+@media(max-width:1024px){ [data-abierta] .col-volver{padding:14px 20px 0;} }
+@media(max-width:640px){ [data-abierta] .col-volver{padding:12px 16px 0;} .col-volver-migas b{font-size:20px;} }
 
 /* ── Tablet ── */
 @media(max-width:1024px){
