@@ -1720,7 +1720,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 </style>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="prueba/cine.css?v=1796307027">
-<link rel="stylesheet" href="prueba/merch.css?v=1796514379">
+<link rel="stylesheet" href="prueba/merch.css?v=1796514752">
 </head>
 <body>
 
@@ -1883,10 +1883,10 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     <p class="m-lead">Esta colección lleva el nombre de Maya, una perrita que la fundadora rescató de la calle y que nos dejó este año.</p>
     <div class="m1-impacto"><b>100 %</b><span>de las ganancias va a una fundación para <strong>esterilizar y alimentar</strong> perritos.</span></div>
     <div class="m1-elige" role="group" aria-label="Elige la tela">
-      <button class="on" aria-pressed="true" data-i="301" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
-      <button aria-pressed="false" data-i="302" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
+      <button class="on" aria-pressed="true" data-i="401" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
+      <button aria-pressed="false" data-i="402" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
     </div>
-    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="301">Agregar al carrito</button></div>
+    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="401">Agregar al carrito</button></div>
   </div>
 </div></div>
 </section>
@@ -2281,8 +2281,8 @@ const esPij=p=>p.cat==='pijamas';
 // El 100 % de las ganancias va a una fundación que esteriliza y alimenta perritos (dato de Paula, 2026-12-04).
 // No entran en la promo de órganos ni en la de pijamas.
 const MAYA=[
-  {id:301,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif'},
-  {id:302,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Cardio negra',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/cardio-negra.avif'},
+  {id:401,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif'},
+  {id:402,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Cardio negra',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/cardio-negra.avif'},
 ];
 const esPan=p=>p.cat==='panoletas';
 function addMaya(id){ const p=MAYA.find(x=>x.id===id); if(p) addToCart(p,1); }
@@ -2362,14 +2362,13 @@ function pijCard(p,grande){
       ${combo?`<span class="sello" aria-label="Oferta: ${ahorro}% menos"><b>-${ahorro}%</b><span>OFERTA</span></span>`:''}
       <img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos};${fitCss(p)}" loading="lazy">
       ${masVend(p)}
+      <button class="padd" type="button" aria-label="Elegir talla de ${p.n}" onclick="openProduct(${p.id});event.stopPropagation()">+ Carrito</button>
     </div>
     <div class="pcard-body">
-      ${grande?`<div class="pcard-cat">${p.c}</div>`:''}
+      <div class="pcard-cat">${p.c}</div>
       <div class="pcard-name">${p.n}</div>
       ${estrellas(p)}
-      ${combo?`<div class="pcard-incl">${p.incl}</div>`:''}
-      <div><span class="pcard-price"${grande?' style="font-size:22px"':''}>${fmt(p.p)}</span>${p.o?`<span class="pcard-old"${grande?' style="font-size:13px"':''}>${fmt(p.o)}</span>`:''}</div>
-      ${grande?`<button class="pcard-ver" type="button">Elegir tallas</button>`:''}
+      <div class="pcard-foot"><div><span class="pcard-price">${fmt(p.p)}</span>${p.o?`<span class="pcard-old">${fmt(p.o)}</span>`:''}</div></div>
     </div>
   </div>`;
 }

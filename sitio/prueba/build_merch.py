@@ -118,10 +118,10 @@ op1=f'''<div class="m1">
     <p class="m-lead">{HISTORIA}</p>
     <div class="m1-impacto"><b>100 %</b><span>de las ganancias va a una fundación para <strong>esterilizar y alimentar</strong> perritos.</span></div>
     <div class="m1-elige" role="group" aria-label="Elige la tela">
-      <button class="on" aria-pressed="true" data-i="301" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
-      <button aria-pressed="false" data-i="302" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
+      <button class="on" aria-pressed="true" data-i="401" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
+      <button aria-pressed="false" data-i="402" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
     </div>
-    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="301">Agregar al carrito</button></div>
+    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="401">Agregar al carrito</button></div>
   </div>
 </div>'''
 
@@ -146,6 +146,29 @@ rep('<!-- CATÁLOGO -->',colecciones+volver+'<!-- CATÁLOGO -->')
 # Paula: foto hecha por ChatGPT (primera versión de estudio + manos realistas), sin letras: el nombre y las medidas los pone la página.
 # Cuatro formas de mostrarlos para elegir: ?medidas=a|b|c|d (por ahora solo el Corazón tiene la foto nueva).
 rep('<!-- PÁGINA DEL PRODUCTO',maya+'<!-- PÁGINA DEL PRODUCTO')
+
+# Paula (2026-12-05): «unifiquemos el contenido de las tarjetas de pijamas y órganos».
+# Todas las tarjetas llevan lo mismo y en el mismo orden: sellos y «+» sobre la foto · categoría · nombre y precio · estrellas.
+# En pijamas el «+» abre la ficha para elegir la talla (no se puede agregar sin talla).
+sub(r"function pijCard\(p,grande\)\{.*?\n\}\n",r"""function pijCard(p,grande){
+  const combo=p.tipo==='combo';
+  const ahorro=p.o?Math.round((1-p.p/p.o)*100):0;
+  return `<div class="pcard" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter')openProduct(${p.id})">
+    <div class="pcard-vis"${p.fit?' style="background:var(--white)"':''}>
+      ${combo?`<span class="sello" aria-label="Oferta: ${ahorro}% menos"><b>-${ahorro}%</b><span>OFERTA</span></span>`:''}
+      <img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos};${fitCss(p)}" loading="lazy">
+      ${masVend(p)}
+      <button class="padd" type="button" aria-label="Elegir talla de ${p.n}" onclick="openProduct(${p.id});event.stopPropagation()">+ Carrito</button>
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-cat">${p.c}</div>
+      <div class="pcard-name">${p.n}</div>
+      ${estrellas(p)}
+      <div class="pcard-foot"><div><span class="pcard-price">${fmt(p.p)}</span>${p.o?`<span class="pcard-old">${fmt(p.o)}</span>`:''}</div></div>
+    </div>
+  </div>`;
+}
+""")
 
 js='''<script>
 // Vista previa: aquí no se cobra ni se envían pedidos

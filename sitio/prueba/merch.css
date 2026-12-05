@@ -292,24 +292,29 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
   .v2-3 #pgrid .pcard-body::after{font-size:12px;padding:8px 0;}
 }
 
-/* Tarjeta 2 · Editorial también en Pijamas (completas y prendas sueltas) */
+/* Pijamas con la MISMA tarjeta que los órganos (Paula, 2026-12-05): mismo contenido, mismo orden y mismo tamaño de letra */
 .tj-2 #pijBlock .pcard{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;animation:none;}
 .tj-2 #pijBlock .pcard:hover{transform:none;box-shadow:none;}
 .tj-2 #pijBlock .pcard-vis{border-radius:var(--r-lg);}
-.tj-2 #pijBlock .pcard-body{padding:12px 2px 0;}
-.tj-2 #pijBlock .pcard-name{font-size:17px;}
-.tj-2 #pijBlock .pij-ind .pcard-name{font-size:14px;}
+.tj-2 #pijBlock .pcard-body{padding:12px 2px 0;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;}
+.tj-2 #pijBlock .pcard-cat{grid-column:1/-1;order:-1;}
+.tj-2 #pijBlock .pcard-name,.tj-2 #pijBlock .pij-ind .pcard-name{font-size:17px;margin:0;}
+.tj-2 #pijBlock .pcard-foot{grid-column:2;grid-row:2;}
+.tj-2 #pijBlock .pcard-price{font-size:17px;}
+.tj-2 #pijBlock .pst{grid-column:1/-1;margin:4px 0 0;}
+.tj-2 #pijBlock .padd{opacity:1;transform:none;width:38px;height:38px;padding:0;border-radius:50%;font-size:0;border:0;box-shadow:var(--sh);}
+.tj-2 #pijBlock .padd::before{content:"+";font-size:22px;font-weight:800;line-height:38px;color:var(--navy);}
 .tj-2 #pijBlock .mas-vend{background:var(--white);color:var(--navy);}
-.tj-2 #pijBlock .pcard-ver{background:none;border:1.5px solid var(--navy);color:var(--navy);}
-.tj-2 #pijBlock .pcard:hover .pcard-ver{background:var(--navy);color:var(--white);}
-.v2-4 #pijBlock .pcard-cat,.v2-4 #pijBlock .pst{display:none;}
-.v2-4 #pijBlock .pcard-name{font-size:22px;letter-spacing:-.6px;line-height:1.05;margin-bottom:6px;}
-.v2-4 #pijBlock .pij-ind .pcard-name{font-size:16px;}
-.v2-4 #pijBlock .pcard-price{color:var(--blue-acc);}
 .v2-5 #pijBlock .pcard{background:var(--off);border-radius:var(--r-lg);padding:8px;min-width:0;box-sizing:border-box;}
 .v2-5 #pijBlock .pcard-vis{border-radius:calc(var(--r-lg) - 6px);max-width:100%;}
 .v2-5 #pijBlock .pcard-body{padding:12px 8px 8px;}
-@media(max-width:640px){ .v2-4 #pijBlock .pcard-name{font-size:18px;} .v2-4 #pijBlock .pij-ind .pcard-name{font-size:14px;} }
+@media(max-width:640px){
+  .tj-2 #pijBlock .pcard-body{grid-template-columns:1fr;}
+  .tj-2 #pijBlock .pcard-name{grid-row:2;}
+  .tj-2 #pijBlock .pcard-foot{grid-column:1;grid-row:3;margin-top:2px;}
+  .tj-2 #pijBlock .pcard-price,.tj-2 #pijBlock .pij-ind .pcard-name{font-size:15px;}
+  .tj-2 #pijBlock .pst{grid-row:4;}
+}
 
 /* ── CARRITO (panel lateral) · 3 estéticas para elegir (vista previa ?carrito=a|b|c) ──
    En las tres: foto real del producto en vez de emoji y sin emojis en los textos (lo hace el script de la vista previa). */
