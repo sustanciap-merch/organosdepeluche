@@ -18,7 +18,7 @@ rep('</head>','<meta name="robots" content="noindex">\n<link rel="stylesheet" hr
 sub(r'<title>.*?</title>','<title>Vista previa · Inicio Sustancia P Merch</title>')
 rep('<a href="#catalogo">Catálogo</a>','<a href="#colecciones">Colecciones</a>\n    <a href="#catalogo">Catálogo</a>')
 # Paula (2026-12-05): el menú solo lleva a las colecciones; el inicio queda Colecciones → Reseñas → Mapa.
-sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#c-organos">Órganos de peluche</a>\n    <a href="#c-pijamas">Pijamas</a>\n    <a href="#c-maya">Colección Maya</a>\n  </div>')
+sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#c-organos">Órganos de peluche</a>\n    <a href="#c-pijamas">Pijamas</a>\n    <a href="#c-maya">Mascotas</a>\n  </div>')
 rep('<a href="#catalogo">Ver colección →</a>','<a href="#colecciones">Ver colecciones →</a>')
 rep('<a href="#catalogo" class="btn-hdr-green">Comprar ahora →</a>','<a href="#colecciones" class="btn-hdr-green">Comprar ahora →</a>')
 
@@ -252,7 +252,7 @@ document.querySelectorAll('.m1-elige button').forEach(function(b){
   var b=document.querySelector('.filt.on'); if(b) doFilter(b.dataset.cat,b); })();
 // Colecciones como vistas propias: #c-organos, #c-pijamas, #c-maya (Paula, 2026-12-05).
 // El inicio muestra hero → colecciones → reseñas → mapa; al entrar a una colección solo se ven sus productos.
-var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Colección Maya'};
+var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Mascotas'};
 function refrescarScroll(){ if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },60); }
 function verColeccion(c,sinHist){ if(!NOMBRE_COL[c]) return;
   document.body.classList.add('modo-col'); document.body.dataset.col=c;

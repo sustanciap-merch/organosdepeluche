@@ -1741,7 +1741,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
   <div class="nav-row">
     <a href="#c-organos">Órganos de peluche</a>
     <a href="#c-pijamas">Pijamas</a>
-    <a href="#c-maya">Colección Maya</a>
+    <a href="#c-maya">Mascotas</a>
   </div>
   <div class="hdr-actions">
     <a href="#colecciones" class="btn-hdr-green">Comprar ahora →</a>
@@ -3611,7 +3611,7 @@ document.querySelectorAll('.m1-elige button').forEach(function(b){
   var b=document.querySelector('.filt.on'); if(b) doFilter(b.dataset.cat,b); })();
 // Colecciones como vistas propias: #c-organos, #c-pijamas, #c-maya (Paula, 2026-12-05).
 // El inicio muestra hero → colecciones → reseñas → mapa; al entrar a una colección solo se ven sus productos.
-var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Colección Maya'};
+var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Mascotas'};
 function refrescarScroll(){ if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },60); }
 function verColeccion(c,sinHist){ if(!NOMBRE_COL[c]) return;
   document.body.classList.add('modo-col'); document.body.dataset.col=c;
