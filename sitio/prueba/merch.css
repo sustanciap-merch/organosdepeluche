@@ -383,6 +383,116 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 .cart-c .cp-btn-contra{background:var(--white);border:0;color:var(--navy);font-weight:800;}
 .cart-c .cp-btn-add{background:none;color:var(--navy);}
 
+/* ── BOTÓN FLOTANTE DEL CARRITO · 4 estéticas (vista previa ?boton=a|b|c|d) ──
+   El script de la vista previa cambia el emoji por un ícono de bolsa dibujado y separa el texto. */
+.cart-fab .fab-ico{width:20px;height:20px;flex-shrink:0;}
+.cart-fab .fab-lbl{white-space:nowrap;}
+/* A · Pastilla blanca: blanca con letra azul oscuro, número en círculo azul oscuro */
+.bt-a .cart-fab{background:var(--white);color:var(--navy);border:1px solid var(--border);box-shadow:var(--sh-lg);font-weight:800;}
+.bt-a .cart-fab:hover{background:var(--white);box-shadow:var(--sh-lg);transform:translateY(-2px);}
+.bt-a .fab-badge{background:var(--navy);color:var(--white);}
+.bt-a .fab-total{color:var(--muted);opacity:1;font-weight:700;border-left:1px solid var(--border);padding-left:10px;}
+/* B · Círculo: solo el ícono, número amarillo arriba */
+.bt-b .cart-fab{width:60px;height:60px;padding:0;border-radius:50%;justify-content:center;gap:0;}
+.bt-b .cart-fab .fab-ico{width:24px;height:24px;}
+.bt-b .fab-lbl,.bt-b .fab-total{display:none !important;}
+.bt-b .fab-badge{position:absolute;top:-4px;right:-4px;width:24px;height:24px;background:var(--oferta);color:var(--navy);font-weight:900;border:2px solid var(--white);}
+/* C · Barra «Ver carrito»: ancha, con cantidad a la izquierda y total + flecha a la derecha */
+.bt-c .cart-fab{border-radius:var(--r-lg);padding:12px 14px 12px 18px;gap:12px;min-width:300px;justify-content:space-between;}
+.bt-c .fab-badge{order:-1;background:none;color:var(--white);width:auto;height:auto;font-size:13px;font-weight:800;}
+.bt-c .fab-badge::after{content:"\00a0 en el carrito";font-weight:600;opacity:.75;}
+.bt-c .cart-fab .fab-ico{order:-2;}
+.bt-c .fab-lbl{order:2;background:var(--white);color:var(--navy);padding:7px 12px;border-radius:var(--r-pill);font-size:12.5px;font-weight:900;}
+.bt-c .fab-lbl::after{content:" →";}
+.bt-c .fab-total{order:1;margin-left:auto;opacity:1;font-size:15px;font-weight:900;}
+/* D · Etiqueta suave: gris azulado con borde, solo texto «Carrito (2) · $105.000» */
+.bt-d .cart-fab{background:var(--off);color:var(--navy);border:1.5px solid var(--navy);box-shadow:none;font-weight:800;gap:4px;}
+.bt-d .cart-fab:hover{background:var(--white);box-shadow:none;transform:translateY(-2px);}
+.bt-d .cart-fab .fab-ico{display:none;}
+.bt-d .fab-badge{background:none;color:var(--navy);width:auto;height:auto;font-size:14px;font-weight:800;}
+.bt-d .fab-badge::before{content:"(";}
+.bt-d .fab-badge::after{content:")";}
+.bt-d .fab-total{opacity:1;font-weight:800;}
+.bt-d .fab-total::before{content:"· ";}
+/* Elegido: en celular la barra C se vuelve el círculo B (solo ícono y número amarillo) */
+@media(max-width:640px){
+  .bt-c .cart-fab{width:60px;height:60px;min-width:0;padding:0;border-radius:50%;justify-content:center;gap:0;}
+  .bt-c .cart-fab .fab-ico{width:24px;height:24px;}
+  .bt-c .fab-lbl,.bt-c .fab-total{display:none !important;}
+  .bt-c .fab-badge{order:0;position:absolute;top:-4px;right:-4px;width:24px;height:24px;background:var(--oferta);color:var(--navy);font-size:11px;font-weight:900;border:2px solid var(--white);}
+  .bt-c .fab-badge::after{content:none;}
+}
+
+/* ── Colores del círculo del carrito (vista previa ?color=1..5; el círculo B en computador y celular) ── */
+.col-1 .cart-fab{background:var(--navy);color:var(--white);}
+.col-1 .fab-badge{background:var(--oferta);color:var(--navy);}
+.col-2 .cart-fab{background:var(--green);color:var(--white);box-shadow:0 6px 22px color-mix(in srgb,var(--green) 40%,transparent);}
+.col-2 .cart-fab:hover{background:var(--green-d);}
+.col-2 .fab-badge{background:var(--navy);color:var(--white);}
+.col-3 .cart-fab{background:var(--oferta);color:var(--navy);box-shadow:0 6px 22px color-mix(in srgb,var(--navy) 22%,transparent);}
+.col-3 .cart-fab:hover{background:var(--oferta);}
+.col-3 .fab-badge{background:var(--navy);color:var(--white);}
+.col-4 .cart-fab{background:var(--white);color:var(--navy);border:1px solid var(--border);box-shadow:var(--sh-lg);}
+.col-4 .cart-fab:hover{background:var(--white);}
+.col-4 .fab-badge{background:var(--green);color:var(--white);}
+.col-5 .cart-fab{background:var(--foto-azul);color:var(--white);box-shadow:0 6px 22px color-mix(in srgb,var(--foto-azul) 45%,transparent);}
+.col-5 .cart-fab:hover{background:var(--foto-azul);}
+.col-5 .fab-badge{background:var(--white);color:var(--navy);}
+
+/* ── Carrito en el menú de arriba (en vez del botón flotante) ── */
+.cart-menu .cart-fab{display:none !important;}
+.hdr-cart{gap:8px;padding:8px 14px 8px 12px;color:var(--navy);border-color:color-mix(in srgb,var(--navy) 25%,transparent);background:var(--white);}
+.hdr-cart:hover{border-color:var(--navy);background:var(--off);}
+.hdr-cart svg{width:19px;height:19px;flex-shrink:0;}
+.hdr-cart-n{min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--navy);color:var(--white);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;transition:transform .3s;}
+.hdr-cart-n.vacio{background:var(--off);color:var(--muted);}
+.hdr-cart-n.bump{transform:scale(1.35);}
+@media(max-width:1024px){
+  header .hdr-cart{display:inline-flex !important;}
+}
+@media(max-width:640px){
+  .hdr-cart{padding:7px 10px;}
+  .hdr-cart-lbl{display:none;}
+}
+
+/* Menú en celular: «Comprar ahora» se acorta a «Comprar» para que quepa el carrito */
+@media(max-width:640px){
+  .cart-menu header .btn-hdr-green{font-size:0;padding:8px 12px;gap:0;}
+  .cart-menu header .btn-hdr-green::after{content:"Comprar";font-size:12px;}
+  .cart-menu header .hdr-actions{gap:6px;}
+}
+/* Estilos del carrito en el menú (vista previa ?menu=1..4; 1 = pastilla con borde) */
+/* 2 · Solo ícono con número */
+.menu-2 .hdr-cart{border:0;background:none;padding:6px;position:relative;}
+.menu-2 .hdr-cart:hover{background:var(--blue-pale);}
+.menu-2 .hdr-cart svg{width:24px;height:24px;}
+.menu-2 .hdr-cart-lbl{display:none;}
+.menu-2 .hdr-cart-n{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;font-size:10px;padding:0 5px;background:var(--green);border:2px solid var(--white);}
+.menu-2 .hdr-cart-n.vacio{background:var(--off);color:var(--muted);}
+/* 3 · Como un enlace más del menú: «Carrito (2)» */
+.menu-3 .hdr-cart{border:0;background:none;padding:7px 10px;font-size:13.5px;font-weight:700;color:var(--navy);border-radius:var(--r-sm);}
+.menu-3 .hdr-cart:hover{background:var(--blue-pale);}
+.menu-3 .hdr-cart svg{width:18px;height:18px;}
+.menu-3 .hdr-cart-n,.menu-3 .hdr-cart-n.vacio{background:none;color:var(--navy);padding:0;min-width:0;font-size:13.5px;font-weight:800;}
+.menu-3 .hdr-cart-n::before{content:"(";}.menu-3 .hdr-cart-n::after{content:")";}
+/* 4 · Botón azul oscuro relleno con el total */
+.menu-4 .hdr-cart{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.menu-4 .hdr-cart:hover{background:var(--navy-mid);border-color:var(--navy-mid);}
+.menu-4 .hdr-cart-n,.menu-4 .hdr-cart-n.vacio{background:var(--white);color:var(--navy);}
+.menu-4 .hdr-cart-t{font-weight:800;opacity:.85;border-left:1px solid color-mix(in srgb,var(--white) 30%,transparent);padding-left:8px;}
+.hdr-cart-t{display:none;}
+.menu-4 .hdr-cart-t.lleno{display:inline;}
+@media(max-width:640px){ .menu-3 .hdr-cart-lbl{display:none;} .menu-4 .hdr-cart-t{display:none !important;} }
+
+/* Tarjeta editorial en celular: el precio va debajo del nombre para que no llegue al borde (Paula, 2026-12-05) */
+@media(max-width:640px){
+  .tj-2 #pgrid .pcard-body{grid-template-columns:1fr;}
+  .tj-2 #pgrid .pcard-name{grid-row:2;}
+  .tj-2 #pgrid .pcard-foot{grid-column:1;grid-row:3;margin-top:2px;}
+  .tj-2 #pgrid .pcard-price{font-size:15px;}
+  .tj-2 #pgrid .pst{grid-row:4;}
+}
+
 /* ── Tablet ── */
 @media(max-width:1024px){
   .col-section{padding:48px 20px 16px;}

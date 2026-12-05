@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vista previa · carrito en el menú</title>
+<style>
+body{margin:0;padding:14px;font-family:Nunito,system-ui,sans-serif;background:#EBF0FA;color:#012165}
+.op{background:#fff;border-radius:14px;padding:10px 12px 12px;margin-bottom:12px;width:576px}
+.op b{display:block;font-size:15px;margin-bottom:6px}
+.op small{display:block;font-size:11px;color:#4A5878;margin:6px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pc{width:576px;height:62px;overflow:hidden;border:1px solid rgba(1,33,101,.12);border-radius:10px;position:relative}
+.pc iframe{position:absolute;left:0;top:-41px;width:1470px;height:140px;border:0;transform-origin:0 0;transform:translateX(-600px) scale(0.8)}
+.cel{width:390px;height:60px;overflow:hidden;border:1px solid rgba(1,33,101,.12);border-radius:10px;position:relative}
+.cel iframe{position:absolute;left:0;top:-41px;width:390px;height:140px;border:0}
+</style></head><body>
+<div class="op"><b>1 · Pastilla con borde</b><small>Computador</small><div class="pc"><iframe src="../inicio-merch.html?menu=1&p=1"></iframe></div><small>Celular</small><div class="cel"><iframe src="../inicio-merch.html?menu=1&p=2"></iframe></div></div>
+<div class="op"><b>2 · Solo ícono</b><small>Computador</small><div class="pc"><iframe src="../inicio-merch.html?menu=2&p=1"></iframe></div><small>Celular</small><div class="cel"><iframe src="../inicio-merch.html?menu=2&p=2"></iframe></div></div>
+<div class="op"><b>3 · Como enlace del menú</b><small>Computador</small><div class="pc"><iframe src="../inicio-merch.html?menu=3&p=1"></iframe></div><small>Celular</small><div class="cel"><iframe src="../inicio-merch.html?menu=3&p=2"></iframe></div></div>
+<div class="op"><b>4 · Botón azul relleno</b><small>Computador</small><div class="pc"><iframe src="../inicio-merch.html?menu=4&p=1"></iframe></div><small>Celular</small><div class="cel"><iframe src="../inicio-merch.html?menu=4&p=2"></iframe></div></div>
+<script>/* Vista previa: 2 productos en cada carrito para ver el número */
+window.addEventListener('load',function(){ setTimeout(function(){ document.querySelectorAll('iframe').forEach(function(f){ try{ f.contentWindow.eval("addToCart(P.find(function(x){return x.id===1}),1); addMaya(301); closePanel(); scrollTo(0,0);"); }catch(e){console.log(e)} }); },1500); });</script>
+</body></html>

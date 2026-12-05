@@ -188,6 +188,36 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
     sinEmojis(document.getElementById('cpanel')); };
   sinEmojis(document.getElementById('cpanel'));
 })();
+// Vista previa: estética del botón flotante del carrito (?boton=a|b|c|d)
+(function(){ var b=new URLSearchParams(location.search).get('boton');
+  // Elegido por Paula (2026-12-05): barra «Ver carrito» (C) en computador y círculo en celular. ?boton=actual muestra el viejo.
+  if(b==='actual') return; if(['a','b','c','d'].indexOf(b)<0) b='c';
+  document.body.classList.add('bt-'+b);
+  var f=document.getElementById('fab'), n=document.getElementById('fabN'), t=document.getElementById('fabT');
+  var ico='<svg class="fab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.1a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.7H6.2"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>';
+  f.innerHTML=ico+'<span class="fab-lbl">'+(b==='c'?'Ver carrito':'Carrito')+'</span>';
+  f.appendChild(n); f.appendChild(t); f.setAttribute('aria-label','Abrir el carrito');
+})();
+// Vista previa: colores del círculo del carrito (?color=1..5). Con color, el botón es el círculo también en computador.
+(function(){ var k=new URLSearchParams(location.search).get('color'); if(['1','2','3','4','5'].indexOf(k)<0) return;
+  document.body.classList.remove('bt-c'); document.body.classList.add('bt-b','col-'+k); })();
+// Carrito en el menú de arriba, al lado de «Comprar ahora» (Paula, 2026-12-05). ?carritomenu=0 vuelve al botón flotante.
+(function(){ if(new URLSearchParams(location.search).get('carritomenu')==='0') return;
+  document.body.classList.add('cart-menu');
+  // Elegido por Paula (2026-12-05): estilo 2 · solo ícono con número verde. ?menu=1|3|4 muestra los otros.
+  var mv=new URLSearchParams(location.search).get('menu')||'2'; if(['2','3','4'].indexOf(mv)>-1) document.body.classList.add('menu-'+mv);
+  var acc=document.querySelector('header .hdr-actions'); if(!acc) return;
+  var b=document.createElement('button'); b.type='button'; b.className='btn-hdr-outline hdr-cart'; b.setAttribute('aria-label','Abrir el carrito');
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.1a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.7H6.2"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="hdr-cart-lbl">Carrito</span><span class="hdr-cart-n vacio">0</span><span class="hdr-cart-t"></span>';
+  b.addEventListener('click',function(){ toggleCart(); });
+  acc.insertBefore(b,acc.firstChild);
+  var n=b.querySelector('.hdr-cart-n');
+  var t=b.querySelector('.hdr-cart-t');
+  function pinta(){ var k=count(); n.textContent=k; n.classList.toggle('vacio',!k); t.textContent=k?fmt(sum()):''; t.classList.toggle('lleno',!!k); }
+  var _uf=updateFab; updateFab=function(){ _uf(); pinta(); };
+  var _bp=bump; bump=function(){ _bp(); n.classList.add('bump'); setTimeout(function(){ n.classList.remove('bump'); },300); };
+  pinta();
+})();
 // Colección Maya: elegir la tela cambia la foto y lo que se agrega al carrito
 document.querySelectorAll('.m1-elige button').forEach(function(b){
   b.addEventListener('click',function(){
