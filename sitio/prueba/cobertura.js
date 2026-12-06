@@ -56,23 +56,63 @@
 
   // B · calcula tu entrega
   if(op === 'b'){
+    // Fecha estimada = despacho 1–2 días hábiles (Paula) + días de transporte de Coordinadora desde Barranquilla
+    // (prueba/tiempos-coordinadora.js). Sin sábados, domingos ni festivos de Colombia.
     const inp = document.getElementById('cob2Ciudad'), lista = document.getElementById('cob2Lista');
     const MUN = (typeof MUNICIPIOS_DEP !== 'undefined') ? MUNICIPIOS_DEP : {};
+    const TC = (typeof TIEMPOS_COORD !== 'undefined') ? TIEMPOS_COORD : {};
     lista.innerHTML = Object.keys(MUN).sort((a,b)=>a.localeCompare(b,'es')).map(m=>`<option value="${m}">`).join('');
-    const habil = (d,n)=>{ d = new Date(d); while(n>0){ d.setDate(d.getDate()+1); const k=d.getDay(); if(k!==0 && k!==6) n--; } return d; };
+    const FESTIVOS = ['2026-01-01','2026-01-12','2026-03-23','2026-04-02','2026-04-03','2026-05-01','2026-05-18','2026-06-08','2026-06-15','2026-06-29','2026-07-20','2026-08-07','2026-08-17','2026-10-12','2026-11-02','2026-11-16','2026-12-08','2026-12-25',
+      '2027-01-01','2027-01-11','2027-03-22','2027-03-25','2027-03-26','2027-05-01','2027-05-10','2027-05-31','2027-06-07','2027-07-05','2027-07-20','2027-08-07','2027-08-16','2027-10-18','2027-11-01','2027-11-15','2027-12-08','2027-12-25'];
+    const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const esHabil = d => d.getDay()!==0 && d.getDay()!==6 && FESTIVOS.indexOf(iso(d))<0;
+    const habil = (d,n)=>{ d = new Date(d); while(n>0){ d.setDate(d.getDate()+1); if(esHabil(d)) n--; } return d; };
     const f = d => d.toLocaleDateString('es-CO',{weekday:'long', day:'numeric', month:'long'});
-    const corto = d => d.toLocaleDateString('es-CO',{weekday:'short', day:'numeric'}).replace('.','');
+    const corto = d => d.toLocaleDateString('es-CO',{weekday:'long', day:'numeric', month:'short'}).replace('.','');
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+    // índices: por municipio solo, y el máximo por departamento (para los pocos que no se encuentren tal cual)
+    const porMuni = {}, porDep = {};
+    Object.entries(TC).forEach(([k,d])=>{ const [m,dp]=k.split('|'); (porMuni[m]=porMuni[m]||[]).push(d); porDep[dp]=Math.max(porDep[dp]||0,d); });
+    const diasA = clave => {
+      const dep = norm(MUN[clave]||''), muni = norm(clave.replace(/\s*\(.*\)$/,'').replace(/D\.C\./,''));
+      const k = (dep==='BOGOTA D C') ? 'BOGOTA|CUNDINAMARCA' : muni+'|'+dep;
+      if(TC[k]) return TC[k];
+      if(porMuni[muni] && porMuni[muni].length===1) return porMuni[muni][0];
+      // nombres escritos distinto en Coordinadora («Carmen de Viboral» = «EL CARMEN DE VIBORAL», «Ansermanuevo» = «ANSERMA NUEVO»…)
+      const pega = x => x.replace(/^(EL|LA|LOS|LAS) /,'').replace(/ /g,''), yo = pega(muni);
+      const parecido = Object.keys(TC).filter(k=>k.split('|')[1]===dep).find(k=>{ const o=pega(k.split('|')[0]); return o===yo || (yo.length>4 && (o.indexOf(yo)===0 || yo.indexOf(o)===0)); });
+      if(parecido) return TC[parecido];
+      return porDep[dep] || null;   // si no aparece, el tiempo más largo de su departamento (para no prometer de menos)
+    };
+    // Lugares que tiene Coordinadora y no están en la lista de municipios de la tienda (Leticia, San Andrés isla, corregimientos…)
+    const titulo = x => x.toLowerCase().replace(/(^|[ (-])([a-zñ])/g,(m,p,c)=>p+c.toUpperCase()).replace(/ (Y|De|Del|La|Las|Los|El) /g,(m,w)=>' '+w.toLowerCase()+' ');
+    const deMun = {}; Object.keys(MUN).forEach(c=>{ const dep=norm(MUN[c]); deMun[(dep==='BOGOTA D C'?'BOGOTA|CUNDINAMARCA':norm(c.replace(/\s*\(.*\)$/,'').replace(/D\.C\./,''))+'|'+dep)] = 1; });
+    const EXTRA = {}; Object.keys(TC).forEach(k=>{ if(deMun[k]) return; const [m,dp]=k.split('|'); EXTRA[titulo(m)+' ('+titulo(dp)+')'] = k; });
+    lista.innerHTML = Object.keys(MUN).concat(Object.keys(EXTRA)).sort((a,b)=>a.localeCompare(b,'es')).map(m=>`<option value="${m}">`).join('');
     const hoy = new Date();
     document.getElementById('cob2F0').textContent = f(hoy);
-    document.getElementById('cob2F1').textContent = f(habil(hoy,1));
-    document.getElementById('cob2F2').textContent = 'Entre el ' + corto(habil(hoy,3)) + ' y el ' + corto(habil(hoy,5));
-    const pinta = ()=>{
-      const m = Object.keys(MUN).find(k=>k.toLowerCase() === inp.value.trim().toLowerCase());
-      if(!m) return;
-      const dep = MUN[m], lugar = (dep === m || m.indexOf(dep) === 0) ? m : m.replace(/ \(.*\)$/,'') + ', ' + dep;
+    document.getElementById('cob2F1').textContent = corto(habil(hoy,1)) + ' o ' + corto(habil(hoy,2));
+    const pinta = (lugar, t) => {
       document.getElementById('cob2Destino').innerHTML = 'Envío a <b>' + lugar + '</b>';
+      if(t){
+        document.getElementById('cob2F2').textContent = 'Entre el ' + corto(habil(hoy,1+t)) + ' y el ' + corto(habil(hoy,2+t));
+        document.getElementById('cob2Trans').textContent = (1+t) + ' a ' + (2+t) + ' días hábiles';
+      } else {
+        document.getElementById('cob2F2').textContent = 'Te confirmamos la fecha por WhatsApp';
+        document.getElementById('cob2Trans').textContent = 'Te lo confirmamos por WhatsApp';
+      }
     };
-    inp.addEventListener('input', pinta); inp.addEventListener('change', pinta);
+    const deLaTienda = clave => { const dep = MUN[clave]; return (dep === clave || clave.indexOf(dep) === 0) ? clave : clave.replace(/ \(.*\)$/,'') + ', ' + dep; };
+    pinta('Bogotá D.C.', diasA('Bogotá D.C.'));
+    const elegir = final => {
+      const q = norm(inp.value); if(!q) return;
+      const m = Object.keys(MUN).find(k=>norm(k) === q);
+      if(m) return pinta(deLaTienda(m), diasA(m));
+      const e = Object.keys(EXTRA).find(k=>norm(k) === q) || (porMuni[q] && porMuni[q].length===1 && Object.keys(EXTRA).find(k=>EXTRA[k].split('|')[0]===q));
+      if(e) return pinta(e.replace(/ \((.*)\)$/,', $1'), TC[EXTRA[e]]);
+      if(final){ document.getElementById('cob2Destino').innerHTML = 'Elige tu ciudad o municipio de la lista'; document.getElementById('cob2F2').textContent = '—'; document.getElementById('cob2Trans').textContent = '—'; }
+    };
+    inp.addEventListener('input', ()=>elegir(false)); inp.addEventListener('change', ()=>elegir(true));
   }
 
   // C · ciudades que pasan solas (se pausan fuera de pantalla)

@@ -292,7 +292,7 @@ function cerrarColeccion(){ delete document.body.dataset.abierta;
 document.getElementById('colCerrar').addEventListener('click',cerrarColeccion);
 document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#c-"]'); if(!a) return; e.preventDefault(); abrirColeccion(a.getAttribute('href').slice(3)); });
 </script>'''
-js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js'),'prueba/cobertura.js?v='+ver('prueba/cobertura.js')])
+js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js'),'prueba/tiempos-coordinadora.js?v='+ver('prueba/tiempos-coordinadora.js'),'prueba/cobertura.js?v='+ver('prueba/cobertura.js')])
 rep('</body>',js+'\n</body>')
 # Elegido: hero de órganos (D) con paralaje suave. Guardado para después: chico con su perrito y pijamas (F).
 SALIDAS={'inicio-merch.html':'d','guardado-inicio-chico-pijamas.html':'f'}
