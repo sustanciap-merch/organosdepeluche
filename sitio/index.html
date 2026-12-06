@@ -3419,8 +3419,9 @@ function mkCard(t) {
 (function(){
   const hdr = document.querySelector('header');
   const bar = document.querySelector('.top-bar');
+  let barH = bar ? bar.offsetHeight : 0, pend = false;
   function update(){
-    const barH = bar ? bar.offsetHeight : 0;
+    pend = false;
     // On mobile (<640px) let header be at top:0 after bar scrolls
     if(window.innerWidth <= 640){
       hdr.style.top = Math.max(0, barH - window.scrollY) + 'px';
@@ -3429,9 +3430,16 @@ function mkCard(t) {
     }
     hdr.classList.toggle('scrolled', window.scrollY > 20);
   }
-  window.addEventListener('scroll', update, {passive:true});
-  window.addEventListener('resize', update);
+  // una sola vez por cuadro, y sin volver a medir la barra en cada movimiento (scroll más fluido)
+  window.addEventListener('scroll', ()=>{ if(!pend){ pend = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', ()=>{ barH = bar ? bar.offsetHeight : 0; update(); });
   update();
+})();
+// Las columnas de reseñas que suben solas se pausan cuando no están en pantalla
+(function(){
+  const cols = document.querySelectorAll('.testi-col'); if(!cols.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es=>es.forEach(e=>e.target.style.animationPlayState = e.isIntersecting ? '' : 'paused'), {rootMargin:'200px'});
+  cols.forEach(c=>io.observe(c));
 })();
 </script>
 

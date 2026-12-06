@@ -49,7 +49,9 @@
       if(!pc) gsap.set('.ch-copy p,.ch-copy .hero-metrics',{autoAlpha:0,y:40});
       gsap.from('.ch-who img',{yPercent:22,duration:1.3,ease:'power4.out',delay:.15});
       gsap.from('.ch .fl-m',{scale:0,rotation:-50,duration:1.2,ease:'back.out(1.5)',delay:.3,stagger:.09});
-      $$('.fl img').forEach((im,i)=>gsap.to(im,{y:i%2?14:-16,rotation:i%2?5:-5,duration:2.8+i%4*.5,ease:'sine.inOut',yoyo:true,repeat:-1}));
+      const flotan = $$('.fl img').map((im,i)=>gsap.to(im,{y:i%2?14:-16,rotation:i%2?5:-5,duration:2.8+i%4*.5,ease:'sine.inOut',yoyo:true,repeat:-1}));
+      // los peluches solo flotan mientras el inicio se ve (así no gastan nada al bajar por la tienda)
+      ScrollTrigger.create({ trigger:'.ch', start:'top bottom', end:'bottom top', onToggle:s=>flotan.forEach(t=>s.isActive?t.resume():t.pause()) });
 
       // Día y noche: la foto en pijama arranca escondida
       if(dia) gsap.set('.ch-who img.noche',{autoAlpha:0});
@@ -121,7 +123,7 @@
         if(EF==='1'){
           // 1 · Paralaje suave: nada se fija ni se amplía. El texto sube y se desvanece,
           // la foto baja un poco más lento y cada peluche sube a su propia velocidad.
-          const tp = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{ trigger:'.ch', start:()=>'top '+hh()+'px', end:'bottom top', scrub:.5, invalidateOnRefresh:true } });
+          const tp = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{ trigger:'.ch', start:()=>'top '+hh()+'px', end:'bottom top', scrub:true, invalidateOnRefresh:true } });
           tp.to('.ch-copy > :not(.hero-metrics)',{y:()=>-H()*.18,autoAlpha:0},0)  // solo el texto y los botones; la sombra de fondo (celular) se queda quieta
             .to('.ch-copy .hero-metrics',{y:()=>-H()*.18},0)  // la tarjeta de cifras sube pero NO se vuelve transparente (Paula, 2026-12-05)
             .to('.ch-frame',{y:()=>H()*.14},0);
