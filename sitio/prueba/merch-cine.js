@@ -122,7 +122,8 @@
           // 1 · Paralaje suave: nada se fija ni se amplía. El texto sube y se desvanece,
           // la foto baja un poco más lento y cada peluche sube a su propia velocidad.
           const tp = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{ trigger:'.ch', start:()=>'top '+hh()+'px', end:'bottom top', scrub:.5, invalidateOnRefresh:true } });
-          tp.to('.ch-copy > *',{y:()=>-H()*.18,autoAlpha:0},0)  // solo el texto y los botones; la sombra de fondo (celular) se queda quieta
+          tp.to('.ch-copy > :not(.hero-metrics)',{y:()=>-H()*.18,autoAlpha:0},0)  // solo el texto y los botones; la sombra de fondo (celular) se queda quieta
+            .to('.ch-copy .hero-metrics',{y:()=>-H()*.18},0)  // la tarjeta de cifras sube pero NO se vuelve transparente (Paula, 2026-12-05)
             .to('.ch-frame',{y:()=>H()*.14},0);
           const vel={'.f1':[-.55,25],'.f2':[-.35,-20],'.f3':[-.7,30],'.f4':[-.9,-25],'.f5':[-1.05,35],'.f6':[-.45,-30]};
           Object.entries(vel).forEach(([s,[v,r]])=>tp.to(s,{y:()=>v*H(),rotation:r},0));
