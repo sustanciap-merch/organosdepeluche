@@ -1720,7 +1720,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 </style>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="prueba/cine.css?v=1796307027">
-<link rel="stylesheet" href="prueba/merch.css?v=1796514752">
+<link rel="stylesheet" href="prueba/merch.css?v=1796516322">
 </head>
 <body>
 
@@ -3614,7 +3614,7 @@ document.querySelectorAll('.m1-elige button').forEach(function(b){
 var NOMBRE_COL={organos:'Órganos de peluche',pijamas:'Pijamas',maya:'Colección Maya'};
 function refrescarScroll(){ if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },60); }
 function irA(el){ var y=el.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+16);
-  if(window.lenis) lenis.scrollTo(y,{duration:.8}); else window.scrollTo({top:y,behavior:'smooth'}); }
+  window.scrollTo({top:y,behavior:'smooth'}); }
 function abrirColeccion(c){ if(!NOMBRE_COL[c]) return;
   if(document.body.dataset.abierta===c){ cerrarColeccion(); return; }
   document.body.dataset.abierta=c;
@@ -3631,7 +3631,6 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="prueba/merch-cine.js?v=1796514504"></script>
+<script src="prueba/merch-cine.js?v=1796516322"></script>
 </body>
 </html>

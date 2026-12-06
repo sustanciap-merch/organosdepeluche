@@ -623,3 +623,7 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
   .m1-buy{width:100%;justify-content:space-between;}
   .m1-buy .btn{padding:13px 20px;}
 }
+
+/* Scroll normal del navegador (se quitó Lenis porque se trababa). Con carrito o formulario abiertos la página de atrás queda quieta. */
+html.sin-scroll{overflow:hidden;}
+.cpanel,.overlay,.co-overlay{overscroll-behavior:contain;}

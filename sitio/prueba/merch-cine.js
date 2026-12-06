@@ -31,16 +31,11 @@
   // En celular, las fotos que tienen versión ampliada a los lados la usan
   if(matchMedia('(max-width:768px)').matches) $$('.ch-who img[data-movil]').forEach(im=>{ im.src=im.dataset.movil; });
 
-  // Scroll suave; se detiene mientras haya carrito, ficha o formulario abiertos
-  if(window.Lenis){
-    const lenis = window.lenis = new Lenis({ lerp:.1, anchors:{ offset:-hh() } });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t=>lenis.raf(t*1000));
-    gsap.ticker.lagSmoothing(0);
-    const capas = ['ov','coOv','cpanel'].map(id=>document.getElementById(id));
-    const check = ()=> capas.some(c=>c.classList.contains('on')) ? lenis.stop() : lenis.start();
-    capas.forEach(c=>{ c.setAttribute('data-lenis-prevent',''); new MutationObserver(check).observe(c,{attributes:true,attributeFilter:['class']}); });
-  }
+  // Scroll normal del navegador (sin Lenis): con el scroll «suavizado» la página se trababa al deslizar (Paula, 2026-12-05).
+  // Mientras el carrito, la ficha o el formulario están abiertos, la página de atrás no se mueve.
+  const capas = ['ov','coOv','cpanel'].map(id=>document.getElementById(id)).filter(Boolean);
+  const check = ()=> root.classList.toggle('sin-scroll', capas.some(c=>c.classList.contains('on')));
+  capas.forEach(c=> new MutationObserver(check).observe(c,{attributes:true,attributeFilter:['class']}));
 
   document.fonts.ready.then(()=>{
     gsap.matchMedia().add({ pc:'(min-width:769px)', cel:'(max-width:768px)' }, ctx=>{
