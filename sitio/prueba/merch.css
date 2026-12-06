@@ -627,3 +627,7 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 /* Scroll normal del navegador (se quitó Lenis porque se trababa). Con carrito o formulario abiertos la página de atrás queda quieta. */
 html.sin-scroll{overflow:hidden;}
 .cpanel,.overlay,.co-overlay{overscroll-behavior:contain;}
+
+/* ── Color de las etiquetas (Paula, 2026-12-05): «Más vendido» en verde, como los botones de comprar ── */
+body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--green);color:var(--white);border:none;box-shadow:0 2px 8px rgba(1,33,101,.22);}
+body.etq-e :is(#pgrid,#pijBlock,.pp-gal-main) .ptag{background:var(--oferta);color:var(--navy);border:none;box-shadow:0 2px 8px rgba(1,33,101,.22);}
