@@ -142,6 +142,10 @@ rep('<!-- CATÁLOGO -->',colecciones+volver+'<!-- CATÁLOGO -->')
 # Paula: foto hecha por ChatGPT (primera versión de estudio + manos realistas), sin letras: el nombre y las medidas los pone la página.
 # Cuatro formas de mostrarlos para elegir: ?medidas=a|b|c|d (por ahora solo el Corazón tiene la foto nueva).
 rep('<!-- PÁGINA DEL PRODUCTO',maya+'<!-- PÁGINA DEL PRODUCTO')
+# Cobertura nacional: 4 opciones para Paula (?cobertura=a|b|c|d). Sin parámetro se ve la sección de hoy.
+rep('<!-- FOOTER -->',open('prueba/cobertura.html',encoding='utf-8').read()+'\n<!-- FOOTER -->')
+rep('<!-- CTA SECTION — estilo madre -->\n<section style=','<!-- CTA SECTION — estilo madre -->\n<section class="cta-final" style=')
+rep('</head>','<link rel="stylesheet" href="prueba/cobertura.css?v='+ver('prueba/cobertura.css')+'">\n</head>')
 
 # Paula (2026-12-05): «unifiquemos el contenido de las tarjetas de pijamas y órganos».
 # Todas las tarjetas llevan lo mismo y en el mismo orden: sellos y «+» sobre la foto · categoría · nombre y precio · estrellas.
@@ -288,7 +292,7 @@ function cerrarColeccion(){ delete document.body.dataset.abierta;
 document.getElementById('colCerrar').addEventListener('click',cerrarColeccion);
 document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#c-"]'); if(!a) return; e.preventDefault(); abrirColeccion(a.getAttribute('href').slice(3)); });
 </script>'''
-js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js')])
+js+='\n'+'\n'.join(f'<script src="{u}"></script>' for u in ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js','prueba/merch-cine.js?v='+ver('prueba/merch-cine.js'),'prueba/cobertura.js?v='+ver('prueba/cobertura.js')])
 rep('</body>',js+'\n</body>')
 # Elegido: hero de órganos (D) con paralaje suave. Guardado para después: chico con su perrito y pijamas (F).
 SALIDAS={'inicio-merch.html':'d','guardado-inicio-chico-pijamas.html':'f'}

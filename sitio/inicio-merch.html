@@ -1724,6 +1724,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="prueba/cine.css?v=1796307027">
 <link rel="stylesheet" href="prueba/merch.css?v=1796520757">
+<link rel="stylesheet" href="prueba/cobertura.css?v=1796523914">
 </head>
 <body>
 
@@ -2155,10 +2156,107 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
   </div>
 </section>
 
+<!-- COBERTURA · 4 opciones para Paula (vista previa ?cobertura=a|b|c|d; sin parámetro = la actual) -->
+
+<!-- A · Mapa claro: pasos del envío + mapa azul oscuro en tarjeta blanca -->
+<section class="cob2 cob2-a" data-cob="a" hidden>
+  <div class="cob2-in">
+    <div class="cob2-txt">
+      <div class="section-tag"><span class="section-tag-dot"></span> Envíos a toda Colombia</div>
+      <h2>Te lo llevamos <span>hasta la puerta</span></h2>
+      <p class="cob2-lead">Órganos de peluche, pijamas y pañoletas para perritos, todo en un solo pedido.</p>
+      <ol class="cob2-pasos">
+        <li><b>1</b><div><strong>Pides hoy</strong><span>Desde el celular, en 2 minutos</span></div></li>
+        <li><b>2</b><div><strong>Despachamos</strong><span>En 1 día hábil</span></div></li>
+        <li><b>3</b><div><strong>Llega a tu puerta</strong><span>En 3 a 5 días hábiles</span></div></li>
+      </ol>
+      <div class="cob2-chips">
+        <span><i class="v"></i>Envío gratis desde $100.000</span>
+        <span><i class="a"></i>Pago contraentrega</span>
+        <span><i class="n"></i>Wompi · Nequi · PSE</span>
+      </div>
+    </div>
+    <div class="cob2-mapa-card">
+      <svg class="cob2-mapa" data-estilo="claro" aria-label="Mapa de Colombia con las 21 ciudades a las que ya enviamos"></svg>
+      <div class="cob2-cifras"><div><b>3.200+</b><span>Pedidos</span></div><div><b>21</b><span>Ciudades</span></div><div><b>4,7 ★</b><span>Calificación</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- B · Calcula tu entrega: la clienta escribe su ciudad y ve precio del envío y fechas -->
+<section class="cob2 cob2-b" data-cob="b" hidden>
+  <div class="cob2-in">
+    <div class="cob2-txt">
+      <div class="section-tag cob2-tag-osc"><span class="section-tag-dot"></span> Envíos a toda Colombia</div>
+      <h2>¿Cuándo te <span>llega</span>?</h2>
+      <p class="cob2-lead">Escribe tu ciudad o municipio y te decimos cuánto cuesta el envío y qué día llega a tu puerta.</p>
+      <div class="cob2-cifras cob2-cifras-osc"><div><b>3.200+</b><span>Pedidos enviados</span></div><div><b>21</b><span>Ciudades</span></div><div><b>4,7 ★</b><span>Calificación</span></div></div>
+    </div>
+    <div class="cob2-calc">
+      <label for="cob2Ciudad">Tu ciudad o municipio</label>
+      <div class="cob2-campo"><input id="cob2Ciudad" list="cob2Lista" placeholder="Ej: Pereira" autocomplete="off"><datalist id="cob2Lista"></datalist></div>
+      <div class="cob2-res" id="cob2Res">
+        <div class="cob2-destino" id="cob2Destino">Envío a <b>Bogotá D.C.</b></div>
+        <ol class="cob2-linea">
+          <li><i></i><strong>Pides hoy</strong><span id="cob2F0"></span></li>
+          <li><i></i><strong>Despachamos</strong><span id="cob2F1"></span></li>
+          <li class="fin"><i></i><strong>Llega a tu puerta</strong><span id="cob2F2"></span></li>
+        </ol>
+        <div class="cob2-filas">
+          <div><span>Envío</span><b>$15.000 · <em>gratis desde $100.000</em></b></div>
+          <div><span>Pago contraentrega</span><b>Disponible (+$5.000)</b></div>
+          <div><span>Pago en línea</span><b>Wompi · Nequi · PSE</b></div>
+        </div>
+        <p class="cob2-nota">Fechas aproximadas en días hábiles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- C · Cifras y ciudades: tarjeta de cifras como la del inicio + ciudades que pasan solas -->
+<section class="cob2 cob2-c" data-cob="c" hidden>
+  <div class="cob2-in">
+    <div class="section-tag"><span class="section-tag-dot"></span> Envíos a toda Colombia</div>
+    <h2>Ya llegamos a <span>21 ciudades</span> de Colombia</h2>
+    <p class="cob2-lead">Y a cualquier municipio del país. Despachamos en 1 día hábil y llega a tu puerta en 3 a 5 días.</p>
+    <div class="cob2-cifras cob2-cifras-grande"><div><b>3.200+</b><span>Pedidos enviados</span></div><div><b>21</b><span>Ciudades</span></div><div><b>1 día</b><span>Despacho</span></div><div><b>4,7 ★</b><span>Calificación</span></div></div>
+    <div class="cob2-cinta"><div class="cob2-pista" data-ciudades="1"></div></div>
+    <div class="cob2-cinta cob2-cinta-2"><div class="cob2-pista" data-ciudades="2"></div></div>
+    <div class="cob2-chips cob2-chips-centro">
+      <span><i class="v"></i>Envío gratis desde $100.000</span>
+      <span><i class="a"></i>Pago contraentrega</span>
+      <span><i class="n"></i>Wompi · Nequi · PSE</span>
+    </div>
+  </div>
+</section>
+
+<!-- D · Mapa oscuro + cierre: el estilo de hoy, más grande, con pasos y botones (reemplaza también el bloque azul de abajo) -->
+<section class="cob2 cob2-d" data-cob="d" hidden>
+  <div class="cob2-in">
+    <div class="cob2-txt">
+      <div class="section-tag cob2-tag-osc"><span class="section-tag-dot"></span> Cobertura nacional</div>
+      <h2>Llegamos a cada rincón de <span>Colombia</span></h2>
+      <p class="cob2-lead">Más de 3.200 pedidos de órganos de peluche, pijamas y pañoletas ya llegaron a médicos, estudiantes y curiosos.</p>
+      <ol class="cob2-pasos cob2-pasos-osc">
+        <li><b>1</b><div><strong>Despacho en 1 día hábil</strong><span>Empacado con cuidado</span></div></li>
+        <li><b>2</b><div><strong>Llega en 3 a 5 días</strong><span>A cualquier municipio del país</span></div></li>
+        <li><b>3</b><div><strong>Envío gratis desde $100.000</strong><span>Contraentrega · Wompi · Nequi · PSE</span></div></li>
+      </ol>
+      <div class="cob2-btns">
+        <a class="btn btn-green" href="#colecciones">Ver colecciones →</a>
+        <a class="cob2-btn-wa" href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20los%20env%C3%ADos" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="cob2-mapa-osc">
+      <svg class="cob2-mapa" data-estilo="oscuro" aria-label="Mapa de Colombia con las 21 ciudades a las que ya enviamos"></svg>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 
 <!-- CTA SECTION — estilo madre -->
-<section style="background:var(--navy);padding:80px 48px;text-align:center;position:relative;overflow:hidden;">
+<section class="cta-final" style="background:var(--navy);padding:80px 48px;text-align:center;position:relative;overflow:hidden;">
   <div style="content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.04);top:-200px;left:-100px;pointer-events:none;"></div>
   <div style="max-width:640px;margin:0 auto;position:relative;z-index:1;" class="reveal">
     <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);color:white;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:60px;margin-bottom:20px;">
@@ -3653,5 +3751,6 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
 <script src="prueba/merch-cine.js?v=1796523412"></script>
+<script src="prueba/cobertura.js?v=1796523973"></script>
 </body>
 </html>

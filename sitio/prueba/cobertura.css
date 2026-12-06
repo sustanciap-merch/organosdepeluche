@@ -1,0 +1,124 @@
+/* ── COBERTURA · 4 opciones (vista previa ?cobertura=a|b|c|d). Mismos tokens y letras de la landing. ── */
+.cob2{font-family:var(--font);color:var(--text);padding:88px 80px;}
+.cob2-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.cob2 h2{font-size:clamp(30px,3.6vw,46px);font-weight:900;letter-spacing:-1px;line-height:1.05;margin:0 0 14px;}
+.cob2 h2 span{color:var(--green);}
+.cob2-lead{font-size:16px;font-weight:600;line-height:1.6;color:var(--muted);margin:0 0 28px;max-width:46ch;}
+.cob2 .section-tag{margin-bottom:18px;}
+.cob2-tag-osc{background:color-mix(in srgb,var(--white) 10%,transparent);border-color:color-mix(in srgb,var(--white) 18%,transparent);color:var(--white);}
+.cob2-tag-osc .section-tag-dot{background:var(--green);}
+
+/* pasos 1 · 2 · 3 */
+.cob2-pasos{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;}
+.cob2-pasos li{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;}
+.cob2-pasos b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-size:15px;font-weight:900;}
+.cob2-pasos strong{display:block;font-size:15px;font-weight:900;color:var(--navy);}
+.cob2-pasos span{display:block;font-size:13px;font-weight:600;color:var(--muted);}
+.cob2-pasos li:last-child b{background:var(--green);}
+
+/* chips de pago y envío */
+.cob2-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.cob2-chips span{display:inline-flex;align-items:center;gap:8px;background:var(--blue-pale);color:var(--navy);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:var(--r-pill);}
+.cob2-chips i{width:8px;height:8px;border-radius:50%;}
+.cob2-chips i.v{background:var(--green);} .cob2-chips i.a{background:var(--blue-acc);} .cob2-chips i.n{background:var(--navy);}
+.cob2-chips-centro{justify-content:center;margin-top:28px;}
+
+/* cifras (como la tarjeta del inicio) */
+.cob2-cifras{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:var(--r);background:var(--off);overflow:hidden;}
+.cob2-cifras > div{padding:14px 10px;text-align:center;border-right:1px solid var(--border);}
+.cob2-cifras > div:last-child{border-right:0;}
+.cob2-cifras b{display:block;font-size:22px;font-weight:900;color:var(--navy);line-height:1;letter-spacing:-.3px;}
+.cob2-cifras span{display:block;margin-top:5px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--light);}
+
+/* mapa */
+.cob2-mapa{width:100%;height:auto;display:block;overflow:visible;}
+.cob2-mapa .ciudad-lbl{font-family:var(--font);font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;}
+
+/* A · claro */
+.cob2-a{background:var(--off);}
+.cob2-mapa-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 28px 20px;box-shadow:var(--sh);}
+.cob2-mapa-card .cob2-mapa{max-width:380px;margin:0 auto 18px;}
+.cob2-mapa-card .cob2-cifras{background:var(--off);}
+
+/* B · calcula tu entrega (azul oscuro) */
+.cob2-b{background:var(--navy);color:var(--white);}
+.cob2-b h2{color:var(--white);}
+.cob2-b .cob2-lead{color:color-mix(in srgb,var(--white) 72%,transparent);}
+.cob2-cifras-osc{background:color-mix(in srgb,var(--white) 6%,transparent);border-color:color-mix(in srgb,var(--white) 14%,transparent);max-width:440px;}
+.cob2-cifras-osc > div{border-color:color-mix(in srgb,var(--white) 14%,transparent);}
+.cob2-cifras-osc b{color:var(--white);}
+.cob2-cifras-osc span{color:color-mix(in srgb,var(--white) 55%,transparent);}
+.cob2-calc{background:var(--white);color:var(--text);border-radius:var(--r-lg);padding:28px;box-shadow:var(--sh-lg);}
+.cob2-calc label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;}
+.cob2-campo input{width:100%;font-family:var(--font);font-size:17px;font-weight:700;color:var(--navy);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 16px;outline:none;background:var(--off);}
+.cob2-campo input:focus{border-color:var(--blue-acc);background:var(--white);}
+.cob2-destino{margin:22px 0 14px;font-size:15px;font-weight:700;color:var(--muted);}
+.cob2-destino b{color:var(--navy);font-weight:900;}
+.cob2-linea{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative;}
+.cob2-linea::before{content:"";position:absolute;top:8px;left:8px;right:calc(33.33% - 8px);height:2px;background:var(--border);}
+.cob2-linea li{position:relative;padding-top:26px;padding-right:8px;}
+.cob2-linea i{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--navy);border:4px solid var(--blue-pale);box-sizing:border-box;}
+.cob2-linea li.fin i{background:var(--green);border-color:var(--green-pale);}
+.cob2-linea strong{display:block;font-size:13px;font-weight:900;color:var(--navy);}
+.cob2-linea span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:2px;}
+.cob2-linea li.fin span{color:var(--green-d);}
+.cob2-filas{border-top:1px solid var(--border);}
+.cob2-filas div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.cob2-filas span{font-weight:700;color:var(--muted);}
+.cob2-filas b{font-weight:900;color:var(--navy);text-align:right;}
+.cob2-filas em{font-style:normal;color:var(--green-d);}
+.cob2-nota{margin:10px 0 0;font-size:11.5px;font-weight:600;color:var(--light);}
+
+/* C · cifras y ciudades (blanco, centrado) */
+.cob2-c{background:var(--white);text-align:center;overflow:hidden;}
+.cob2-c .cob2-in{display:block;}
+.cob2-c .section-tag{margin-left:auto;margin-right:auto;}
+.cob2-c .cob2-lead{margin-left:auto;margin-right:auto;}
+.cob2-cifras-grande{grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto 40px;}
+.cob2-cifras-grande b{font-size:30px;}
+.cob2-cinta{overflow:hidden;margin:0 -80px;padding:6px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+.cob2-pista{display:flex;gap:10px;width:max-content;animation:cob2Cinta 40s linear infinite;}
+.cob2-cinta-2 .cob2-pista{animation-direction:reverse;animation-duration:46s;}
+.cob2-pista span{display:inline-flex;align-items:center;gap:8px;background:var(--off);border:1px solid var(--border);color:var(--navy);font-size:15px;font-weight:800;padding:10px 18px;border-radius:var(--r-pill);white-space:nowrap;}
+.cob2-pista span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);}
+@keyframes cob2Cinta{to{transform:translateX(-50%);}}
+@media(prefers-reduced-motion:reduce){.cob2-pista{animation:none;}}
+
+/* D · mapa oscuro + cierre */
+.cob2-d{background:var(--navy);color:var(--white);position:relative;overflow:hidden;}
+.cob2-d h2{color:var(--white);}
+.cob2-d .cob2-lead{color:color-mix(in srgb,var(--white) 72%,transparent);}
+.cob2-pasos-osc li{background:color-mix(in srgb,var(--white) 6%,transparent);border-color:color-mix(in srgb,var(--white) 12%,transparent);}
+.cob2-pasos-osc b{background:color-mix(in srgb,var(--white) 14%,transparent);}
+.cob2-pasos-osc strong{color:var(--white);}
+.cob2-pasos-osc span{color:color-mix(in srgb,var(--white) 62%,transparent);}
+.cob2-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
+.cob2-btns .btn{font-size:15px;padding:14px 26px;text-decoration:none;}
+.cob2-btn-wa{display:inline-flex;align-items:center;font-family:var(--font);font-size:15px;font-weight:700;color:var(--white);text-decoration:none;padding:13px 24px;border-radius:var(--r-pill);border:1.5px solid color-mix(in srgb,var(--white) 35%,transparent);}
+.cob2-btn-wa:hover{border-color:var(--white);}
+.cob2-mapa-osc .cob2-mapa{max-width:460px;margin:0 auto;}
+
+/* tablet y celular */
+@media(max-width:1024px){
+  .cob2{padding:64px 24px;}
+  .cob2-in{grid-template-columns:1fr;gap:36px;}
+  .cob2-cinta{margin:0 -24px;}
+}
+@media(max-width:640px){
+  .cob2{padding:52px 16px;}
+  .cob2 h2{font-size:30px;}
+  .cob2-lead{font-size:14.5px;margin-bottom:22px;}
+  .cob2-cifras b{font-size:18px;}
+  .cob2-cifras span{font-size:8.5px;letter-spacing:.04em;}
+  .cob2-cifras-grande{grid-template-columns:repeat(2,1fr);}
+  .cob2-cifras-grande > div:nth-child(2){border-right:0;}
+  .cob2-cifras-grande > div:nth-child(-n+2){border-bottom:1px solid var(--border);}
+  .cob2-cifras-grande b{font-size:24px;}
+  .cob2-cinta{margin:0 -16px;}
+  .cob2-pista span{font-size:13px;padding:8px 14px;}
+  .cob2-mapa-card{padding:18px 16px 14px;}
+  .cob2-calc{padding:20px;}
+  .cob2-linea strong,.cob2-linea span{font-size:12px;}
+  .cob2-filas div{font-size:12.5px;}
+  .cob2-btns a{flex:1 1 100%;justify-content:center;text-align:center;}
+}
