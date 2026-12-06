@@ -206,7 +206,6 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   // Elegida por Paula (2026-12-05): tarjeta 2.5 · Editorial con fondo suave. Es la de siempre si no se pide otra.
   else if(!q.get('tarjeta')) document.body.classList.add('tj-2','v2-5'); })();
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
-(function(){ var e=new URLSearchParams(location.search).get('etiqueta'); if(e==='e') document.body.classList.add('etq-e'); })();
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';
