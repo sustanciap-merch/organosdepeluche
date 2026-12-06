@@ -52,7 +52,7 @@
 .col-hdr h2{font-size:clamp(22px,2.5vw,32px);font-weight:900;letter-spacing:-0.5px;line-height:1.1;}
 .col-hdr p{font-size:15px;color:var(--muted);font-weight:500;margin-top:8px;}
 
-.col-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;} /* 3 colecciones: Órganos · Pijamas · Mascotas (Pines se quitó, Paula 2026-12-05) */
 
 .col-card{
   display:flex;flex-direction:column;
@@ -594,7 +594,7 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 /* ── Tablet ── */
 @media(max-width:1024px){
   .col-section{padding:48px 20px 16px;}
-  .col-grid{grid-template-columns:repeat(2,1fr);gap:14px;}
+  .col-grid{gap:14px;}
   .maya-inner{padding:64px 20px;}
   .m1{grid-template-columns:1fr;gap:32px;}
   .m1-foto{max-width:520px;width:100%;margin:0 auto;}
@@ -603,7 +603,10 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 /* ── Celular ── */
 @media(max-width:640px){
   .col-section{padding:40px 16px 8px;}
-  .col-grid{gap:12px;}
+  .col-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  /* celular: Órganos y Pijamas lado a lado; Mascotas abajo a lo ancho */
+  .col-grid > .col-card:nth-child(3){grid-column:1/-1;}
+  .col-grid > .col-card:nth-child(3) .col-vis{aspect-ratio:16/9;}
   .col-name{font-size:19px;left:12px;bottom:10px;}
   .col-body{padding:12px 12px 14px;gap:8px;}
   .col-desc{font-size:12px;}
@@ -630,3 +633,8 @@ html.sin-scroll{overflow:hidden;}
 
 /* ── Color de las etiquetas (Paula, 2026-12-05): «Más vendido» en verde, como los botones de comprar ── */
 body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--green);color:var(--white);border:none;box-shadow:0 2px 8px rgba(1,33,101,.22);}
+/* «Más vendido» va arriba a la izquierda, con la forma que tenía «Nuevo» (Paula, 2026-12-05).
+   Si la foto ya tiene el sello redondo de oferta (pijamas completas), se queda abajo para no taparlo. */
+body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{top:10px;bottom:auto;left:10px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;}
+body[class] :is(#pgrid,#pijBlock,.pp-gal-main).pp-gal-main .mas-vend{top:14px;left:14px;font-size:11px;padding:5px 11px;}
+body[class] :is(#pgrid,#pijBlock,.pp-gal-main) :is(.pcard-vis,.pp-gal-main):has(.sello) .mas-vend,body[class] :is(#pgrid,#pijBlock,.pp-gal-main).pp-gal-main:has(.sello) .mas-vend{top:auto;bottom:10px;}
