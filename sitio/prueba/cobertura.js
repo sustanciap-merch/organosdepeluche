@@ -1,7 +1,9 @@
 // COBERTURA · 4 opciones para Paula (vista previa ?cobertura=a|b|c|d; sin parámetro = la sección de hoy)
 (function(){
-  const op = new URLSearchParams(location.search).get('cobertura');
-  if(['a','b','c','d'].indexOf(op) < 0) return;
+  // Elegida por Paula (2026-12-05): B · «¿Cuándo te llega?». ?cobertura=actual muestra la sección vieja; a|c|d las otras opciones.
+  let op = new URLSearchParams(location.search).get('cobertura');
+  if(op === 'actual') return;
+  if(['a','b','c','d'].indexOf(op) < 0) op = 'b';
   const vieja = document.getElementById('mapa'), nueva = document.querySelector('.cob2[data-cob="'+op+'"]');
   if(!vieja || !nueva) return;
   vieja.id = 'mapa-viejo'; vieja.style.display = 'none';
