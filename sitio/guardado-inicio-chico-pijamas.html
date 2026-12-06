@@ -489,6 +489,9 @@ h1 .c-navy{color:var(--navy);}
 
 /* ── Estrellas, más vendidos y sello de oferta ── */
 .pst{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.pst-x{white-space:nowrap;}
+/* celular: las reseñas/vendidos bajan a su propia línea, sin el punto */
+@media(max-width:640px){ .pcard .pst-dot{display:none;} .pcard .pst-x{flex-basis:100%;} }
 .pst .est{color:var(--gold);letter-spacing:1px;}
 .pst b{color:var(--text);font-weight:900;}
 .mas-vend{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--navy);color:var(--white);font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:var(--r-pill);}
@@ -2291,7 +2294,21 @@ const VENTAS = {1:2000, 2:1200};          // id → ventas aproximadas (se muest
 const MAS_VENDIDOS = [1,2,6, 301];         // Corazón, Cerebro, Neurona y la Pijama Cardio
 const ORDEN_ORGANOS = [1,2,6];             // estos van primero en el catálogo
 P.sort((a,b)=>{ const r=x=>{ const i=ORDEN_ORGANOS.indexOf(x.id); return esPij(x)?99:(i<0?50:i); }; return r(a)-r(b); });
-const estrellas = p => `<div class="pst"><span class="est">★★★★★</span><b>${CALIFICACION}</b>${VENTAS[p.id]?` · +${VENTAS[p.id].toLocaleString('es-CO')} vendid${esPij(p)?'as':'os'}`:''}</div>`;
+// Reseñas REALES por producto (las clientas las mandan por WhatsApp; Paula dice los números de viva voz).
+// n = cuántas reseñas (se muestra «+n reseñas»), nota = promedio. Sin nota → la de la tienda. Sin n → no se muestra número.
+// Nunca inventar ni calcular estos números (Paula, 2026-12-05).
+const RESENAS = {
+  'Corazón':{}, 'Cerebro':{}, 'Neurona':{}, 'Pulmones':{}, 'Riñón':{}, 'Muela':{}, 'Hueso Fémur':{}, 'Útero':{}, 'Hígado':{}, 'Globo Ocular':{},
+  'Pijama Cardio':{}, 'Pijama Neuro':{}, 'Pijama General':{},   // el suéter y el pantalón usan las de su pijama
+  'Pañoletas Maya':{}
+};
+const resenasDe = p => RESENAS[esPij(p)?'Pijama '+p.modelo:(p.cat==='panoletas'?'Pañoletas Maya':p.n)] || {};
+const notaTxt = x => typeof x==='number' ? x.toFixed(1).replace('.',',') : x;
+// Tarjetas: estrellas + nota + reseñas (si no hay reseñas, los vendidos). Página del producto (largo): las dos cosas.
+const estrellas = (p,largo) => { const r=resenasDe(p), v=VENTAS[p.id], vend=v?`+${v.toLocaleString('es-CO')} vendid${esPij(p)?'as':'os'}`:'';
+  const res=r.n?`+${r.n.toLocaleString('es-CO')} reseña${r.n===1?'':'s'}`:'';
+  const extra=(largo?[res,vend]:[res||vend]).filter(Boolean).join(' · ');
+  return `<div class="pst"><span class="est">★★★★★</span><b>${notaTxt(r.nota??CALIFICACION)}</b>${extra?`<span class="pst-dot">·</span><span class="pst-x">${extra}</span>`:''}</div>`; };
 const masVend = p => MAS_VENDIDOS.includes(p.id)?`<span class="mas-vend">★ Más vendid${esPij(p)?'a':'o'}</span>`:'';
 
 // ── Pijamas completas (suéter + pantalón del mismo modelo) ──
@@ -2435,7 +2452,7 @@ function openProduct(id,sinHistorial){
       <div class="pp-info">
         <div class="pp-cat">${p.c}</div>
         <h1>${p.n}</h1>
-        ${estrellas(p)}
+        ${estrellas(p,true)}
         <div class="pp-precio"><span class="p">${fmt(p.p)}</span>${p.o?`<s>${fmt(p.o)}</s><span class="pp-ahorro">Ahorras ${fmt(ahorro)}</span>`:''}</div>
         <p class="pp-desc">${p.d}</p>
         ${combo?`<div class="pp-incl">
