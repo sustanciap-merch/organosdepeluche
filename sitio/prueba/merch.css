@@ -641,3 +641,10 @@ body[class] :is(#pgrid,#pijBlock,.pp-gal-main) :is(.pcard-vis,.pp-gal-main):has(
 
 /* «1–2 días» (despacho) en una sola línea dentro de la tarjeta de cifras del inicio */
 .ch-copy .metric-val{white-space:nowrap;}
+
+/* ── «Más vendido» · opciones de color para Paula (?etiqueta=amarillo|azul|celeste|dorado|blanco; sin parámetro = verde) ── */
+body.etq-amarillo :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--oferta);color:var(--navy);}
+body.etq-azul :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--navy);color:var(--white);}
+body.etq-celeste :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--blue-acc);color:var(--white);}
+body.etq-dorado :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--gold);color:var(--white);}
+body.etq-blanco :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--white);color:var(--navy);}

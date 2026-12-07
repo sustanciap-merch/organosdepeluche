@@ -1,0 +1,51 @@
+// GALERÍA de la página de cada producto · opciones para Paula (vista previa ?galeria=b|c|d; sin parámetro = A, la de hoy)
+// A · foto grande + miniaturas debajo (hoy)
+// B · miniaturas en columna al lado de la foto (en celular: se desliza con el dedo + miniaturas debajo)
+// C · todas las fotos a la vista en cuadrícula y la info de compra quieta al lado (en celular: se desliza con contador 1/7)
+// D · carrusel con flechas, puntos y contador (en celular: se desliza con el dedo)
+(function(){
+  const op = new URLSearchParams(location.search).get('galeria');
+  if(['b','c','d'].indexOf(op) < 0 || typeof openProduct !== 'function') return;
+  document.body.classList.add('gal-' + op);
+
+  const img = (f, p, k) => `<img src="${f.foto}" alt="${p.n}${k ? ' · foto ' + (k + 1) : ''}" style="object-position:${f.pos || '50% 50%'};${fitCss(f)}" ${k ? 'loading="lazy"' : ''}>`;
+  const sellos = p => {
+    const combo = p.tipo === 'combo', ahorro = p.o ? p.o - p.p : 0;
+    return (combo ? `<span class="sello"><b>-${Math.round(ahorro / p.o * 100)}%</b><span>OFERTA</span></span>` : '') + masVend(p);
+  };
+  // pista que se desliza (celular en B y C; siempre en D)
+  const pista = (fotos, p) => `<div class="gal-pista" tabindex="0" aria-label="Fotos de ${p.n}">${fotos.map((f, k) => `<div class="gal-slide">${img(f, p, k)}</div>`).join('')}</div>`;
+  const contador = n => n > 1 ? `<span class="gal-cont"><b>1</b> / ${n}</span>` : '';
+  const puntos = n => n > 1 ? `<div class="gal-puntos">${Array.from({length: n}, (_, k) => `<button type="button" class="${k ? '' : 'on'}" aria-label="Foto ${k + 1}"></button>`).join('')}</div>` : '';
+  const flechas = n => n > 1 ? `<button type="button" class="gal-fl gal-prev" aria-label="Foto anterior">‹</button><button type="button" class="gal-fl gal-next" aria-label="Foto siguiente">›</button>` : '';
+  const minis = (fotos, p) => fotos.length > 1 ? `<div class="gal-minis">${fotos.map((f, k) => `<button type="button" class="${k ? '' : 'on'}" aria-label="Foto ${k + 1} de ${fotos.length}">${img(f, p, k)}</button>`).join('')}</div>` : '';
+
+  function armar(){
+    if(typeof pp === 'undefined' || !pp || !pp.p) return;
+    const p = pp.p, fotos = pp.fotos, n = fotos.length;
+    const caja = document.querySelector('#ppage .pp-top > div:first-child'); if(!caja) return;
+    let html = '';
+    if(op === 'b') html = `<div class="gal gal-b">${minis(fotos, p)}<div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${pista(fotos, p)}</div></div>`;
+    if(op === 'c') html = `<div class="gal gal-c"><div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${pista(fotos, p)}</div>
+      <div class="gal-rejilla">${fotos.map((f, k) => `<div class="gal-celda pp-gal-main${k ? '' : ' gal-primera'}">${k ? '' : sellos(p)}${img(f, p, k)}</div>`).join('')}</div></div>`;
+    if(op === 'd') html = `<div class="gal gal-d"><div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${flechas(n)}${pista(fotos, p)}</div>${puntos(n)}</div>`;
+    caja.innerHTML = html;
+    const g = caja.querySelector('.gal'), tr = g.querySelector('.gal-pista');
+    const ir = k => { k = Math.max(0, Math.min(n - 1, k)); tr.scrollTo({left: k * tr.clientWidth, behavior: 'smooth'}); };
+    const marcar = () => {
+      const k = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+      const c = g.querySelector('.gal-cont b'); if(c) c.textContent = k + 1;
+      g.querySelectorAll('.gal-minis button, .gal-puntos button').forEach((b, i) => b.classList.toggle('on', i === k));
+      const a = g.querySelector('.gal-prev'), z = g.querySelector('.gal-next');
+      if(a){ a.disabled = k === 0; z.disabled = k === n - 1; }
+    };
+    tr.addEventListener('scroll', () => requestAnimationFrame(marcar), {passive: true});
+    g.querySelectorAll('.gal-minis button, .gal-puntos button').forEach((b, i) => b.addEventListener('click', () => ir(i)));
+    const a = g.querySelector('.gal-prev'), z = g.querySelector('.gal-next');
+    if(a){ a.addEventListener('click', () => ir(Math.round(tr.scrollLeft / tr.clientWidth) - 1)); z.addEventListener('click', () => ir(Math.round(tr.scrollLeft / tr.clientWidth) + 1)); }
+    tr.addEventListener('keydown', e => { if(e.key === 'ArrowRight') ir(Math.round(tr.scrollLeft / tr.clientWidth) + 1); if(e.key === 'ArrowLeft') ir(Math.round(tr.scrollLeft / tr.clientWidth) - 1); });
+    marcar();
+  }
+  const original = openProduct;
+  window.openProduct = openProduct = function(){ const r = original.apply(this, arguments); armar(); return r; };
+})();

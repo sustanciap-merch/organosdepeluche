@@ -1,0 +1,51 @@
+/* ── GALERÍA de producto · opciones (?galeria=b|c|d). Mismos tokens de la landing. ── */
+.gal{position:relative;}
+.gal-marco{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--foto-azul);}
+.gal-marco .sello{top:14px;left:14px;width:72px;height:72px;}
+.gal-marco .sello b{font-size:22px;}
+.gal .mas-vend{z-index:3;}
+.gal-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;outline:none;}
+.gal-pista::-webkit-scrollbar{display:none;}
+.gal-slide{flex:0 0 100%;scroll-snap-align:start;height:100%;}
+.gal-slide img,.gal-celda img,.gal-minis img{width:100%;height:100%;object-fit:cover;display:block;}
+.gal-cont{position:absolute;right:14px;bottom:14px;z-index:3;background:color-mix(in srgb,var(--navy) 78%,transparent);color:var(--white);font-family:var(--font);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:var(--r-pill);}
+
+/* miniaturas */
+.gal-minis{display:grid;gap:10px;}
+.gal-minis button{padding:0;border:2px solid transparent;border-radius:var(--r-sm);overflow:hidden;cursor:pointer;background:var(--foto-azul);aspect-ratio:1/1;}
+.gal-minis button.on{border-color:var(--navy);}
+
+/* B · miniaturas en columna a la izquierda */
+.gal-b{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;}
+.gal-b{align-items:stretch;}
+.gal-b .gal-minis{grid-template-columns:1fr;align-content:start;height:0;min-height:100%;overflow-y:auto;scrollbar-width:thin;}
+.gal-b .gal-minis:only-child{display:none;}
+
+/* C · cuadrícula con todas las fotos (computador); info de compra quieta al lado */
+.gal-c .gal-marco{display:none;}
+.gal-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.gal-celda{position:relative;border-radius:var(--r);overflow:hidden;background:var(--foto-azul);aspect-ratio:4/5;}
+.gal-celda.gal-primera{grid-column:1/-1;border-radius:var(--r-lg);}
+.gal-celda .sello{top:14px;left:14px;width:72px;height:72px;}
+.gal-celda .sello b{font-size:22px;}
+body.gal-c .pp-info{position:sticky;top:84px;}
+
+/* D · carrusel con flechas y puntos */
+.gal-fl{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--white);color:var(--navy);font-size:26px;font-weight:900;line-height:1;cursor:pointer;box-shadow:var(--sh);display:grid;place-items:center;padding-bottom:3px;}
+.gal-prev{left:12px;} .gal-next{right:12px;}
+.gal-fl:disabled{opacity:0;pointer-events:none;}
+.gal-puntos{display:flex;justify-content:center;gap:8px;margin-top:14px;}
+.gal-puntos button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--border);cursor:pointer;transition:width .2s;}
+.gal-puntos button.on{width:26px;border-radius:var(--r-pill);background:var(--navy);}
+
+/* celular y tablet: se desliza con el dedo */
+@media(max-width:768px){
+  .gal-b{grid-template-columns:1fr;}
+  .gal-b .gal-minis{order:2;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;height:auto;min-height:0;overflow-x:auto;overflow-y:hidden;}
+  .gal-c .gal-marco{display:block;}
+  .gal-c .gal-rejilla{display:none;}
+  body.gal-c .pp-info{position:static;}
+  .gal-fl{display:none;}
+  .gal-marco .sello{width:60px;height:60px;}
+  .gal-marco .sello b{font-size:18px;}
+}
