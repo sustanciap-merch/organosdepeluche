@@ -19,7 +19,8 @@
 .gal-b{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;}
 .gal-b{align-items:stretch;}
 .gal-b .gal-minis{grid-template-columns:1fr;align-content:start;height:0;min-height:100%;overflow-y:auto;scrollbar-width:thin;}
-.gal-b .gal-minis:only-child{display:none;}
+/* productos con una sola foto (los órganos hoy): sin columna de miniaturas */
+.gal-b:has(> .gal-marco:only-child){grid-template-columns:1fr;}
 
 /* C · cuadrícula con todas las fotos (computador); info de compra quieta al lado */
 .gal-c .gal-marco{display:none;}

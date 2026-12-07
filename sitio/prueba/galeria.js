@@ -4,8 +4,10 @@
 // C · todas las fotos a la vista en cuadrícula y la info de compra quieta al lado (en celular: se desliza con contador 1/7)
 // D · carrusel con flechas, puntos y contador (en celular: se desliza con el dedo)
 (function(){
-  const op = new URLSearchParams(location.search).get('galeria');
-  if(['b','c','d'].indexOf(op) < 0 || typeof openProduct !== 'function') return;
+  // Elegida por Paula (2026-12-07): B. ?galeria=a muestra la de antes; c|d las otras opciones.
+  let op = new URLSearchParams(location.search).get('galeria');
+  if(op === 'a' || typeof openProduct !== 'function') return;
+  if(['b','c','d'].indexOf(op) < 0) op = 'b';
   document.body.classList.add('gal-' + op);
 
   const img = (f, p, k) => `<img src="${f.foto}" alt="${p.n}${k ? ' · foto ' + (k + 1) : ''}" style="object-position:${f.pos || '50% 50%'};${fitCss(f)}" ${k ? 'loading="lazy"' : ''}>`;

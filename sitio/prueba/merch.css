@@ -631,8 +631,8 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 html.sin-scroll{overflow:hidden;}
 .cpanel,.overlay,.co-overlay{overscroll-behavior:contain;}
 
-/* ── Color de las etiquetas (Paula, 2026-12-05): «Más vendido» en verde, como los botones de comprar ── */
-body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--green);color:var(--white);border:none;box-shadow:0 2px 8px rgba(1,33,101,.22);}
+/* ── Color de las etiquetas: «Más vendido» en amarillo con letra azul oscuro (Paula, 2026-12-07) ── */
+body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--oferta);color:var(--navy);border:none;box-shadow:0 2px 8px rgba(1,33,101,.22);}
 /* «Más vendido» va arriba a la izquierda, con la forma que tenía «Nuevo» (Paula, 2026-12-05).
    Si la foto ya tiene el sello redondo de oferta (pijamas completas), se queda abajo para no taparlo. */
 body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{top:10px;bottom:auto;left:10px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;}
@@ -642,9 +642,4 @@ body[class] :is(#pgrid,#pijBlock,.pp-gal-main) :is(.pcard-vis,.pp-gal-main):has(
 /* «1–2 días» (despacho) en una sola línea dentro de la tarjeta de cifras del inicio */
 .ch-copy .metric-val{white-space:nowrap;}
 
-/* ── «Más vendido» · opciones de color para Paula (?etiqueta=amarillo|azul|celeste|dorado|blanco; sin parámetro = verde) ── */
-body.etq-amarillo :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--oferta);color:var(--navy);}
-body.etq-azul :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--navy);color:var(--white);}
-body.etq-celeste :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--blue-acc);color:var(--white);}
-body.etq-dorado :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--gold);color:var(--white);}
-body.etq-blanco :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--white);color:var(--navy);}
+/* «Más vendido» en AMARILLO (Paula eligió la opción 2 el 2026-12-07; antes verde) */
