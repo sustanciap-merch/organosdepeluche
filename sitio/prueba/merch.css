@@ -638,3 +638,6 @@ body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--green)
 body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{top:10px;bottom:auto;left:10px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;}
 body[class] :is(#pgrid,#pijBlock,.pp-gal-main).pp-gal-main .mas-vend{top:14px;left:14px;font-size:11px;padding:5px 11px;}
 body[class] :is(#pgrid,#pijBlock,.pp-gal-main) :is(.pcard-vis,.pp-gal-main):has(.sello) .mas-vend,body[class] :is(#pgrid,#pijBlock,.pp-gal-main).pp-gal-main:has(.sello) .mas-vend{top:auto;bottom:10px;}
+
+/* «1–2 días» (despacho) en una sola línea dentro de la tarjeta de cifras del inicio */
+.ch-copy .metric-val{white-space:nowrap;}

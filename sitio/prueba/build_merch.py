@@ -73,7 +73,7 @@ def hero(op):
     <div class="hero-metrics">
       <div class="metric"><div class="metric-val">3.200+</div><div class="metric-label">Enviados</div></div>
       <div class="metric"><div class="metric-val">4.7 ★</div><div class="metric-label">Calificación</div></div>
-      <div class="metric"><div class="metric-val">1 día</div><div class="metric-label">Despacho</div></div>
+      <div class="metric"><div class="metric-val">1–2 días</div><div class="metric-label">Despacho</div></div>
       <div class="metric"><div class="metric-val">3</div><div class="metric-label">Colecciones</div></div>
     </div>
   </div>
