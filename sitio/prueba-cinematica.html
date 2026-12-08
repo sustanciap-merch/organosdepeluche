@@ -489,6 +489,9 @@ h1 .c-navy{color:var(--navy);}
 
 /* ── Estrellas, más vendidos y sello de oferta ── */
 .pst{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.pst-x{white-space:nowrap;}
+/* celular: las reseñas/vendidos bajan a su propia línea, sin el punto */
+@media(max-width:640px){ .pcard .pst-dot{display:none;} .pcard .pst-x{flex-basis:100%;} }
 .pst .est{color:var(--gold);letter-spacing:1px;}
 .pst b{color:var(--text);font-weight:900;}
 .mas-vend{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--navy);color:var(--white);font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:var(--r-pill);}
@@ -742,6 +745,10 @@ h1 .c-navy{color:var(--navy);}
 .av-navy{background:#E8EDF8;}
 .tcard-author-name{font-size:13px;font-weight:700;letter-spacing:-0.2px;}
 .tcard-author-role{font-size:11px;color:var(--muted);margin-top:1px;}
+/* reseñas reales: etiqueta en vez de estrellas y la foto pequeña en vez de las iniciales */
+.tcard-real-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--green-d);background:var(--green-pale);padding:3px 10px;border-radius:var(--r-pill);margin-bottom:12px;}
+.tcard-foto{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);}
+.tcard-icono{display:grid;place-items:center;background:var(--blue-pale);color:var(--navy-mid);}
 
 /* Barra de confianza */
 .trust-bar{
@@ -1816,7 +1823,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       </svg>
     </div>
     <div>
-      <div class="stat-val">Despacho en 1 día hábil</div>
+      <div class="stat-val">Despacho en 1 a 2 días hábiles</div>
       <div class="stat-desc">Llega a tu puerta en 3 a 5 días hábiles</div>
     </div>
   </div>
@@ -2045,7 +2052,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div class="ps" data-ps="3">
         <div class="ps-dot"><span>🚚</span><span class="ps-num">4</span></div>
         <div class="ps-title">Despachamos</div>
-        <div class="ps-desc">Sale en 1 día hábil y te enviamos la guía de rastreo.</div>
+        <div class="ps-desc">Sale en 1 a 2 días hábiles y te enviamos la guía de rastreo.</div>
       </div>
       <div class="ps" data-ps="4">
         <div class="ps-dot"><span>🏠</span><span class="ps-num">5</span></div>
@@ -2067,7 +2074,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
         Cobertura nacional
       </div>
       <h2 class="cob-title">Llegamos a cada<br>rincón de <span>Colombia</span></h2>
-      <p class="cob-desc">Más de 3.200 órganos de peluche enviados a médicos, estudiantes y curiosos en 21 ciudades. Despacho en 1 día hábil · Entrega en 3 a 5 días.</p>
+      <p class="cob-desc">Más de 3.200 órganos de peluche enviados a médicos, estudiantes y curiosos en 21 ciudades. Despacho en 1 a 2 días hábiles · Entrega en 3 a 5 días.</p>
 
       <div class="cob-stats">
         <div class="cob-stat">
@@ -2158,6 +2165,21 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 </footer>
 
 <script>
+// 2.ª foto de todos los órganos: la chica con todos los peluches (fondo azul con ChatGPT)
+const FOTO_TODOS='fotos/todos-los-peluches.jpg';
+// 3.er elemento: video de pedidos empacados y contraentrega (sin sonido; sin difuminar, se quitó el segundo y medio donde se leía la guía de un cliente)
+const VIDEO_PEDIDOS={foto:'fotos/videos/pedidos-contraentrega.jpg',video:'fotos/videos/pedidos-contraentrega.mp4',pos:'50% 50%',alt:'Pedidos empacados, contraentrega disponible'};
+// fotos/videos propios de un órgano (van 2.º en su galería, antes de las comunes):
+// Corazón = chica tapándose con el corazón, estudio azul con ChatGPT y la felpa como la foto del producto (Paula, 2026-12-08)
+// Muela = video «¿Regalo para un odontólogo?», sin el final del precio, color «fresco» (Paula, 2026-12-08)
+// Útero = video de cerca, sin el final de CapCut, color «azul suave» (Paula, 2026-12-08)
+// Corazón = también los dos (corazón y cerebro) en la cama, foto realista. En el Cerebro Paula las quitó (2026-12-08)
+const CAMA={foto:'fotos/cama-corazon-cerebro.jpg',pos:'50% 55%'};
+const EXTRA_ORGANO={
+  1:[{foto:'fotos/corazon-chica.jpg',pos:'50% 40%'},CAMA],
+  7:[{foto:'fotos/videos/muela.jpg',video:'fotos/videos/muela.mp4',pos:'50% 40%',alt:'¿Regalo para un odontólogo? La muela de peluche'}],
+  9:[{foto:'fotos/videos/utero.jpg',video:'fotos/videos/utero.mp4',pos:'50% 45%',alt:'El útero de peluche de cerca'}],
+};
 const PIMGS={
   1:'fotos/corazon.jpg',
   2:'fotos/cerebro.jpg',
@@ -2171,16 +2193,16 @@ const PIMGS={
   11:'fotos/ojo.jpg',
 };
 const P=[
-  {id:1,e:'🫀',n:'Corazón',c:'Sistema cardiovascular',t:'nuevo',p:65000,o:null,d:'Cuatro cámaras perfectamente diferenciadas, aorta y vena cava incluidas. El favorito de cardiólogos y sus pacientes.',s:'★★★★★'},
+  {id:1,e:'🫀',n:'Corazón',c:'Sistema cardiovascular',t:null,p:65000,o:null,d:'Cuatro cámaras perfectamente diferenciadas, aorta y vena cava incluidas. El favorito de cardiólogos y sus pacientes.',s:'★★★★★'},
   {id:2,e:'🧠',n:'Cerebro',c:'Sistema nervioso',t:null,p:65000,o:null,d:'Dos hemisferios con surcos y circunvoluciones en alto relieve. Para los que piensan demasiado (o no suficiente).',s:'★★★★★'},
   {id:3,e:'🫁',n:'Pulmones',c:'Sistema respiratorio',t:null,p:65000,o:null,d:'El par dinámico del tórax. Árbol bronquial bordado en detalle. Vienen siempre juntos, como deben ser.',s:'★★★★☆'},
   {id:4,e:'🫘',n:'Riñón',c:'Sistema urinario',t:null,p:65000,o:null,d:'Con cápsula fibrosa, pelvis renal y vasos sanguíneos bordados. Filtra hasta las malas energías.',s:'★★★★★'},
-  {id:6,e:'🦠',n:'Neurona',c:'Sistema nervioso',t:'nuevo',p:65000,o:null,d:'Axón, mielina y dendritas en versión abrazable. La más científica y única de la colección. ¡La viste en Instagram!',s:'★★★★★'},
+  {id:6,e:'🦠',n:'Neurona',c:'Sistema nervioso',t:null,p:65000,o:null,d:'Axón, mielina y dendritas en versión abrazable. La más científica y única de la colección. ¡La viste en Instagram!',s:'★★★★★'},
   {id:7,e:'🦷',n:'Muela',c:'Odontología',t:null,p:65000,o:null,d:'Raíces, esmalte y dentina bordados. Con garantía 30 días por defectos de fábrica. Para odontólogos que ya lo tienen todo.',s:'★★★★☆'},
   {id:8,e:'🩻',n:'Hueso Fémur',c:'Sistema óseo',t:null,p:65000,o:null,d:'50 cm de puro hueso abrazable. Epífisis y diáfisis perfectamente diferenciadas. La más imponente.',s:'★★★★★'},
-  {id:9,e:'🫀',n:'Útero',c:'Sistema reproductivo',t:'nuevo',p:65000,o:null,d:'Con ovarios, trompas de Falopio y cuerpo uterino. Un regalo que rompe estereotipos y celebra la medicina.',s:'★★★★★'},
+  {id:9,e:'🫀',n:'Útero',c:'Sistema reproductivo',t:null,p:65000,o:null,d:'Con ovarios, trompas de Falopio y cuerpo uterino. Un regalo que rompe estereotipos y celebra la medicina.',s:'★★★★★'},
   {id:10,e:'🫀',n:'Hígado',c:'Sistema digestivo',t:null,p:65000,o:null,d:'Con vesícula biliar incluida, vena porta y arteria hepática bordadas. Imponente y educativo.',s:'★★★★★'},
-  {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:'nuevo',p:65000,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
+  {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:null,p:65000,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
 ];
 
 // ── PIJAMAS ──
@@ -2197,8 +2219,8 @@ const PIJ_MODELOS={
 const pijItem=(id,tipo,modelo,p,pos,mas=[])=>{
   const top=tipo==='top', m=PIJ_MODELOS[modelo], nombre=(top?'sueter-':'pantalon-')+modelo.toLowerCase()+'.avif';
   return {id,cat:'pijamas',tipo,e:top?'👕':'👖',n:(top?'Suéter ':'Pantalón ')+modelo,c:'Pijama · '+(top?'Suéter':'Pantalón'),t:null,p,o:null,
-  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $99.900.'
-       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $99.900.',
+  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $85.000.'
+       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $85.000.',
   s:'',varLabel:'Talla',variantes:TALLAS.map(t=>'Talla '+t),modelo,
   foto:'fotos/pijamas/cama/'+nombre,pos:'50% 50%',
   ganchoFoto:{foto:'fotos/pijamas/gancho/'+nombre,pos:'50% 45%'},
@@ -2228,12 +2250,24 @@ const esPij=p=>p.cat==='pijamas';
 // ── COLECCIÓN MAYA: pañoletas para perritos, $25.000 cada una ──
 // El 100 % de las ganancias va a una fundación que esteriliza y alimenta perritos (dato de Paula, 2026-12-04).
 // No entran en la promo de órganos ni en la de pijamas.
+// Tallas de la pañoleta según la circunferencia del cuello del perrito (promedio de tiendas de pañoletas; Paula, 2026-12-08)
+const TALLAS_PANOLETA=[
+  ['XS','20 – 28 cm','Chihuahua, Yorkie, gatos'],
+  ['S','28 – 36 cm','Shih tzu, Poodle toy, Pug'],
+  ['M','36 – 46 cm','Beagle, Cocker, Bulldog francés'],
+  ['L','46 – 56 cm','Labrador, Golden'],
+  ['XL','56 – 66 cm','Pastor alemán, Rottweiler'],
+];
 const MAYA=[
-  {id:301,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif'},
-  {id:302,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Cardio negra',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/cardio-negra.avif'},
+  {id:401,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif',variantes:TALLAS_PANOLETA.map(t=>'Talla '+t[0])},
 ];
 const esPan=p=>p.cat==='panoletas';
-function addMaya(id){ const p=MAYA.find(x=>x.id===id); if(p) addToCart(p,1); }
+function addMaya(id,talla){
+  const p=MAYA.find(x=>x.id===id); if(!p) return false;
+  if(p.variantes&&p.variantes.length){ if(!talla) return false; const v='Talla '+talla; addToCart({...p,varSeleccionada:v,n:p.n+' · '+v},1); }
+  else addToCart(p,1);
+  return true;
+}
 
 // ── Más vendidos, ventas y calificación ──
 // Datos de Paula (2026-12-04): más de 4.000 peluches vendidos; corazón ≈50 %, cerebro ≈30 %.
@@ -2243,7 +2277,21 @@ const VENTAS = {1:2000, 2:1200};          // id → ventas aproximadas (se muest
 const MAS_VENDIDOS = [1,2,6, 301];         // Corazón, Cerebro, Neurona y la Pijama Cardio
 const ORDEN_ORGANOS = [1,2,6];             // estos van primero en el catálogo
 P.sort((a,b)=>{ const r=x=>{ const i=ORDEN_ORGANOS.indexOf(x.id); return esPij(x)?99:(i<0?50:i); }; return r(a)-r(b); });
-const estrellas = p => `<div class="pst"><span class="est">★★★★★</span><b>${CALIFICACION}</b>${VENTAS[p.id]?` · +${VENTAS[p.id].toLocaleString('es-CO')} vendid${esPij(p)?'as':'os'}`:''}</div>`;
+// Reseñas REALES por producto (las clientas las mandan por WhatsApp; Paula dice los números de viva voz).
+// n = cuántas reseñas (se muestra «+n reseñas»), nota = promedio. Sin nota → la de la tienda. Sin n → no se muestra número.
+// Nunca inventar ni calcular estos números (Paula, 2026-12-05).
+const RESENAS = {
+  'Corazón':{}, 'Cerebro':{}, 'Neurona':{}, 'Pulmones':{}, 'Riñón':{}, 'Muela':{}, 'Hueso Fémur':{}, 'Útero':{}, 'Hígado':{}, 'Globo Ocular':{},
+  'Pijama Cardio':{}, 'Pijama Neuro':{}, 'Pijama General':{},   // el suéter y el pantalón usan las de su pijama
+  'Pañoletas Maya':{}
+};
+const resenasDe = p => RESENAS[esPij(p)?'Pijama '+p.modelo:(p.cat==='panoletas'?'Pañoletas Maya':p.n)] || {};
+const notaTxt = x => typeof x==='number' ? x.toFixed(1).replace('.',',') : x;
+// Tarjetas: estrellas + nota + reseñas (si no hay reseñas, los vendidos). Página del producto (largo): las dos cosas.
+const estrellas = (p,largo) => { const r=resenasDe(p), v=VENTAS[p.id], vend=v?`+${v.toLocaleString('es-CO')} vendid${esPij(p)?'as':'os'}`:'';
+  const res=r.n?`+${r.n.toLocaleString('es-CO')} reseña${r.n===1?'':'s'}`:'';
+  const extra=(largo?[res,vend]:[res||vend]).filter(Boolean).join(' · ');
+  return `<div class="pst"><span class="est">★★★★★</span><b>${notaTxt(r.nota??CALIFICACION)}</b>${extra?`<span class="pst-dot">·</span><span class="pst-x">${extra}</span>`:''}</div>`; };
 const masVend = p => MAS_VENDIDOS.includes(p.id)?`<span class="mas-vend">★ Más vendid${esPij(p)?'a':'o'}</span>`:'';
 
 // ── Pijamas completas (suéter + pantalón del mismo modelo) ──
@@ -2255,7 +2303,7 @@ const PIJ_COMBO_INFO = {
 };
 const COMBOS = ['Cardio','Neuro','General'].map((modelo,i)=>{
   const top=PIJ.find(x=>x.tipo==='top'&&x.modelo===modelo), pants=PIJ.find(x=>x.tipo==='pants'&&x.modelo===modelo), info=PIJ_COMBO_INFO[modelo];
-  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:99900 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
+  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:85000 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
     foto:info.foto,pos:info.pos,incl:info.incl,top,pants,
     mas:[{foto:top.foto,pos:top.pos},{foto:pants.foto,pos:pants.pos},top.ganchoFoto,pants.ganchoFoto,top.modeloFoto,pants.modeloFoto],
     d:info.lema+' '+PIJ_MODELOS[modelo].sueter+', 100% algodón, y pantalón largo y elástico, '+PIJ_MODELOS[modelo].tela+'. No destiñe.'};
@@ -2357,11 +2405,30 @@ function pijDetalles(m){ return {
   Neuro:['Cerebro bordado','Estampado: cerebros, neuronas, sinapsis, plexos y vértebras'],
   General:['Cápsulas «CAPS 500 mg» bordadas','Estampado: jeringas, curitas, ADN, tabletas y fonendos'],
 }[m]; }
+// ── Meta (Tag Manager): qué producto, precio en pesos y categoría en cada paso ──
+// Tag Manager lee «meta» y se lo pasa al píxel (ViewContent, AddToCart, InitiateCheckout).
+// La compra NO va aquí: la manda n8n.
+const CAT_META = p => p.cat==='pijamas' ? 'Pijamas' : p.cat==='panoletas' ? 'Mascotas' : 'Órganos';
+function metaEvento(evento, items, valor){
+  const lista = items.map(({p,q})=>({id:String(p.id), quantity:q||1}));
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ meta: null }); // borra los datos del paso anterior
+  window.dataLayer.push({ event: evento, meta: {
+    content_ids: lista.map(x=>x.id),
+    contents: lista,
+    content_name: items.map(({p})=>p.n).join(', '),
+    content_category: [...new Set(items.map(({p})=>CAT_META(p)))].join(', '),
+    content_type: 'product',
+    num_items: lista.reduce((s,x)=>s+x.quantity,0),
+    value: Math.round(valor)||0,
+    currency: 'COP'
+  }});
+}
 function openProduct(id,sinHistorial){
   const p=porId(id); if(!p) return;
   const pij=esPij(p), combo=p.tipo==='combo';
   const vistas=new Set(), fotos=[];
-  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'}]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
+  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'},...(EXTRA_ORGANO[p.id]||[]),{foto:FOTO_TODOS,pos:'50% 62%'},VIDEO_PEDIDOS]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
   pp={p,fotos,sel:{},q:1};
   const vars = combo ? [{k:'top',lbl:'Talla del suéter',ops:TALLAS,medidas:true},{k:'pants',lbl:'Talla del pantalón',ops:TALLAS}]
     : p.variantes&&p.variantes.length ? [{k:'v',lbl:p.varLabel||'Color de iris',ops:p.variantes.map(v=>v.replace(/^Talla /,'')),medidas:pij}] : [];
@@ -2369,8 +2436,8 @@ function openProduct(id,sinHistorial){
   const ahorro=p.o?p.o-p.p:0;
   const detalles = pij
     ? (combo? [PIJ_MODELOS[p.modelo].sueter+', 100% algodón, manga corta','Pantalón largo con resorte, tela que no destiñe',...pijDetalles(p.modelo)]
-             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $99.900']
-             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $99.900'])
+             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $85.000']
+             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $85.000'])
     : FEATS_ORGANO;
   const res = RESENA_CLAVE[p.id] ? TESTIMONIOS.filter(t=>RESENA_CLAVE[p.id].test(t.text)).slice(0,3) : [];
   const rel = (pij ? [porId(1),porId(2),porId(6)] : [...[1,2,6].filter(x=>x!==p.id).map(porId),COMBOS[0]]).slice(0,3);
@@ -2388,7 +2455,7 @@ function openProduct(id,sinHistorial){
       <div class="pp-info">
         <div class="pp-cat">${p.c}</div>
         <h1>${p.n}</h1>
-        ${estrellas(p)}
+        ${estrellas(p,true)}
         <div class="pp-precio"><span class="p">${fmt(p.p)}</span>${p.o?`<s>${fmt(p.o)}</s><span class="pp-ahorro">Ahorras ${fmt(ahorro)}</span>`:''}</div>
         <p class="pp-desc">${p.d}</p>
         ${combo?`<div class="pp-incl">
@@ -2403,7 +2470,7 @@ function openProduct(id,sinHistorial){
         <div class="pp-conf">
           <div>🚚 Envío gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</div>
           <div>💵 Pago contraentrega (+${fmt(CONTRA_FEE)})</div>
-          <div>📦 Despacho en 1 día hábil</div>
+          <div>📦 Despacho en 1 a 2 días hábiles</div>
           <div>🛡️ Garantía por defectos de fábrica</div>
         </div>
       </div>
@@ -2411,7 +2478,7 @@ function openProduct(id,sinHistorial){
     <div class="pp-secs${pij?'':' dos'}">
       <div class="pp-sec"><h4>Detalles</h4><ul>${detalles.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       ${pij?`<div class="pp-sec" id="ppMedidas"><h4>Tabla de medidas</h4><table class="pp-med"><tr><th>Talla</th><th>Cintura</th><th>Largo</th></tr>${MEDIDAS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`:''}
-      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 día hábil y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir (+${fmt(CONTRA_FEE)}).</p></div>
+      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 a 2 días hábiles y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir (+${fmt(CONTRA_FEE)}).</p></div>
     </div>
     ${res.length?`<div class="pp-h2">Reseñas ${estrellas(p)}</div><div class="pp-res">${res.map(t=>`<div class="pp-re"><span class="est">${t.stars}</span><p>${t.text}</p><b>${t.name}</b><span>${t.role}</span></div>`).join('')}</div>`:''}
     <div class="pp-h2">Completa tu pedido</div>
@@ -2420,8 +2487,7 @@ function openProduct(id,sinHistorial){
   if(!sinHistorial && location.hash!=='#p-'+slug(p)) history.pushState({pp:p.id},'','#p-'+slug(p));
   page.hidden=false; page.scrollTop=0;
   document.body.style.overflow='hidden';
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'view_item', item_name: p.n });
+  metaEvento('view_item',[{p,q:1}],p.p);
 }
 function ppFoto(k){
   const f=pp.fotos[k], im=document.getElementById('ppImg'); im.src=f.foto; im.style.objectPosition=f.pos;
@@ -2439,8 +2505,9 @@ function ppAgregar(comprar){
   if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
   const conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
   if(p.tipo==='combo'){
-    addToCart(conVar(p.top,'Talla '+sel[0]),q);
-    addToCart(conVar(p.pants,'Talla '+sel[1]),q);
+    addToCart(conVar(p.top,'Talla '+sel[0]),q,true);
+    addToCart(conVar(p.pants,'Talla '+sel[1]),q,true);
+    metaEvento('add_to_cart',[{p,q}],p.p*q); // la pijama completa cuenta como un producto a $85.000
   } else if(vars.length){
     const v=p.variantes.find(x=>x.replace(/^Talla /,'')===sel[0]);
     addToCart(conVar(p,v),q);
@@ -2558,15 +2625,14 @@ function quickAdd(id){
 // CART
 // Cada variante es un renglón distinto del carrito
 const cartKey=p=>p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id);
-function addToCart(p,q){
+function addToCart(p,q,sinEvento){
   const key=cartKey(p);
   const ex=cart.find(i=>i.key===key);
   ex?ex.qty+=q:cart.push({...p,key,qty:q});
   renderCart();bump();
   if(!panelOpen)openPanel();
 
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'add_to_cart' });
+  if(!sinEvento) metaEvento('add_to_cart',[{p,q}],p.p*q);
 }
 function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
 function changeQ(key,d){
@@ -2574,7 +2640,7 @@ function changeQ(key,d){
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PROMO_PAIR_PRICE = 125000;  // 2 órganos de peluche
-const PIJ_COMBO_PRICE  = 99900;   // suéter + pantalón
+const PIJ_COMBO_PRICE  = 85000;   // suéter + pantalón
 const ENVIO            = 15000;   // si la compra no llega a $100.000
 const ENVIO_GRATIS_DESDE = 100000; // envío gratis desde este valor (ya con promos)
 const CONTRA_FEE       = 5000;
@@ -2595,7 +2661,7 @@ const organosTotal = () => {
   const pares=Math.floor(precios.length/2);
   return pares*PROMO_PAIR_PRICE + (precios.length%2 ? precios[precios.length-1] : 0);
 };
-// Pijamas: cada suéter + pantalón = $99.900; lo que sobre, a precio normal
+// Pijamas: cada suéter + pantalón = $85.000; lo que sobre, a precio normal
 const pijTotal = () => {
   const c=pijCombos();
   const pTop=PIJ.find(x=>x.tipo==='top').p, pPants=PIJ.find(x=>x.tipo==='pants').p;
@@ -2615,9 +2681,9 @@ function mensajePromo(){
   const o=organosQty(), c=pijCombos(), t=nTops(), pa=nPants(), ok=[], falta=[];
   if(o>=2){ const pares=Math.floor(o/2); ok.push(pares+' par'+(pares>1?'es':'')+' de órganos × $125.000'+(o%2?' + 1 al precio normal':'')); }
   else if(o===1) falta.push('Agrega <b>1 órgano más</b> y lleva 2 por <b>$125.000</b>');
-  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $99.900');
-  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$99.900</b>');
-  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$99.900</b>');
+  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $85.000');
+  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$85.000</b>');
+  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$85.000</b>');
   if(cart.length && envio()) falta.push('Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-subtotal())+'</b> para el <b>envío gratis</b>');
   const env = envio() ? ' · Envío '+fmt(envio()) : ' · Envío gratis';
   return { ok, falta, env };
@@ -2729,6 +2795,7 @@ function toggleCart(){panelOpen?closePanel():openPanel();}
 // CHECKOUT
 function openCo(contra){
   isContra=contra;
+  if(cart.length) metaEvento('initiate_checkout',cart.map(it=>({p:it,q:it.qty})),sum(contra));
   document.getElementById('coTotalVal').textContent=fmt(sum(contra));
   // Hint promo en checkout
   const hint = document.getElementById('co-promo-hint');
@@ -2757,10 +2824,8 @@ function openCo(contra){
     btnC.disabled = true;
     btnC.style.opacity = '0.5';
     btnC.style.cursor = 'not-allowed';
-    setTimeout(()=>{
-      const box = document.querySelector('.co-box');
-      if(box) box.scrollTop = box.scrollHeight;
-    }, 150);
+    // El formulario abre arriba (título y «Nombre» a la vista). Antes bajaba solo hasta el botón y en
+    // pantallas bajas escondía los campos mientras la clienta escribía (Paula, 2026-12-08).
   } else {
     document.getElementById('co-contra-notice').style.display='none';
     document.getElementById('co-contra-fee').style.display='none';
@@ -2778,6 +2843,7 @@ function openCo(contra){
     btnCH.style.overflow='hidden';
   }
   document.getElementById('coOv').classList.add('on');
+  const coBox=document.querySelector('.co-box'); if(coBox) coBox.scrollTop=0;
   closePanel();
 }
 function closeCo(){
@@ -2786,10 +2852,28 @@ function closeCo(){
   const btn = document.getElementById('coBtnPay');
   if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
 }
-function closeCoIfBg(e){if(e.target===document.getElementById('coOv'))closeCo();}
+// Un clic fuera del recuadro ya no cierra el formulario si la clienta empezó a llenarlo (se perdía lo escrito).
+function closeCoIfBg(e){
+  if(e.target!==document.getElementById('coOv')) return;
+  if([...document.querySelectorAll('#coOv input[type=text],#coOv input[type=email],#coOv input[type=tel]')].some(i=>i.value.trim())) return;
+  closeCo();
+}
+// Huellas de Meta (fbp = navegador, fbc = clic en un anuncio) para que n8n
+// le diga a Meta de qué anuncio vino la compra. Si el píxel está bloqueado,
+// el fbc se arma con el fbclid con el que llegó la clienta.
+(function(){
+  try{
+    const id=new URLSearchParams(location.search).get('fbclid');
+    if(id) sessionStorage.setItem('sp_fbc','fb.1.'+Date.now()+'.'+id);
+  }catch(e){}
+})();
+function metaIds(){
+  const leer=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';};
+  let fbc=leer('_fbc');
+  if(!fbc){try{fbc=sessionStorage.getItem('sp_fbc')||'';}catch(e){}}
+  return { fbp:leer('_fbp'), fbc, navegador:navigator.userAgent, pagina:location.origin+location.pathname };
+}
 async function pagarWompi(){
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'initiate_checkout' });
   const n=document.getElementById('coN').value.trim();
   const e=document.getElementById('coE').value.trim();
   const c=document.getElementById('coC').value.trim();
@@ -2832,7 +2916,8 @@ async function pagarWompi(){
         total_fmt: fmt(sum(false)),
         tipo: 'Pago anticipado',
         estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO')
+        fecha: new Date().toLocaleString('es-CO'),
+        ...metaIds()
       })
     }).catch(()=>{}); // No bloqueamos si n8n falla
 
@@ -2872,10 +2957,8 @@ function toggleContraBtn(checked){
   btn.style.opacity = checked ? '1' : '0.5';
   btn.style.cursor = checked ? 'pointer' : 'not-allowed';
   if(checked){
-    setTimeout(()=>{
-      const box = document.querySelector('.co-box');
-      if(box) box.scrollTop = box.scrollHeight;
-    }, 100);
+    // Solo lo justo para que se vea el botón, sin saltar hasta el fondo
+    setTimeout(()=>{ btn.scrollIntoView({block:'nearest',behavior:'smooth'}); }, 100);
   }
 }
 
@@ -2914,7 +2997,8 @@ async function pedirContraentrega(){
         total_fmt: fmt(totalContra),
         tipo: 'Contraentrega',
         estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO')
+        fecha: new Date().toLocaleString('es-CO'),
+        ...metaIds()
       })
     });
 
@@ -2944,7 +3028,7 @@ function mostrarConfirmacionContra(nombre){
         <div style="font-size:13px;color:#012165;font-weight:600;line-height:1.8;">
           📱 Te llegará un WhatsApp de confirmación<br>
           ✅ Confirma que recibirás el pedido<br>
-          📦 Despachamos en 1 día hábil<br>
+          📦 Despachamos en 1 a 2 días hábiles<br>
           🚚 Llega en 3 a 5 días hábiles
         </div>
       </div>
@@ -3123,12 +3207,48 @@ const TESTIMONIOS = [
     name:'Valentina Cruz', role:'Estudiante de Medicina · Bogotá' },
 ];
 
+// ── RESEÑAS REALES (Paula, 2026-12-07): mensajes que mandaron clientes por WhatsApp e Instagram y los «Testimonio 1–11» de Wix.
+// Texto tal cual. La foto va pequeña y SIN editar (recorte del mensaje). Sin teléfonos, sin fotos de personas ni niños.
+// Van con el mismo diseño de las tarjetas de arriba y mezcladas con ellas. No llevan estrellas porque no dieron calificación.
+const RESENAS_REALES = [
+  { foto:'r12-corazon-cama', text:'Cuando literalmente te entregan el corazón', name:'Stephania', role:'Corazón · Instagram' },
+  { foto:'w04-corazon-cerebro', text:'Están muy hermosos, me encantaron mucho❤️❤️. Muchas gracias!!', role:'Corazón + Cerebro · WhatsApp' },
+  { foto:'r08-corazon-ojo', text:'Hola pasaba a agradecer la verdad a mí esposa les encantó son la representación de mí amor por ella mí ojos verdes que son solo para verla a ella y mí corazón que solo la puede amar a ella gracias milll', role:'Corazón + Globo ocular · WhatsApp' },
+  { foto:'r13-rinon', text:'Hola buenos días. Mil gracias ya me llego mi riñon, esta hermoso 😍', role:'Riñón · WhatsApp' },
+  { foto:'w11-corazon', text:'Hola, ya llegó! Muchas gracias 😊', role:'Corazón · WhatsApp' },
+  { foto:'r06-neurona-cerebro', text:'Ya llegaron. Mil gracias. Hermosos 😍😍😍', name:'Dra. Sandra', role:'Neurona + Cerebro · WhatsApp' },
+  { foto:'w05-cerebro', text:'Ya llegó mil mil gracias', role:'Cerebro · WhatsApp' },
+  { foto:'r10-corazon-nota', text:'Señorita muchas gracias!! Ya le llegó el detalle a ella, y cabe resaltar que la nota quedó muy bonita y muy bien escrita. Muchos éxitos. 🙏🫡🤝🏽', role:'Corazón con nota · WhatsApp' },
+  { foto:'w02-corazon-bolsa', text:'Ya me llegó está precioso me gustó, un buen producto', role:'Corazón · WhatsApp' },
+  { foto:'r14-cerebro-instagram', text:'La riqueza y fortuna son las personas que te rodean y el afecto genuino que te demuestran ❤️ Empezó el precumple con este detalle tan encantador acompañado de palabras hermosas y un abrazo reconfortante.', role:'Cerebro · Instagram' },
+  { foto:'r02-cerebro', text:'Llego! Llego!!! Muchas gracias, hermoso mi cerebro 🧠', role:'Cerebro · WhatsApp' },
+  { foto:'w07-cerebro-neurona', text:'Muchas graciass, hermoso', role:'Corazón + Cerebro + Neurona · WhatsApp' },
+  { foto:'r09-corazon-escritorio', text:'Mimorrrr llego mi nuevo corazón', name:'Esmeralda', role:'Corazón · WhatsApp' },
+  { text:'Llegó a su destino… Y fue espectacular poder entregar tu producto a una persona tan especial para mí que deseaba mucho ese corazón tan espectacular que creaste ☺️', name:'César', role:'Corazón · WhatsApp' },
+  { foto:'w03-corazon-bolsa', text:'Mira linda ya llegó, muchísimas gracias ❤️ esta muy lindo', role:'Corazón · WhatsApp' },
+  { foto:'r03-corazon', text:'Buenos días, ya me llego, esta muy bonito, muchas gracias 🥰', role:'Corazón · WhatsApp' },
+  { text:'Hola, ya me llego el pedido, muchísimas gracias 🙏🏻, esta genial 😁', role:'Pedido · WhatsApp' },
+  { foto:'r07-dos-corazones', text:'Divinos', role:'2 Corazones · WhatsApp' },
+  { foto:'r15-corazon-bolsa', text:'Buenos dias. Llego, muchas gracias! 🫀', role:'Corazón · WhatsApp' },
+  { foto:'w09-bolsa', text:'Ya llegó Adri, está precioso!!!!!!', role:'Regalo · WhatsApp' },
+  { foto:'r01-bolsa', text:'Muchas gracias estoy muy feliz. A mi amiga le encantará muchísimo. Ella estudia enfermería', role:'Regalo · WhatsApp' },
+  { text:'Tranquila, muchas gracias. El peluche está increíble 😍', role:'Peluche · WhatsApp' },
+  { foto:'r05-corazon', text:'Perdón lo intenso pero ya llego mil gracias', role:'Corazón · WhatsApp' },
+  { foto:'w01-bolsa', text:'Ya me llegó el pedido, muchas gracias', role:'Regalo · WhatsApp' },
+  { text:'Lo fui a buscar a coordinadora. Muy hermoso, muchas gracias. ❤️', name:'Jhoanna', role:'Corazón · WhatsApp' },
+  { foto:'r04-corazon', text:'Oye muchas gracias 😊 Esta súper bonito', role:'Corazón · WhatsApp' },
+  { text:'Yo te molesto un montón. Quería decirte q me llego hoy, mil gracias', role:'Pedido · WhatsApp' },
+].map((t,i)=>({ ...t, real:true, accent:['accent-navy','accent-blue','accent-green'][i%3], av:'av-green',
+  // sin foto: ícono sencillo de una persona (Paula, 2026-12-07)
+  icono:'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5" fill="currentColor"/></svg>',
+  name:t.name || 'Cliente', stars:'' }));
+
 function mkCard(t) {
-  return `<div class="tcard ${t.accent}">
-    <div class="tcard-stars">${t.stars}</div>
+  return `<div class="tcard ${t.accent}${t.real?' tcard-real':''}">
+    ${t.real ? `<div class="tcard-real-tag">💬 Mensaje de ${/Instagram/.test(t.role)?'Instagram':'WhatsApp'}</div>` : `<div class="tcard-stars">${t.stars}</div>`}
     <p class="tcard-quote">${t.text}</p>
     <div class="tcard-author">
-      <div class="tcard-avatar ${t.av}">${t.emoji}</div>
+      ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" loading="lazy">` : t.real ? `<div class="tcard-foto tcard-icono" aria-hidden="true">${t.icono}</div>` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
       <div>
         <div class="tcard-author-name">${t.name}</div>
         <div class="tcard-author-role">${t.role}</div>
@@ -3137,13 +3257,24 @@ function mkCard(t) {
   </div>`;
 }
 
-[1,2,3].forEach(n => {
-  const col = document.getElementById('col'+n);
-  const items = TESTIMONIOS.filter(t => t.col === n);
-  // Duplicamos 2 veces para el loop infinito perfecto
-  const html = [...items, ...items].map(mkCard).join('');
-  col.innerHTML = html;
-});
+// Reseñas reales mezcladas con las de siempre. Paula (2026-12-07): que las de FOTO se repitan y siempre haya
+// alguna en pantalla → cada columna va «foto, otra, foto, otra…»; las fotos se repiten y cada columna arranca en
+// una foto distinta para que no coincidan. En celular solo se ve la columna 1, así que ahí van todas.
+(function(){
+  const una = getComputedStyle(document.getElementById('col2')).display === 'none';
+  const fotos = RESENAS_REALES.filter(t => t.foto);
+  const otras = TESTIMONIOS.concat(RESENAS_REALES.filter(t => !t.foto));
+  const SEG = {1:4.5, 2:6.5, 3:4};   // segundos por tarjeta (misma velocidad de antes)
+  [1,2,3].forEach(n => {
+    const col = document.getElementById('col'+n);
+    const mias = una ? (n === 1 ? otras : []) : otras.filter((t,i) => (t.col || (i % 3) + 1) === n);
+    const inicio = Math.round((n - 1) * fotos.length / 3), items = [];
+    mias.forEach((t,i) => { items.push(fotos[(inicio + i) % fotos.length]); items.push(t); });
+    // Duplicamos 2 veces para el loop infinito perfecto
+    col.innerHTML = [...items, ...items].map(mkCard).join('');
+    col.style.animationDuration = Math.round(items.length * SEG[n]) + 's';
+  });
+})();
 </script>
 
 <!-- MAPA SCRIPTS -->
@@ -3381,8 +3512,9 @@ function mkCard(t) {
 (function(){
   const hdr = document.querySelector('header');
   const bar = document.querySelector('.top-bar');
+  let barH = bar ? bar.offsetHeight : 0, pend = false;
   function update(){
-    const barH = bar ? bar.offsetHeight : 0;
+    pend = false;
     // On mobile (<640px) let header be at top:0 after bar scrolls
     if(window.innerWidth <= 640){
       hdr.style.top = Math.max(0, barH - window.scrollY) + 'px';
@@ -3391,9 +3523,16 @@ function mkCard(t) {
     }
     hdr.classList.toggle('scrolled', window.scrollY > 20);
   }
-  window.addEventListener('scroll', update, {passive:true});
-  window.addEventListener('resize', update);
+  // una sola vez por cuadro, y sin volver a medir la barra en cada movimiento (scroll más fluido)
+  window.addEventListener('scroll', ()=>{ if(!pend){ pend = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', ()=>{ barH = bar ? bar.offsetHeight : 0; update(); });
   update();
+})();
+// Las columnas de reseñas que suben solas se pausan cuando no están en pantalla
+(function(){
+  const cols = document.querySelectorAll('.testi-col'); if(!cols.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es=>es.forEach(e=>e.target.style.animationPlayState = e.isIntersecting ? '' : 'paused'), {rootMargin:'200px'});
+  cols.forEach(c=>io.observe(c));
 })();
 </script>
 
