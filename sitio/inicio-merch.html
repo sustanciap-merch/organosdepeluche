@@ -748,7 +748,7 @@ h1 .c-navy{color:var(--navy);}
 /* reseñas reales: etiqueta en vez de estrellas y la foto pequeña en vez de las iniciales */
 .tcard-real-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--green-d);background:var(--green-pale);padding:3px 10px;border-radius:var(--r-pill);margin-bottom:12px;}
 .tcard-foto{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);}
-.tcard-icono{display:grid;place-items:center;font-size:26px;background:var(--blue-pale);}
+.tcard-icono{display:grid;place-items:center;background:var(--blue-pale);color:var(--navy-mid);}
 
 /* Barra de confianza */
 .trust-bar{
@@ -3321,8 +3321,8 @@ const RESENAS_REALES = [
   { foto:'r04-corazon', text:'Oye muchas gracias 😊 Esta súper bonito', role:'Corazón · WhatsApp' },
   { text:'Yo te molesto un montón. Quería decirte q me llego hoy, mil gracias', role:'Pedido · WhatsApp' },
 ].map((t,i)=>({ ...t, real:true, accent:['accent-navy','accent-blue','accent-green'][i%3], av:'av-green',
-  // sin foto: el ícono del producto (no una foto inventada)
-  icono:/Corazón/.test(t.role)?'🫀':/Cerebro/.test(t.role)?'🧠':/Neurona/.test(t.role)?'🦠':'🎁',
+  // sin foto: ícono sencillo de una persona (Paula, 2026-12-07)
+  icono:'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5" fill="currentColor"/></svg>',
   name:t.name || 'Cliente', stars:'' }));
 
 function mkCard(t) {
