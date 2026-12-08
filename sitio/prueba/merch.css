@@ -632,7 +632,7 @@ html.sin-scroll{overflow:hidden;}
 .cpanel,.overlay,.co-overlay{overscroll-behavior:contain;}
 
 /* ── Color de las etiquetas: «Más vendido» en amarillo con letra azul oscuro (Paula, 2026-12-07) ── */
-body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--oferta);color:var(--navy);border:none;box-shadow:0 2px 8px rgba(1,33,101,.22);}
+body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{background:var(--oferta);color:var(--navy);border:none;box-shadow:0 2px 8px color-mix(in srgb,var(--navy) 22%,transparent);}
 /* «Más vendido» va arriba a la izquierda, con la forma que tenía «Nuevo» (Paula, 2026-12-05).
    Si la foto ya tiene el sello redondo de oferta (pijamas completas), se queda abajo para no taparlo. */
 body[class] :is(#pgrid,#pijBlock,.pp-gal-main) .mas-vend{top:10px;bottom:auto;left:10px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;}

@@ -47,7 +47,7 @@
               .attr('text-anchor', izq?'end':'start').style('fill','var(--navy)').text(n);
             const b = t.node().getBBox();
             p.insert('rect','text').attr('x', b.x-6).attr('y', b.y-3).attr('width', b.width+12).attr('height', b.height+6).attr('rx', (b.height+6)/2)
-              .style('fill','var(--white)').style('filter','drop-shadow(0 1px 3px rgba(1,33,101,.25))');
+              .style('fill','var(--white)').style('filter','drop-shadow(0 1px 3px color-mix(in srgb,var(--navy) 25%,transparent))');
           }
         });
       });

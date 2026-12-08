@@ -33,7 +33,8 @@
     if(op === 'd') html = `<div class="gal gal-d"><div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${flechas(n)}${pista(fotos, p)}</div>${puntos(n)}</div>`;
     caja.innerHTML = html;
     const g = caja.querySelector('.gal'), tr = g.querySelector('.gal-pista');
-    const ir = k => { k = Math.max(0, Math.min(n - 1, k)); tr.scrollTo({left: k * tr.clientWidth, behavior: 'smooth'}); };
+    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';   // sin animación si la persona la desactivó
+    const ir = k => { k = Math.max(0, Math.min(n - 1, k)); tr.scrollTo({left: k * tr.clientWidth, behavior: suave}); };
     const marcar = () => {
       const k = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
       const c = g.querySelector('.gal-cont b'); if(c) c.textContent = k + 1;
