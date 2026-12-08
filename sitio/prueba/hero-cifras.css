@@ -48,7 +48,7 @@ body:is(.hc-b,.hc-c) .ch-btns .ghost:hover{background:var(--blue-pale);}
   .hc-c .ch-copy .metric .metric-val{font-size:16px;}
   .hc-d .ch-copy .metric{padding:7px 12px;}
 }
-/* prueba: inicio sin la etiqueta «Sustancia P Merch · 2026» (?etiqueta-inicio=no) */
+/* inicio sin la etiqueta «Sustancia P Merch · 2026» (Paula, 2026-12-07; ?etiqueta-inicio=si la vuelve a mostrar) */
 .hc-sin-tag .ch-copy .section-tag{display:none;}
 
 /* ── Botones del inicio · opciones (?botones-inicio=2|3|4|5; sin parámetro = 1, la de hoy) ── */
