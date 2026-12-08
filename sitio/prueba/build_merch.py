@@ -146,7 +146,7 @@ rep('<!-- PÁGINA DEL PRODUCTO',maya+'<!-- PÁGINA DEL PRODUCTO')
 # Cobertura nacional: 4 opciones para Paula (?cobertura=a|b|c|d). Sin parámetro se ve la sección de hoy.
 rep('<!-- FOOTER -->',open('prueba/cobertura.html',encoding='utf-8').read()+'\n<!-- FOOTER -->')
 rep('<!-- CTA SECTION — estilo madre -->\n<section style=','<!-- CTA SECTION — estilo madre -->\n<section class="cta-final" style=')
-rep('</head>','<link rel="stylesheet" href="prueba/cobertura.css?v='+ver('prueba/cobertura.css')+'">\n<link rel="stylesheet" href="prueba/galeria.css?v='+ver('prueba/galeria.css')+'">\n<link rel="stylesheet" href="prueba/hero-cifras.css?v='+ver('prueba/hero-cifras.css')+'">\n</head>')
+rep('</head>','<link rel="stylesheet" href="prueba/cobertura.css?v='+ver('prueba/cobertura.css')+'">\n<link rel="stylesheet" href="prueba/galeria.css?v='+ver('prueba/galeria.css')+'">\n<link rel="stylesheet" href="prueba/hero-cifras.css?v='+ver('prueba/hero-cifras.css')+'">\n<link rel="stylesheet" href="prueba/flotantes.css?v='+ver('prueba/flotantes.css')+'">\n</head>')
 
 # Paula (2026-12-05): «unifiquemos el contenido de las tarjetas de pijamas y órganos».
 # Todas las tarjetas llevan lo mismo y en el mismo orden: sellos y «+» sobre la foto · categoría · nombre y precio · estrellas.
@@ -209,6 +209,7 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
 (function(){ var q=new URLSearchParams(location.search), h=q.get('cifras'); if(h==='a') return; if(['b','c','d'].indexOf(h)<0) h='b'; document.body.classList.add('hc-'+h); if(q.get('etiqueta-inicio')!=='si') document.body.classList.add('hc-sin-tag'); })();  // Paula eligió B (2026-12-07); ?cifras=a = la de antes
 (function(){ var b=new URLSearchParams(location.search).get('botones-inicio'); if(b==='1') return; if(['2','3','4','5'].indexOf(b)<0) b='3'; document.body.classList.add('hb-'+b); })();  // Paula eligió el 3 (2026-12-07): flecha en círculo + enlace; ?botones-inicio=1 = el de antes
+(function(){ var f=new URLSearchParams(location.search).get('flotantes'); if(['b','c','d'].indexOf(f)>-1) document.body.classList.add('fm-'+f); })();  // opciones de peluches flotantes en celular
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';

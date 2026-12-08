@@ -1,0 +1,19 @@
+/* ── Peluches flotantes del inicio en CELULAR · opciones para Paula (?flotantes=b|c|d; sin parámetro = la de hoy) ── */
+@media(max-width:768px){
+  /* B · Cuatro pequeños y completos, dos a cada lado de la cara (ninguno cortado por el borde) */
+  .cine-on .fm-b .fl{display:none;}
+  .cine-on .fm-b .f1,.cine-on .fm-b .f2,.cine-on .fm-b .f3,.cine-on .fm-b .f6{display:block;left:auto;right:auto;bottom:auto;}
+  .cine-on .fm-b .f2{left:5%;top:29%;width:14vw;}
+  .cine-on .fm-b .f6{left:3%;top:42%;width:15vw;}
+  .cine-on .fm-b .f1{right:5%;top:28%;width:15vw;}
+  .cine-on .fm-b .f3{right:3%;top:42%;width:14vw;}
+
+  /* C · Solo dos, un poco más grandes, a la altura de la cara */
+  .cine-on .fm-c .fl{display:none;}
+  .cine-on .fm-c .f1,.cine-on .fm-c .f4{display:block;bottom:auto;}
+  .cine-on .fm-c .f1{left:auto;right:3%;top:32%;width:23vw;}
+  .cine-on .fm-c .f4{right:auto;left:3%;top:36%;width:22vw;}
+
+  /* D · Sin peluches flotantes: solo la foto */
+  .cine-on .fm-d .fl{display:none;}
+}
