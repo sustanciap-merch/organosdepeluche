@@ -2083,7 +2083,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Footer acciones -->
   <div class="cp-foot" id="cpFoot" style="display:none">
     <div class="cp-btns">
-      <button class="cp-btn-pay" onclick="openCo(false)">⚡ Pagar ahora</button>
+      <button class="cp-btn-pay" onclick="openCo(false)">Pagar ahora</button>
       <button class="cp-btn-contra" onclick="openCo(true)">📦 Pedir contraentrega</button>
       <button class="cp-btn-add" onclick="closePanel();document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">+ Seguir comprando</button>
     </div>
@@ -3155,7 +3155,7 @@ function closeCo(){
   document.getElementById('coOv').classList.remove('on');
   // Restaurar botón de pago
   const btn = document.getElementById('coBtnPay');
-  if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
+  if(btn){ btn.innerHTML='Pagar ahora'; btn.disabled=false; }
 }
 // Un clic fuera del recuadro ya no cierra el formulario si la clienta empezó a llenarlo (se perdía lo escrito).
 function closeCoIfBg(e){
@@ -3408,7 +3408,7 @@ function hideDep(){
 // Resetear botón de pago si venimos de Wompi
 window.addEventListener('pageshow', function(){
   const btn = document.getElementById('coBtnPay');
-  if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
+  if(btn){ btn.innerHTML='Pagar ahora'; btn.disabled=false; }
 });
 
 // Reveal on scroll
