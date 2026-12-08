@@ -748,6 +748,7 @@ h1 .c-navy{color:var(--navy);}
 /* reseñas reales: etiqueta en vez de estrellas y la foto pequeña en vez de las iniciales */
 .tcard-real-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--green-d);background:var(--green-pale);padding:3px 10px;border-radius:var(--r-pill);margin-bottom:12px;}
 .tcard-foto{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);}
+.tcard-icono{display:grid;place-items:center;font-size:26px;background:var(--blue-pale);}
 
 /* Barra de confianza */
 .trust-bar{
@@ -3193,14 +3194,16 @@ const RESENAS_REALES = [
   { foto:'r04-corazon', text:'Oye muchas gracias 😊 Esta súper bonito', role:'Corazón · WhatsApp' },
   { text:'Yo te molesto un montón. Quería decirte q me llego hoy, mil gracias', role:'Pedido · WhatsApp' },
 ].map((t,i)=>({ ...t, real:true, accent:['accent-navy','accent-blue','accent-green'][i%3], av:'av-green',
-  emoji:t.name ? t.name.replace(/^Dra\. /,'').slice(0,1) : '💬', name:t.name || 'Cliente', stars:'' }));
+  // sin foto: el ícono del producto (no una foto inventada)
+  icono:/Corazón/.test(t.role)?'🫀':/Cerebro/.test(t.role)?'🧠':/Neurona/.test(t.role)?'🦠':'🎁',
+  name:t.name || 'Cliente', stars:'' }));
 
 function mkCard(t) {
   return `<div class="tcard ${t.accent}${t.real?' tcard-real':''}">
     ${t.real ? `<div class="tcard-real-tag">💬 Mensaje de ${/Instagram/.test(t.role)?'Instagram':'WhatsApp'}</div>` : `<div class="tcard-stars">${t.stars}</div>`}
     <p class="tcard-quote">${t.text}</p>
     <div class="tcard-author">
-      ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" loading="lazy">` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
+      ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" loading="lazy">` : t.real ? `<div class="tcard-foto tcard-icono" aria-hidden="true">${t.icono}</div>` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
       <div>
         <div class="tcard-author-name">${t.name}</div>
         <div class="tcard-author-role">${t.role}</div>
