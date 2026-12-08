@@ -146,7 +146,7 @@ rep('<!-- PÁGINA DEL PRODUCTO',maya+'<!-- PÁGINA DEL PRODUCTO')
 # Cobertura nacional: 4 opciones para Paula (?cobertura=a|b|c|d). Sin parámetro se ve la sección de hoy.
 rep('<!-- FOOTER -->',open('prueba/cobertura.html',encoding='utf-8').read()+'\n<!-- FOOTER -->')
 rep('<!-- CTA SECTION — estilo madre -->\n<section style=','<!-- CTA SECTION — estilo madre -->\n<section class="cta-final" style=')
-rep('</head>','<link rel="stylesheet" href="prueba/cobertura.css?v='+ver('prueba/cobertura.css')+'">\n<link rel="stylesheet" href="prueba/galeria.css?v='+ver('prueba/galeria.css')+'">\n</head>')
+rep('</head>','<link rel="stylesheet" href="prueba/cobertura.css?v='+ver('prueba/cobertura.css')+'">\n<link rel="stylesheet" href="prueba/galeria.css?v='+ver('prueba/galeria.css')+'">\n<link rel="stylesheet" href="prueba/hero-cifras.css?v='+ver('prueba/hero-cifras.css')+'">\n</head>')
 
 # Paula (2026-12-05): «unifiquemos el contenido de las tarjetas de pijamas y órganos».
 # Todas las tarjetas llevan lo mismo y en el mismo orden: sellos y «+» sobre la foto · categoría · nombre y precio · estrellas.
@@ -207,6 +207,7 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   // Elegida por Paula (2026-12-05): tarjeta 2.5 · Editorial con fondo suave. Es la de siempre si no se pide otra.
   else if(!q.get('tarjeta')) document.body.classList.add('tj-2','v2-5'); })();
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
+(function(){ var h=new URLSearchParams(location.search).get('cifras'); if(['b','c','d'].indexOf(h)>-1) document.body.classList.add('hc-'+h); })();
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';

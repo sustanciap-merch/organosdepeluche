@@ -1,0 +1,50 @@
+/* ── Botones y cifras del inicio · opciones para Paula (?cifras=b|c|d; sin parámetro = la de hoy) ── */
+/* el botón secundario sólido (B y C): blanco con letra azul oscuro, mismo alto que el verde */
+body:is(.hc-b,.hc-c) .ch-btns .btn{padding:15px 28px;font-size:15px;font-weight:800;}
+body:is(.hc-b,.hc-c) .ch-btns .ghost{background:var(--white);border:0;color:var(--navy);box-shadow:var(--sh);}
+body:is(.hc-b,.hc-c) .ch-btns .ghost:hover{background:var(--blue-pale);}
+
+/* B · Cifras abiertas: sin caja, números blancos grandes con líneas finas entre ellos */
+.hc-b .ch-copy .hero-metrics{background:none;border:0;border-radius:0;box-shadow:none;max-width:560px;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0;overflow:visible;}
+.hc-b .ch-copy .metric{background:none;border:0;border-left:1px solid color-mix(in srgb,var(--white) 28%,transparent);padding:2px 24px;text-align:left;}
+.hc-b .ch-copy .metric:first-child{border-left:0;padding-left:0;}
+.hc-b .ch-copy .metric-val{color:var(--white);font-size:28px;letter-spacing:-.5px;white-space:nowrap;}
+.hc-b .ch-copy .metric-label{color:color-mix(in srgb,var(--white) 68%,transparent);font-size:10.5px;margin-top:6px;}
+
+/* C · Cuatro tarjetas separadas con ícono */
+.hc-c .ch-copy .hero-metrics{background:none;border:0;box-shadow:none;max-width:600px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;overflow:visible;}
+.hc-c .ch-copy .metric{background:var(--white);border:0;border-radius:var(--r);padding:14px 12px 12px;text-align:left;box-shadow:var(--sh);}
+.hc-c .ch-copy .metric::before{content:"";display:block;width:30px;height:30px;border-radius:50%;margin-bottom:10px;
+  background:var(--blue-pale) center/16px no-repeat;}
+.hc-c .ch-copy .metric:nth-child(1)::before{background-color:var(--green-pale);}
+.hc-c .ch-copy .metric:nth-child(2)::before{background-color:color-mix(in srgb,var(--oferta) 35%,var(--white));}
+.hc-c .ch-copy .metric::after{content:"";position:absolute;}
+.hc-c .ch-copy .metric{position:relative;}
+.hc-c .ch-copy .metric .metric-val{font-size:21px;white-space:nowrap;}
+.hc-c .ch-copy .metric .metric-label{font-size:9.5px;margin-top:4px;}
+/* íconos dibujados con máscara (toman el color azul oscuro de la marca) */
+.hc-c .ch-copy .metric > .metric-val::before{content:"";position:absolute;top:21px;left:19px;width:16px;height:16px;background:var(--navy);
+  -webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
+.hc-c .ch-copy .metric:nth-child(1){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.hc-c .ch-copy .metric:nth-child(2){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3C/svg%3E");}
+.hc-c .ch-copy .metric:nth-child(3){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6h12v10H2z M14 10h4l4 3v3h-8z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='18' r='2'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3C/svg%3E");}
+.hc-c .ch-copy .metric:nth-child(4){--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");}
+
+/* D · Cifras en una sola fila de pastillas blancas, debajo de botones grandes */
+.hc-d .ch-btns .btn{padding:16px 30px;font-size:15.5px;font-weight:800;}
+.hc-d .ch-btns .ghost{background:transparent;border:2px solid var(--white);color:var(--white);}
+.hc-d .ch-btns .ghost:hover{background:var(--white);color:var(--navy);}
+.hc-d .ch-copy .hero-metrics{background:none;border:0;box-shadow:none;max-width:none;display:flex;flex-wrap:wrap;gap:8px;overflow:visible;}
+.hc-d .ch-copy .metric{display:flex;align-items:baseline;gap:6px;background:var(--white);border:0;border-radius:var(--r-pill);padding:9px 16px;box-shadow:var(--sh);}
+.hc-d .ch-copy .metric-val{font-size:15px;white-space:nowrap;}
+.hc-d .ch-copy .metric-label{font-size:12px;margin:0;letter-spacing:0;text-transform:none;font-weight:700;color:var(--muted);}
+
+/* pantallas medianas: un poco más pequeño */
+@media(min-width:769px) and (max-width:1180px){
+  .hc-b .ch-copy .metric{padding:2px 14px;}
+  .hc-b .ch-copy .metric-val{font-size:21px;}
+  .hc-c .ch-copy .hero-metrics{gap:6px;}
+  .hc-c .ch-copy .metric{padding:10px 8px;}
+  .hc-c .ch-copy .metric .metric-val{font-size:16px;}
+  .hc-d .ch-copy .metric{padding:7px 12px;}
+}
