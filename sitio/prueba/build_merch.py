@@ -208,7 +208,7 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   else if(!q.get('tarjeta')) document.body.classList.add('tj-2','v2-5'); })();
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
 (function(){ var q=new URLSearchParams(location.search), h=q.get('cifras'); if(h==='a') return; if(['b','c','d'].indexOf(h)<0) h='b'; document.body.classList.add('hc-'+h); if(q.get('etiqueta-inicio')==='no') document.body.classList.add('hc-sin-tag'); })();  // Paula eligió B (2026-12-07); ?cifras=a = la de antes
-(function(){ var b=new URLSearchParams(location.search).get('botones-inicio'); if(['2','3','4','5'].indexOf(b)>-1) document.body.classList.add('hb-'+b); })();  // opciones de los botones del inicio
+(function(){ var b=new URLSearchParams(location.search).get('botones-inicio'); if(b==='1') return; if(['2','3','4','5'].indexOf(b)<0) b='3'; document.body.classList.add('hb-'+b); })();  // Paula eligió el 3 (2026-12-07): flecha en círculo + enlace; ?botones-inicio=1 = el de antes
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';
