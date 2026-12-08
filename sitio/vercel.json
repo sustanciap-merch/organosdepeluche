@@ -1,8 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/tienda.html" }
-  ],
-  "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": false }
+  "routes": [
+    { "src": "/index\\.html", "status": 307, "headers": { "Location": "/" } },
+    { "src": "/", "dest": "/tienda.html" }
   ]
 }
