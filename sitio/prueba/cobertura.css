@@ -82,7 +82,7 @@
 .cob2-pista span{display:inline-flex;align-items:center;gap:8px;background:var(--off);border:1px solid var(--border);color:var(--navy);font-size:15px;font-weight:800;padding:10px 18px;border-radius:var(--r-pill);white-space:nowrap;}
 .cob2-pista span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);}
 @keyframes cob2Cinta{to{transform:translateX(-50%);}}
-@media(prefers-reduced-motion:reduce){.cob2-pista{animation:none;}}
+
 
 /* D · mapa oscuro + cierre */
 .cob2-d{background:var(--navy);color:var(--white);position:relative;overflow:hidden;}

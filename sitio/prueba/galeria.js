@@ -40,7 +40,7 @@
     if(op === 'd') html = `<div class="gal gal-d"><div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${botonSonido(fotos)}${flechas(n)}${pista(fotos, p)}</div>${puntos(n)}</div>`;
     caja.innerHTML = html;
     const g = caja.querySelector('.gal'), tr = g.querySelector('.gal-pista');
-    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';   // sin animación si la persona la desactivó
+    const suave = 'smooth';   // Paula (2026-12-08): siempre con animación, aunque el celular tenga «Reducir movimiento»
     const ir = k => { k = Math.max(0, Math.min(n - 1, k)); tr.scrollTo({left: k * tr.clientWidth, behavior: suave}); };
     const son = g.querySelector('.gal-sonido');
     let conSonido = false;   // cada producto abre en silencio
@@ -53,11 +53,11 @@
       g.querySelectorAll('.gal-minis button, .gal-puntos button').forEach((b, i) => b.classList.toggle('on', i === k));
       const a = g.querySelector('.gal-prev'), z = g.querySelector('.gal-next');
       if(a){ a.disabled = k === 0; z.disabled = k === n - 1; }
-      // solo se reproduce el video que está a la vista (el resto en pausa); si la persona pidió menos movimiento, no arranca solo y lleva controles
+      // solo se reproduce el video que está a la vista (el resto en pausa). Arranca solo en todos los celulares (Paula, 2026-12-08);
+      // si el celular no lo deja (modo ahorro de batería del iPhone), aparecen los controles para darle ▶.
       g.querySelectorAll('.gal-pista .gal-video').forEach(v => {
         const visible = v.closest('.gal-slide') === tr.children[k];
-        if(matchMedia('(prefers-reduced-motion: reduce)').matches){ v.controls = true; if(!visible) v.pause(); }
-        else if(visible){ v.play().catch(() => {}); } else { v.pause(); }
+        if(visible){ v.play().catch(() => { v.controls = true; }); } else { v.pause(); }
       });
       if(son) son.hidden = !(tr.children[k] && tr.children[k].querySelector('.gal-video'));
     };

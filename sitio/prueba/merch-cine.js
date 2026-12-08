@@ -13,7 +13,7 @@
   const setHH = ()=>{ root.style.setProperty('--hh', hh()+'px'); root.style.setProperty('--tb', (innerWidth>1024?0:$('.top-bar').offsetHeight)+'px'); };
   setHH(); ScrollTrigger.addEventListener('refreshInit', setHH);
 
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('quieto'); return; }
+  // Paula (2026-12-08): las animaciones se ven en todos los celulares, aunque tengan «Reducir movimiento» activado.
   // Con animación activa, el celular usa el hero de una pantalla (sin JS queda apilado y legible)
   root.classList.add('cine-on');
 
