@@ -155,11 +155,8 @@ body{font-family:var(--font);color:var(--text);background:var(--white);overflow-
 .top-bar.tb-avance{flex-wrap:wrap;gap:6px 12px;padding:8px 16px 9px;}
 .tb-txt b{color:var(--white);}
 .tb-barra{display:block;flex:0 1 220px;min-width:140px;height:8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--white) 22%,transparent);overflow:hidden;}
-.hdr-barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--navy) 10%,transparent);pointer-events:none;}
-.hdr-barra[hidden]{display:none;}
-.hdr-barra i{display:block;height:100%;width:0;background:var(--green);transition:width .5s ease;}
 .tb-barra i{display:block;height:100%;border-radius:var(--r-pill);background:var(--green);transition:width .5s ease;}
-@media (prefers-reduced-motion:reduce){ .tb-barra i,.hdr-barra i{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .tb-barra i{transition:none;} }
 .cp-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;}
 .cp-dos>div{border-radius:12px;padding:10px 12px;border:1.5px solid var(--border);background:var(--white);}
 .cp-dos>div.on{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 7%,var(--white));}
@@ -2911,12 +2908,8 @@ let topBarOriginal=null;
 function barraEnvio(){
   const tb=document.querySelector('.top-bar'); if(!tb) return;
   if(topBarOriginal===null) topBarOriginal=tb.innerHTML;
-  // y una rayita del mismo avance abajo del menú (que sí se queda pegado arriba al bajar)
-  const hd=document.querySelector('header'); let hb=document.getElementById('hdrBarra');
-  if(hd&&!hb){ hd.insertAdjacentHTML('beforeend','<span class="hdr-barra" id="hdrBarra" aria-hidden="true"><i></i></span>'); hb=document.getElementById('hdrBarra'); }
-  if(!cart.length){ tb.classList.remove('tb-avance'); tb.innerHTML=topBarOriginal; if(hb) hb.hidden=true; return; }
+  if(!cart.length){ tb.classList.remove('tb-avance'); tb.innerHTML=topBarOriginal; return; }
   const st=subtotal(), pct=Math.min(100,Math.round(st/ENVIO_GRATIS_DESDE*100)), listo=!envio();
-  if(hb){ hb.hidden=false; hb.firstChild.style.width=pct+'%'; }
   tb.classList.add('tb-avance');
   tb.innerHTML=`<span class="tb-txt">${listo?'🎉 <b>¡Ya tienes envío gratis!</b>':'🚚 Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-st)+'</b> para el envío gratis'}</span>
     <span class="tb-barra" role="progressbar" aria-label="Avance hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>`;
