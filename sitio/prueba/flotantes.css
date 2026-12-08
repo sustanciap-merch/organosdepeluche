@@ -27,4 +27,37 @@
 
   /* D · Sin peluches flotantes: solo la foto */
   .cine-on .fm-d .fl{display:none;}
+
+  /* ── Más opciones (2026-12-07, Paula: «dame varias vistas previas y yo elijo») ── */
+  /* F · Grandes y asomándose por las esquinas, como en computador (a propósito salen un poco del borde) */
+  .cine-on .fm-f .fl{display:block;left:auto;right:auto;top:auto;bottom:auto;}
+  .cine-on .fm-f .f2{left:-7%;top:3%;width:clamp(90px,26vw,130px);z-index:1;}
+  .cine-on .fm-f .f3{right:-8%;top:5%;width:clamp(90px,26vw,130px);z-index:1;}
+  .cine-on .fm-f .f1{right:-5%;top:33%;width:clamp(90px,25vw,125px);z-index:4;}
+  .cine-on .fm-f .f6{left:-6%;top:36%;width:clamp(80px,22vw,110px);z-index:4;}
+  .cine-on .fm-f .f4,.cine-on .fm-f .f5{display:none;}
+
+  /* G · Confeti: seis pequeños repartidos arriba, alrededor del título */
+  .cine-on .fm-g .fl{display:block;left:auto;right:auto;top:auto;bottom:auto;width:clamp(42px,12vw,58px);z-index:1;}
+  .cine-on .fm-g .f2{left:6%;top:4%;}
+  .cine-on .fm-g .f6{right:7%;top:3%;}
+  .cine-on .fm-g .f3{left:3%;top:21%;}
+  .cine-on .fm-g .f1{right:3%;top:20%;}
+  .cine-on .fm-g .f4{left:10%;top:36%;z-index:4;}
+  .cine-on .fm-g .f5{right:9%;top:37%;z-index:4;}
+
+  /* H · Corona: cinco pequeños en arco sobre la cabeza, entre el título y el pelo */
+  .cine-on .fm-h .fl{display:block;left:auto;right:auto;top:auto;bottom:auto;width:clamp(44px,12vw,56px);z-index:4;}
+  .cine-on .fm-h .f2{left:6%;top:calc(max(28%,214px) + 70px);}
+  .cine-on .fm-h .f6{left:20%;top:calc(max(28%,214px) + 16px);}
+  .cine-on .fm-h .f1{left:calc(50% - clamp(22px,6vw,28px));top:max(28%,214px);}
+  .cine-on .fm-h .f3{right:20%;top:calc(max(28%,214px) + 16px);}
+  .cine-on .fm-h .f4{right:6%;top:calc(max(28%,214px) + 70px);}
+  .cine-on .fm-h .f5{display:none;}
+
+  /* I · Uno protagonista: un corazón grande arriba a la derecha y un ojo pequeño a la izquierda */
+  .cine-on .fm-i .fl{display:none;}
+  .cine-on .fm-i .f1,.cine-on .fm-i .f4{display:block;left:auto;right:auto;top:auto;bottom:auto;}
+  .cine-on .fm-i .f1{right:-4%;top:max(24%,190px);width:clamp(120px,34vw,160px);z-index:4;}
+  .cine-on .fm-i .f4{left:5%;top:calc(max(28%,214px) + 40px);width:clamp(56px,15vw,72px);z-index:4;}
 }
