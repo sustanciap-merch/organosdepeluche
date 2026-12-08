@@ -2188,6 +2188,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 // 2.ª foto de todos los órganos: la chica con todos los peluches (fondo azul con ChatGPT)
 const FOTO_TODOS='fotos/todos-los-peluches.jpg';
+// 3.er elemento: video de pedidos empacados y contraentrega (sin sonido; guías de envío difuminadas)
+const VIDEO_PEDIDOS={foto:'fotos/videos/pedidos-contraentrega.jpg',video:'fotos/videos/pedidos-contraentrega.mp4',pos:'50% 50%'};
 const PIMGS={
   1:'fotos/corazon.jpg',
   2:'fotos/cerebro.jpg',
@@ -2405,7 +2407,7 @@ function openProduct(id,sinHistorial){
   const p=porId(id); if(!p) return;
   const pij=esPij(p), combo=p.tipo==='combo';
   const vistas=new Set(), fotos=[];
-  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'},{foto:FOTO_TODOS,pos:'50% 62%'}]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
+  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'},{foto:FOTO_TODOS,pos:'50% 62%'},VIDEO_PEDIDOS]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
   pp={p,fotos,sel:{},q:1};
   const vars = combo ? [{k:'top',lbl:'Talla del suéter',ops:TALLAS,medidas:true},{k:'pants',lbl:'Talla del pantalón',ops:TALLAS}]
     : p.variantes&&p.variantes.length ? [{k:'v',lbl:p.varLabel||'Color de iris',ops:p.variantes.map(v=>v.replace(/^Talla /,'')),medidas:pij}] : [];

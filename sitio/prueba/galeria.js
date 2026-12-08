@@ -10,17 +10,20 @@
   if(['b','c','d'].indexOf(op) < 0) op = 'b';
   document.body.classList.add('galeria-' + op);   // «galeria-», no «gal-»: .gal-b es la caja de la galería
 
+  // video (pedidos contraentrega): en la foto grande se reproduce solo, sin sonido y en bucle; en la miniatura va su portada con ▶
+  const medio = (f, p, k) => f.video ? `<video class="gal-video" src="${f.video}" poster="${f.foto}" muted loop playsinline preload="none" aria-label="Video: ${p.n} · pedidos empacados, contraentrega disponible" style="object-position:${f.pos || '50% 50%'}"></video>` : img(f, p, k);
+  const mini = (f, p, k) => img(f, p, k) + (f.video ? '<span class="gal-play" aria-hidden="true">▶</span>' : '');
   const img = (f, p, k) => `<img src="${f.foto}" alt="${p.n}${k ? ' · foto ' + (k + 1) : ''}" style="object-position:${f.pos || '50% 50%'};${fitCss(f)}" ${k ? 'loading="lazy"' : ''}>`;
   const sellos = p => {
     const combo = p.tipo === 'combo', ahorro = p.o ? p.o - p.p : 0;
     return (combo ? `<span class="sello"><b>-${Math.round(ahorro / p.o * 100)}%</b><span>OFERTA</span></span>` : '') + masVend(p);
   };
   // pista que se desliza (celular en B y C; siempre en D)
-  const pista = (fotos, p) => `<div class="gal-pista" tabindex="0" aria-label="Fotos de ${p.n}">${fotos.map((f, k) => `<div class="gal-slide">${img(f, p, k)}</div>`).join('')}</div>`;
+  const pista = (fotos, p) => `<div class="gal-pista" tabindex="0" aria-label="Fotos de ${p.n}">${fotos.map((f, k) => `<div class="gal-slide">${medio(f, p, k)}</div>`).join('')}</div>`;
   const contador = n => n > 1 ? `<span class="gal-cont"><b>1</b> / ${n}</span>` : '';
   const puntos = n => n > 1 ? `<div class="gal-puntos">${Array.from({length: n}, (_, k) => `<button type="button" class="${k ? '' : 'on'}" aria-label="Foto ${k + 1}"></button>`).join('')}</div>` : '';
   const flechas = n => n > 1 ? `<button type="button" class="gal-fl gal-prev" aria-label="Foto anterior">‹</button><button type="button" class="gal-fl gal-next" aria-label="Foto siguiente">›</button>` : '';
-  const minis = (fotos, p) => fotos.length > 1 ? `<div class="gal-minis">${fotos.map((f, k) => `<button type="button" class="${k ? '' : 'on'}" aria-label="Foto ${k + 1} de ${fotos.length}">${img(f, p, k)}</button>`).join('')}</div>` : '';
+  const minis = (fotos, p) => fotos.length > 1 ? `<div class="gal-minis">${fotos.map((f, k) => `<button type="button" class="${k ? '' : 'on'}" aria-label="${f.video ? 'Video' : 'Foto'} ${k + 1} de ${fotos.length}">${mini(f, p, k)}</button>`).join('')}</div>` : '';
 
   function armar(){
     if(typeof pp === 'undefined' || !pp || !pp.p) return;
@@ -29,7 +32,7 @@
     let html = '';
     if(op === 'b') html = `<div class="gal gal-b">${minis(fotos, p)}<div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${pista(fotos, p)}</div></div>`;
     if(op === 'c') html = `<div class="gal gal-c"><div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${pista(fotos, p)}</div>
-      <div class="gal-rejilla">${fotos.map((f, k) => `<div class="gal-celda pp-gal-main${k ? '' : ' gal-primera'}">${k ? '' : sellos(p)}${img(f, p, k)}</div>`).join('')}</div></div>`;
+      <div class="gal-rejilla">${fotos.map((f, k) => `<div class="gal-celda pp-gal-main${k ? '' : ' gal-primera'}">${k ? '' : sellos(p)}${medio(f, p, k)}</div>`).join('')}</div></div>`;
     if(op === 'd') html = `<div class="gal gal-d"><div class="gal-marco pp-gal-main">${sellos(p)}${contador(n)}${flechas(n)}${pista(fotos, p)}</div>${puntos(n)}</div>`;
     caja.innerHTML = html;
     const g = caja.querySelector('.gal'), tr = g.querySelector('.gal-pista');
@@ -41,6 +44,12 @@
       g.querySelectorAll('.gal-minis button, .gal-puntos button').forEach((b, i) => b.classList.toggle('on', i === k));
       const a = g.querySelector('.gal-prev'), z = g.querySelector('.gal-next');
       if(a){ a.disabled = k === 0; z.disabled = k === n - 1; }
+      // solo se reproduce el video que está a la vista (el resto en pausa); si la persona pidió menos movimiento, no arranca solo y lleva controles
+      g.querySelectorAll('.gal-pista .gal-video').forEach(v => {
+        const visible = v.closest('.gal-slide') === tr.children[k];
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches){ v.controls = true; if(!visible) v.pause(); }
+        else if(visible){ v.play().catch(() => {}); } else { v.pause(); }
+      });
     };
     tr.addEventListener('scroll', () => requestAnimationFrame(marcar), {passive: true});
     g.querySelectorAll('.gal-minis button, .gal-puntos button').forEach((b, i) => b.addEventListener('click', () => ir(i)));
