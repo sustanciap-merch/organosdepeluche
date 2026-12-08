@@ -2424,6 +2424,25 @@ function pijDetalles(m){ return {
   Neuro:['Cerebro bordado','Estampado: cerebros, neuronas, sinapsis, plexos y vértebras'],
   General:['Cápsulas «CAPS 500 mg» bordadas','Estampado: jeringas, curitas, ADN, tabletas y fonendos'],
 }[m]; }
+// ── Meta (Tag Manager): qué producto, precio en pesos y categoría en cada paso ──
+// Tag Manager lee «meta» y se lo pasa al píxel (ViewContent, AddToCart, InitiateCheckout).
+// La compra NO va aquí: la manda n8n.
+const CAT_META = p => p.cat==='pijamas' ? 'Pijamas' : p.cat==='panoletas' ? 'Mascotas' : 'Órganos';
+function metaEvento(evento, items, valor){
+  const lista = items.map(({p,q})=>({id:String(p.id), quantity:q||1}));
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ meta: null }); // borra los datos del paso anterior
+  window.dataLayer.push({ event: evento, meta: {
+    content_ids: lista.map(x=>x.id),
+    contents: lista,
+    content_name: items.map(({p})=>p.n).join(', '),
+    content_category: [...new Set(items.map(({p})=>CAT_META(p)))].join(', '),
+    content_type: 'product',
+    num_items: lista.reduce((s,x)=>s+x.quantity,0),
+    value: Math.round(valor)||0,
+    currency: 'COP'
+  }});
+}
 function openProduct(id,sinHistorial){
   const p=porId(id); if(!p) return;
   const pij=esPij(p), combo=p.tipo==='combo';
@@ -2487,8 +2506,7 @@ function openProduct(id,sinHistorial){
   if(!sinHistorial && location.hash!=='#p-'+slug(p)) history.pushState({pp:p.id},'','#p-'+slug(p));
   page.hidden=false; page.scrollTop=0;
   document.body.style.overflow='hidden';
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'view_item', item_name: p.n });
+  metaEvento('view_item',[{p,q:1}],p.p);
 }
 function ppFoto(k){
   const f=pp.fotos[k], im=document.getElementById('ppImg'); im.src=f.foto; im.style.objectPosition=f.pos;
@@ -2506,8 +2524,9 @@ function ppAgregar(comprar){
   if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
   const conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
   if(p.tipo==='combo'){
-    addToCart(conVar(p.top,'Talla '+sel[0]),q);
-    addToCart(conVar(p.pants,'Talla '+sel[1]),q);
+    addToCart(conVar(p.top,'Talla '+sel[0]),q,true);
+    addToCart(conVar(p.pants,'Talla '+sel[1]),q,true);
+    metaEvento('add_to_cart',[{p,q}],p.p*q); // la pijama completa cuenta como un producto a $99.900
   } else if(vars.length){
     const v=p.variantes.find(x=>x.replace(/^Talla /,'')===sel[0]);
     addToCart(conVar(p,v),q);
@@ -2625,15 +2644,14 @@ function quickAdd(id){
 // CART
 // Cada variante es un renglón distinto del carrito
 const cartKey=p=>p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id);
-function addToCart(p,q){
+function addToCart(p,q,sinEvento){
   const key=cartKey(p);
   const ex=cart.find(i=>i.key===key);
   ex?ex.qty+=q:cart.push({...p,key,qty:q});
   renderCart();bump();
   if(!panelOpen)openPanel();
 
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'add_to_cart' });
+  if(!sinEvento) metaEvento('add_to_cart',[{p,q}],p.p*q);
 }
 function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
 function changeQ(key,d){
@@ -2796,6 +2814,7 @@ function toggleCart(){panelOpen?closePanel():openPanel();}
 // CHECKOUT
 function openCo(contra){
   isContra=contra;
+  if(cart.length) metaEvento('initiate_checkout',cart.map(it=>({p:it,q:it.qty})),sum(contra));
   document.getElementById('coTotalVal').textContent=fmt(sum(contra));
   // Hint promo en checkout
   const hint = document.getElementById('co-promo-hint');
@@ -2870,8 +2889,6 @@ function metaIds(){
   return { fbp:leer('_fbp'), fbc, navegador:navigator.userAgent, pagina:location.origin+location.pathname };
 }
 async function pagarWompi(){
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'initiate_checkout' });
   const n=document.getElementById('coN').value.trim();
   const e=document.getElementById('coE').value.trim();
   const c=document.getElementById('coC').value.trim();
