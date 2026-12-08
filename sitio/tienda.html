@@ -581,6 +581,7 @@ h1 .c-navy{color:var(--navy);}
 .pp-comp-v{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;}
 .pp-comp-s{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.35;}
 .pp-comp-s b{color:var(--green-d);}
+.pp-comp-envio{display:inline-block;margin-top:6px;background:var(--green);color:var(--white);font-size:14px;font-weight:900;padding:4px 11px;border-radius:var(--r-pill);}
 .pp-comp-tag{position:absolute;top:-10px;right:10px;background:var(--oferta);color:var(--navy);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:var(--r-pill);letter-spacing:.04em;white-space:nowrap;}
 .pp-comp-btn{grid-column:1/-1;border:none;border-radius:var(--r-pill);background:var(--green);color:var(--white);font:900 15px var(--font);padding:13px;cursor:pointer;}
 .pp-comp-btn:hover{background:var(--green-d);}
@@ -2693,17 +2694,18 @@ function ppSel(k,o,btn){
 // peluche = «1 peluche» contra «2 peluches»; suéter o pantalón suelto = «solo esta prenda» contra «pijama completa».
 function ppPromo(p){
   const caja=(t1,v1,s1,tag,t2,v2,s2,btn,acc,nota)=>`<div class="pp-comp">
-    <div class="pp-comp-op"><h5>${t1}</h5><div class="pp-comp-v">${v1}</div><div class="pp-comp-s">${s1}</div></div>
-    <div class="pp-comp-op on"><span class="pp-comp-tag">${tag}</span><h5>${t2}</h5><div class="pp-comp-v">${v2}</div><div class="pp-comp-s">${s2}</div></div>
+    <div class="pp-comp-op"><h5>${t1}</h5><div class="pp-comp-v">${v1}</div>${s1?`<div class="pp-comp-s">${s1}</div>`:''}</div>
+    <div class="pp-comp-op on"><span class="pp-comp-tag">${tag}</span><h5>${t2}</h5><div class="pp-comp-v">${v2}</div>${s2}</div>
     <button class="pp-comp-btn" type="button" onclick="${acc}">${btn}</button>${nota?`<p class="pp-comp-nota">${nota}</p>`:''}</div>`;
   if(esPan(p)) return '';
-  if(!esPij(p)) return caja('1 peluche',fmt(p.p+ENVIO),`${fmt(p.p)} + ${fmt(ENVIO)} de envío`,'PROMO','2 peluches',fmt(PROMO_PAIR_PRICE),
-    `${PROMO_PAIR_PRICE>=ENVIO_GRATIS_DESDE?'<b>Envío gratis</b> · ':''}te sale a ${fmt(PROMO_PAIR_PRICE/2)} cada uno`,`Quiero 2 por ${fmt(PROMO_PAIR_PRICE)}`,'ppDos()',
+  // Paula: en «1 peluche» solo el precio (sin hablar de envío); en «2 peluches» resaltar el envío gratis
+  if(!esPij(p)) return caja('1 peluche',fmt(p.p),'','PROMO','2 peluches',fmt(PROMO_PAIR_PRICE),
+    `${PROMO_PAIR_PRICE>=ENVIO_GRATIS_DESDE?'<div class="pp-comp-envio">🚚 + Envío gratis</div>':''}<div class="pp-comp-s">Te sale a ${fmt(PROMO_PAIR_PRICE/2)} cada uno</div>`,`Quiero 2 por ${fmt(PROMO_PAIR_PRICE)}`,'ppDos()',
     '¿Dos distintos? Agrega este y elige otro: la promo se aplica sola en el carrito.');
   if(p.tipo==='combo') return '';
   const combo=COMBOS.find(c=>c.modelo===p.modelo), otra=p.tipo==='top'?'pantalón':'suéter';
-  return caja('Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),`+ envío ${fmt(ENVIO)}`,'AHORRAS '+fmt(combo.o-combo.p),'Pijama completa',fmt(combo.p),
-    `El ${otra} te sale a <b>${fmt(combo.p-p.p)}</b>`,'Quiero la pijama completa',`openProduct(${combo.id})`,'');
+  return caja('Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','AHORRAS '+fmt(combo.o-combo.p),'Pijama completa',fmt(combo.p),
+    `<div class="pp-comp-s">El ${otra} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'Quiero la pijama completa',`openProduct(${combo.id})`,'');
 }
 function ppDos(){ pp.q=2; document.getElementById('ppQty').textContent=2; ppAgregar(false); }
 function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; }
