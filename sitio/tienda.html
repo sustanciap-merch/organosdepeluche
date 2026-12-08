@@ -2952,12 +2952,12 @@ const promoDiscount = () => rawTotal() - organosTotal() - pijTotal() - panTotal(
 function mensajePromo(){
   const o=organosQty(), c=pijCombos(), t=nTops(), pa=nPants(), ok=[], falta=[];
   if(o>=2){ const pares=Math.floor(o/2); ok.push(pares+' par'+(pares>1?'es':'')+' de órganos × $125.000'+(o%2?' + 1 al precio normal':'')); }
-  else if(o===1) falta.push('Agrega <b>1 órgano más</b> y lleva 2 por <b>$125.000</b>');
+  else if(o===1) falta.push('Llevas <b>1 peluche: '+fmt(cart.find(i=>!esPij(i)&&!esPan(i)).p)+'</b><br>Si llevas <b>2: '+fmt(PROMO_PAIR_PRICE)+'</b>'+(envio()?' <b>con envío gratis</b>':'')); // muy claro: 1 = $65.000, 2 = $125.000 con envío gratis (Paula, 2026-12-08)
   if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $87.000');
   if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$87.000</b>');
   else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$87.000</b>');
   if(cart.length && envio()) falta.push('Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-subtotal())+'</b> para el <b>envío gratis</b>');
-  const env = envio() ? ' · Envío '+fmt(envio()) : ' · Envío gratis';
+  const env = envio() ? '' : ' · Envío gratis'; // el costo del envío ya sale en el resumen; arriba solo lo que anima (Paula, 2026-12-08)
   return { ok, falta, env };
 }
 const count=()=>cart.reduce((s,i)=>s+i.qty,0);
