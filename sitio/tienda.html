@@ -2999,10 +2999,8 @@ function openCo(contra){
     btnC.disabled = true;
     btnC.style.opacity = '0.5';
     btnC.style.cursor = 'not-allowed';
-    setTimeout(()=>{
-      const box = document.querySelector('.co-box');
-      if(box) box.scrollTop = box.scrollHeight;
-    }, 150);
+    // El formulario abre arriba (título y «Nombre» a la vista). Antes bajaba solo hasta el botón y en
+    // pantallas bajas escondía los campos mientras la clienta escribía (Paula, 2026-12-08).
   } else {
     document.getElementById('co-contra-notice').style.display='none';
     document.getElementById('co-contra-fee').style.display='none';
@@ -3020,6 +3018,7 @@ function openCo(contra){
     btnCH.style.overflow='hidden';
   }
   document.getElementById('coOv').classList.add('on');
+  const coBox=document.querySelector('.co-box'); if(coBox) coBox.scrollTop=0;
   closePanel();
 }
 function closeCo(){
@@ -3028,7 +3027,12 @@ function closeCo(){
   const btn = document.getElementById('coBtnPay');
   if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
 }
-function closeCoIfBg(e){if(e.target===document.getElementById('coOv'))closeCo();}
+// Un clic fuera del recuadro ya no cierra el formulario si la clienta empezó a llenarlo (se perdía lo escrito).
+function closeCoIfBg(e){
+  if(e.target!==document.getElementById('coOv')) return;
+  if([...document.querySelectorAll('#coOv input[type=text],#coOv input[type=email],#coOv input[type=tel]')].some(i=>i.value.trim())) return;
+  closeCo();
+}
 // Huellas de Meta (fbp = navegador, fbc = clic en un anuncio) para que n8n
 // le diga a Meta de qué anuncio vino la compra. Si el píxel está bloqueado,
 // el fbc se arma con el fbclid con el que llegó la clienta.
@@ -3128,10 +3132,8 @@ function toggleContraBtn(checked){
   btn.style.opacity = checked ? '1' : '0.5';
   btn.style.cursor = checked ? 'pointer' : 'not-allowed';
   if(checked){
-    setTimeout(()=>{
-      const box = document.querySelector('.co-box');
-      if(box) box.scrollTop = box.scrollHeight;
-    }, 100);
+    // Solo lo justo para que se vea el botón, sin saltar hasta el fondo
+    setTimeout(()=>{ btn.scrollIntoView({block:'nearest',behavior:'smooth'}); }, 100);
   }
 }
 
