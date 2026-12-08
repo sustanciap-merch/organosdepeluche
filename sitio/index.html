@@ -2269,11 +2269,24 @@ const esPij=p=>p.cat==='pijamas';
 // ── COLECCIÓN MAYA: pañoletas para perritos, $25.000 cada una ──
 // El 100 % de las ganancias va a una fundación que esteriliza y alimenta perritos (dato de Paula, 2026-12-04).
 // No entran en la promo de órganos ni en la de pijamas.
+// Tallas de la pañoleta según la circunferencia del cuello del perrito (promedio de tiendas de pañoletas; Paula, 2026-12-08)
+const TALLAS_PANOLETA=[
+  ['XS','20 – 28 cm','Chihuahua, Yorkie, gatos'],
+  ['S','28 – 36 cm','Shih tzu, Poodle toy, Pug'],
+  ['M','36 – 46 cm','Beagle, Cocker, Bulldog francés'],
+  ['L','46 – 56 cm','Labrador, Golden'],
+  ['XL','56 – 66 cm','Pastor alemán, Rottweiler'],
+];
 const MAYA=[
-  {id:401,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif'},
+  {id:401,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif',variantes:TALLAS_PANOLETA.map(t=>'Talla '+t[0])},
 ];
 const esPan=p=>p.cat==='panoletas';
-function addMaya(id){ const p=MAYA.find(x=>x.id===id); if(p) addToCart(p,1); }
+function addMaya(id,talla){
+  const p=MAYA.find(x=>x.id===id); if(!p) return false;
+  if(p.variantes&&p.variantes.length){ if(!talla) return false; const v='Talla '+talla; addToCart({...p,varSeleccionada:v,n:p.n+' · '+v},1); }
+  else addToCart(p,1);
+  return true;
+}
 
 // ── Más vendidos, ventas y calificación ──
 // Datos de Paula (2026-12-04): más de 4.000 peluches vendidos; corazón ≈50 %, cerebro ≈30 %.

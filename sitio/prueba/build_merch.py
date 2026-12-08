@@ -116,7 +116,24 @@ op1=f'''<div class="m1">
     <div class="m1-elige" role="group" aria-label="Tela de la pañoleta">
       <button class="on" aria-pressed="true" data-i="401" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
     </div>
-    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="401">Agregar al carrito</button></div>
+    <div class="m1-talla" id="m1Talla">
+      <div class="m1-talla-lbl">Talla según el cuello <button type="button" class="m1-guia-btn" id="m1GuiaBtn" aria-expanded="false" aria-controls="m1Guia">¿Qué talla es mi perrito?</button></div>
+      <div class="m1-tallas" id="m1Tallas" role="group" aria-label="Talla de la pañoleta"></div>
+    </div>
+    <div class="m1-guia" id="m1Guia" hidden>
+      <img src="fotos/maya/como-medir.jpg" alt="Manos midiendo la base del cuello de una perrita con un metro de costura, con dos dedos entre el metro y el cuello" loading="lazy">
+      <div class="m1-guia-txt">
+        <h3>Cómo medir el cuello</h3>
+        <ol>
+          <li>Con un metro de costura, mide la base del cuello, donde va el collar. Sin metro, usa una cuerda y luego mídela con una regla.</li>
+          <li>No aprietes: deben caber <b>dos dedos</b> entre el metro y el cuello.</li>
+          <li>Si tu perrito es muy peludo, súmale 2 a 3 cm.</li>
+          <li>Si queda entre dos tallas, escoge la más grande.</li>
+        </ol>
+        <table class="m1-tabla" id="m1Tabla"><tr><th>Talla</th><th>Cuello</th><th>Por ejemplo</th></tr></table>
+      </div>
+    </div>
+    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" data-i="401">Agregar al carrito</button></div>
   </div>
 </div>'''
 
@@ -259,6 +276,25 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   var sec=document.getElementById('colecciones'); sec.classList.add('cl-'+v);
   sec.querySelectorAll('.col-card').forEach(function(c){ var n=c.querySelector('.col-name'), b=c.querySelector('.col-body');
     if(n && b){ var t=document.createElement('div'); t.className='col-titulo'; t.textContent=n.textContent; b.insertBefore(t,b.firstChild); } });
+})();
+// Colección Maya: tallas según el cuello (de TALLAS_PANOLETA en index.html), guía «¿Qué talla es mi perrito?» y botón de agregar
+(function(){
+  var caja=document.getElementById('m1Tallas'), tabla=document.getElementById('m1Tabla'); if(!caja || typeof TALLAS_PANOLETA==='undefined') return;
+  var talla=null;
+  TALLAS_PANOLETA.forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.t=t[0];
+    b.innerHTML='<b>'+t[0]+'</b><small>'+t[1]+'</small>';
+    b.addEventListener('click',function(){ talla=t[0]; document.getElementById('m1Talla').classList.remove('falta');
+      caja.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); });
+    caja.appendChild(b);
+    var tr=document.createElement('tr'); tr.innerHTML='<td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td>'; tabla.appendChild(tr);
+  });
+  var gb=document.getElementById('m1GuiaBtn'), g=document.getElementById('m1Guia');
+  gb.addEventListener('click',function(){ var abrir=g.hidden; g.hidden=!abrir; gb.setAttribute('aria-expanded',abrir); });
+  document.getElementById('m1Add').addEventListener('click',function(){
+    if(!talla){ var c=document.getElementById('m1Talla'); c.classList.add('falta'); c.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige la talla de tu perrito'); return; }
+    addMaya(+this.dataset.i, talla);
+  });
 })();
 // Colección Maya: elegir la tela cambia la foto y lo que se agrega al carrito
 document.querySelectorAll('.m1-elige button').forEach(function(b){
