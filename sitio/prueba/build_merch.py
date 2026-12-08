@@ -121,7 +121,7 @@ op1=f'''<div class="m1">
       <div class="m1-tallas" id="m1Tallas" role="group" aria-label="Talla de la pañoleta"></div>
     </div>
     <div class="m1-guia" id="m1Guia" hidden>
-      <img src="fotos/maya/como-medir.jpg?v=3" alt="Dibujo de un perrito con un metro de costura que le da la vuelta completa a la base del cuello; en el detalle, dos dedos entre el metro y el cuello" loading="lazy">
+      <img src="fotos/maya/como-medir.jpg?v=4" alt="Dibujo de un perrito con un metro de costura que le da la vuelta completa a la base del cuello; en el detalle, dos dedos entre el metro y el cuello" loading="lazy">
       <div class="m1-guia-txt">
         <h3>Cómo medir el cuello</h3>
         <ol>
