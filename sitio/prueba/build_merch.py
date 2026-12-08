@@ -207,7 +207,7 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   // Elegida por Paula (2026-12-05): tarjeta 2.5 · Editorial con fondo suave. Es la de siempre si no se pide otra.
   else if(!q.get('tarjeta')) document.body.classList.add('tj-2','v2-5'); })();
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
-(function(){ var h=new URLSearchParams(location.search).get('cifras'); if(['b','c','d'].indexOf(h)>-1) document.body.classList.add('hc-'+h); })();
+(function(){ var q=new URLSearchParams(location.search), h=q.get('cifras'); if(h==='a') return; if(['b','c','d'].indexOf(h)<0) h='b'; document.body.classList.add('hc-'+h); if(q.get('etiqueta-inicio')==='no') document.body.classList.add('hc-sin-tag'); })();  // Paula eligió B (2026-12-07); ?cifras=a = la de antes
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';
