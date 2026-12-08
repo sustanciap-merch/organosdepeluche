@@ -3339,17 +3339,19 @@ function mkCard(t) {
   </div>`;
 }
 
-// Reseñas reales mezcladas con las de siempre: una real, una de siempre…
-// En celular solo se ve la columna 1, así que ahí van todas.
+// Reseñas reales mezcladas con las de siempre. Paula (2026-12-07): que las de FOTO se repitan y siempre haya
+// alguna en pantalla → cada columna va «foto, otra, foto, otra…»; las fotos se repiten y cada columna arranca en
+// una foto distinta para que no coincidan. En celular solo se ve la columna 1, así que ahí van todas.
 (function(){
   const una = getComputedStyle(document.getElementById('col2')).display === 'none';
-  const cols = {1:[],2:[],3:[]};
-  RESENAS_REALES.forEach((t,i)=>cols[una?1:(i%3)+1].push(t));
+  const fotos = RESENAS_REALES.filter(t => t.foto);
+  const otras = TESTIMONIOS.concat(RESENAS_REALES.filter(t => !t.foto));
   const SEG = {1:4.5, 2:6.5, 3:4};   // segundos por tarjeta (misma velocidad de antes)
   [1,2,3].forEach(n => {
     const col = document.getElementById('col'+n);
-    const viejas = TESTIMONIOS.filter(t => una || t.col === n), reales = cols[n], items = [];
-    for(let i=0;i<Math.max(viejas.length,reales.length);i++){ if(reales[i]) items.push(reales[i]); if(viejas[i]) items.push(viejas[i]); }
+    const mias = una ? (n === 1 ? otras : []) : otras.filter((t,i) => (t.col || (i % 3) + 1) === n);
+    const inicio = Math.round((n - 1) * fotos.length / 3), items = [];
+    mias.forEach((t,i) => { items.push(fotos[(inicio + i) % fotos.length]); items.push(t); });
     // Duplicamos 2 veces para el loop infinito perfecto
     col.innerHTML = [...items, ...items].map(mkCard).join('');
     col.style.animationDuration = Math.round(items.length * SEG[n]) + 's';
