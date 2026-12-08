@@ -29,7 +29,7 @@
 .gal-celda.gal-primera{grid-column:1/-1;border-radius:var(--r-lg);}
 .gal-celda .sello{top:14px;left:14px;width:72px;height:72px;}
 .gal-celda .sello b{font-size:22px;}
-body.gal-c .pp-info{position:sticky;top:84px;}
+body.galeria-c .pp-info{position:sticky;top:84px;}
 
 /* D · carrusel con flechas y puntos */
 .gal-fl{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--white);color:var(--navy);font-size:26px;font-weight:900;line-height:1;cursor:pointer;box-shadow:var(--sh);display:grid;place-items:center;padding-bottom:3px;}
@@ -45,7 +45,7 @@ body.gal-c .pp-info{position:sticky;top:84px;}
   .gal-b .gal-minis{order:2;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;height:auto;min-height:0;overflow-x:auto;overflow-y:hidden;}
   .gal-c .gal-marco{display:block;}
   .gal-c .gal-rejilla{display:none;}
-  body.gal-c .pp-info{position:static;}
+  body.galeria-c .pp-info{position:static;}
   .gal-fl{display:none;}
   .gal-marco .sello{width:60px;height:60px;}
   .gal-marco .sello b{font-size:18px;}

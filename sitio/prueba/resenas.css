@@ -1,0 +1,32 @@
+/* ── RESEÑAS REALES con foto (dentro de «Lo que dicen nuestros clientes») ── */
+.rr{margin:8px 0 44px;}
+.rr-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+.rr-hdr p{margin:0;font-size:14px;font-weight:600;color:var(--muted);}
+.rr-tag{display:inline-flex;align-items:center;gap:8px;background:var(--green-pale);color:var(--green-d);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:var(--r-pill);}
+.rr-tag i{width:7px;height:7px;border-radius:50%;background:var(--green);}
+.rr-grid{columns:4 240px;column-gap:16px;}
+.rr-card{break-inside:avoid;margin:0 0 16px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh);}
+.rr-card img{display:block;width:100%;height:auto;}
+.rr-card figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;}
+.rr-card q{font-size:14.5px;font-weight:700;line-height:1.5;color:var(--navy);quotes:"“" "”";}
+.rr-texto{background:var(--blue-pale);border-color:transparent;}
+.rr-texto q{font-size:17px;font-weight:800;}
+.rr-pie{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:var(--light);}
+.rr-pie b{color:var(--muted);font-weight:800;}
+.rr-pie em{margin-left:auto;font-style:normal;background:var(--off);color:var(--navy);font-weight:800;padding:3px 10px;border-radius:var(--r-pill);}
+.rr-texto .rr-pie em{background:var(--white);}
+.rr-mas{display:none;}
+@media(max-width:640px){
+  .rr-hdr{margin-bottom:14px;}
+  .rr-grid{columns:2;column-gap:10px;}
+  .rr-card{margin-bottom:10px;border-radius:var(--r);}
+  .rr-card figcaption{padding:10px 11px 12px;gap:8px;}
+  .rr-card q{font-size:12.5px;}
+  .rr-texto q{font-size:14px;}
+  .rr-pie{font-size:10.5px;}
+  .rr-pie em{margin-left:0;}
+  /* en celular se ven 6 y el resto con el botón */
+  .rr:not(.rr-todas) .rr-card:nth-child(n+7){display:none;}
+  .rr-mas{display:block;margin:6px auto 0;font-family:var(--font);font-size:14px;font-weight:800;color:var(--navy);background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:11px 22px;cursor:pointer;}
+  .rr-todas .rr-mas{display:none;}
+}
