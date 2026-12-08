@@ -50,3 +50,24 @@ body:is(.hc-b,.hc-c) .ch-btns .ghost:hover{background:var(--blue-pale);}
 }
 /* prueba: inicio sin la etiqueta «Sustancia P Merch · 2026» (?etiqueta-inicio=no) */
 .hc-sin-tag .ch-copy .section-tag{display:none;}
+
+/* ── Botones del inicio · opciones (?botones-inicio=2|3|4|5; sin parámetro = 1, la de hoy) ── */
+.ch-btns .btn-flecha{display:inline-block;transition:transform .2s;}
+.ch-btns .btn:hover .btn-flecha{transform:translateX(3px);}
+/* 2 · Esquinas suaves en vez de cápsula */
+body.hb-2 .ch-btns .btn{border-radius:var(--r);padding:15px 26px;}
+/* 3 · Flecha en círculo + el segundo como enlace subrayado */
+body.hb-3 .ch-btns{align-items:center;gap:22px;}
+body.hb-3 .ch-btns .btn-green{padding:8px 8px 8px 26px;gap:14px;}
+body.hb-3 .ch-btns .btn-green .btn-flecha{width:38px;height:38px;border-radius:50%;background:var(--white);color:var(--green-d);display:grid;place-items:center;font-size:17px;}
+body.hb-3 .ch-btns .ghost{background:none;box-shadow:none;border:0;padding:6px 2px;border-radius:0;color:var(--white);border-bottom:2px solid color-mix(in srgb,var(--white) 60%,transparent);}
+body.hb-3 .ch-btns .ghost::after{content:" →";}
+body.hb-3 .ch-btns .ghost:hover{background:none;border-bottom-color:var(--white);}
+/* 4 · Principal blanco (letra azul) y secundario con borde blanco */
+body.hb-4 .ch-btns .btn-green{background:var(--white);color:var(--navy);box-shadow:var(--sh-lg);}
+body.hb-4 .ch-btns .btn-green .btn-flecha{color:var(--green-d);}
+body.hb-4 .ch-btns .btn-green:hover{background:var(--blue-pale);}
+body.hb-4 .ch-btns .ghost{background:transparent;border:2px solid color-mix(in srgb,var(--white) 75%,transparent);color:var(--white);box-shadow:none;}
+body.hb-4 .ch-btns .ghost:hover{background:color-mix(in srgb,var(--white) 12%,transparent);}
+/* 5 · Grandes y rectos, letra en mayúsculas */
+body.hb-5 .ch-btns .btn{border-radius:var(--r-sm);padding:17px 30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}

@@ -69,7 +69,7 @@ def hero(op):
     <div class="section-tag"><span class="section-tag-dot"></span> Sustancia P Merch · 2026</div>
     <h1><span>Merch para</span><span>quienes viven</span><span>la medicina</span></h1>
     <p>Órganos de peluche para regalar y pijamas para descansar después del turno. Con rigor científico, ternura máxima y envío a toda Colombia.</p>
-    <div class="ch-btns"><a href="#colecciones" class="btn btn-green">Ver colecciones →</a><a href="#c-organos" class="btn ghost">Ver órganos</a></div>
+    <div class="ch-btns"><a href="#colecciones" class="btn btn-green">Ver colecciones <span class="btn-flecha">→</span></a><a href="#c-organos" class="btn ghost">Ver órganos</a></div>
     <div class="hero-metrics">
       <div class="metric"><div class="metric-val">3.200+</div><div class="metric-label">Enviados</div></div>
       <div class="metric"><div class="metric-val">4.7 ★</div><div class="metric-label">Calificación</div></div>
@@ -208,6 +208,7 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   else if(!q.get('tarjeta')) document.body.classList.add('tj-2','v2-5'); })();
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
 (function(){ var q=new URLSearchParams(location.search), h=q.get('cifras'); if(h==='a') return; if(['b','c','d'].indexOf(h)<0) h='b'; document.body.classList.add('hc-'+h); if(q.get('etiqueta-inicio')==='no') document.body.classList.add('hc-sin-tag'); })();  // Paula eligió B (2026-12-07); ?cifras=a = la de antes
+(function(){ var b=new URLSearchParams(location.search).get('botones-inicio'); if(['2','3','4','5'].indexOf(b)>-1) document.body.classList.add('hb-'+b); })();  // opciones de los botones del inicio
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';
