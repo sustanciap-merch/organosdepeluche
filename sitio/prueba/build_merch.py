@@ -103,7 +103,7 @@ colecciones='''<!-- COLECCIONES -->
 '''
 
 # ── Colección Maya: pañoletas para perritos ($25.000). El 100 % de las ganancias va a esterilizar y alimentar perritos.
-# Diseño elegido por Paula: «Historia» (foto grande + eliges la tela). Las otras dos opciones quedan solo como fotos en
+# Diseño elegido por Paula: «Historia» (foto grande + la tela). 2026-12-08: solo la Neuro blanca (Paula quitó la Cardio negra). Las otras dos opciones quedan solo como fotos en
 # memoria/material-ia/perrito-real/opciones-seccion-maya/. El botón usa addMaya() de index.html (carrito real).
 HISTORIA='Esta colección lleva el nombre de Maya, una perrita que la fundadora rescató de la calle y que nos dejó este año.'
 op1=f'''<div class="m1">
@@ -113,9 +113,8 @@ op1=f'''<div class="m1">
     <h2>Cada pañoleta ayuda a un perrito de la calle</h2>
     <p class="m-lead">{HISTORIA}</p>
     <div class="m1-impacto"><b>100 %</b><span>de las ganancias va a una fundación para <strong>esterilizar y alimentar</strong> perritos.</span></div>
-    <div class="m1-elige" role="group" aria-label="Elige la tela">
+    <div class="m1-elige" role="group" aria-label="Tela de la pañoleta">
       <button class="on" aria-pressed="true" data-i="401" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
-      <button aria-pressed="false" data-i="402" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
     </div>
     <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="401">Agregar al carrito</button></div>
   </div>
