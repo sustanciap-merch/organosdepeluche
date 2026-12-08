@@ -1,5 +1,16 @@
 /* ── Peluches flotantes del inicio en CELULAR · opciones para Paula (?flotantes=b|c|d; sin parámetro = la de hoy) ── */
 @media(max-width:768px){
+  /* Por defecto (Paula, 2026-12-07: «ubiquemos mejor los peluches y no le cortemos la cabeza»): cuatro peluches
+     completos a los lados, en el azul libre entre el título y los hombros; ninguno sobre la cara ni cortado por el borde.
+     ?flotantes=a = como estaba antes. */
+  .cine-on.mv-b body:not([class*="fm-"]) .fl{display:none;}
+  .cine-on.mv-b body:not([class*="fm-"]) :is(.f1,.f2,.f4,.f6){display:block;left:auto;right:auto;top:auto;bottom:auto;z-index:4;}
+  /* «max()» para que en celulares bajitos no se monten sobre el título */
+  .cine-on.mv-b body:not([class*="fm-"]) .f2{left:4%;top:max(29%,218px);width:17vw;}
+  .cine-on.mv-b body:not([class*="fm-"]) .f1{right:3%;top:max(27%,212px);width:21vw;}
+  .cine-on.mv-b body:not([class*="fm-"]) .f6{left:3%;top:max(42%,300px);width:16vw;}
+  .cine-on.mv-b body:not([class*="fm-"]) .f4{right:3%;top:max(45%,318px);width:17vw;}
+
   /* B · Cuatro pequeños y completos, dos a cada lado de la cara (ninguno cortado por el borde) */
   .cine-on .fm-b .fl{display:none;}
   .cine-on .fm-b .f1,.cine-on .fm-b .f2,.cine-on .fm-b .f3,.cine-on .fm-b .f6{display:block;left:auto;right:auto;bottom:auto;}

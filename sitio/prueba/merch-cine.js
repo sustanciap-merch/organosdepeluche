@@ -133,7 +133,12 @@
             .fromTo('.ch-copy .hero-metrics',{y:0},{y:()=>-H()*.18,immediateRender:false},0)  // la tarjeta de cifras sube pero NO se vuelve transparente (Paula, 2026-12-05)
             .to('.ch-frame',{y:()=>H()*.14},0);
           const vel={'.f1':[-.55,25],'.f2':[-.35,-20],'.f3':[-.7,30],'.f4':[-.9,-25],'.f5':[-1.05,35],'.f6':[-.45,-30]};
-          Object.entries(vel).forEach(([s,[v,r]])=>tp.to(s,{y:()=>v*H(),rotation:r},0));
+          // En celular los peluches se abren hacia los lados al bajar (no pasan por encima de la chica). Paula, 2026-12-07.
+          Object.entries(vel).forEach(([s,[v,r]])=>{
+            if(pc) return tp.to(s,{y:()=>v*H(),rotation:r},0);
+            const el=$(s); if(!el) return;
+            tp.to(s,{x:()=>{ const b=el.getBoundingClientRect(); return (b.left+b.width/2 < innerWidth/2 ? -1 : 1)*innerWidth*.22; }, y:()=>v*.3*H(), rotation:r},0);
+          });
         } else {
           // 2 · Abrazo y 3 · Noche: el hero se queda quieto un momento, la foto NO se amplía
           const th = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{ trigger:'.ch', start:()=>'top '+hh()+'px', end:'+=70%', pin:true, scrub:.6, invalidateOnRefresh:true } });
