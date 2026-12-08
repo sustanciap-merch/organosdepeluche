@@ -3911,7 +3911,11 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 // Enlaces que llegan con una colección (?cat=pijamas, #c-organos): la abre al entrar.
 // organosdepeluche.sustanciap.com y pijamas.sustanciap.com redirigen aquí (sitio/vercel.json). Paula, 2026-12-08.
 (function(){ var c=new URLSearchParams(location.search).get('cat')||(location.hash.indexOf('#c-')===0?location.hash.slice(3):'');
-  if(NOMBRE_COL[c]) setTimeout(function(){ abrirColeccion(c); },400); })();
+  if(!NOMBRE_COL[c]) return;
+  // Espera a que la página termine de cargar (las animaciones recalculan y la devolvían arriba)
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  var ir=function(){ setTimeout(function(){ abrirColeccion(c); },300); };
+  if(document.readyState==='complete') ir(); else window.addEventListener('load',ir,{once:true}); })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
