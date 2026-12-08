@@ -82,10 +82,15 @@
       // letras distintas (Leiva/Leyva): hasta 2 letras de diferencia en nombres largos
       const dif = (a,b)=>{ if(Math.abs(a.length-b.length)>2) return 9; let p=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; };
       const enDep = Object.keys(TC).filter(k=>k.split('|')[1]===dep);
+      // también si un nombre está dentro del otro («Isnos» = «San José de Isnos», «Leguízamo» = «Puerto Leguízamo»)
       const parecido = enDep.find(k=>{ const o=pega(k.split('|')[0]); return o===yo || (yo.length>4 && (o.indexOf(yo)===0 || yo.indexOf(o)===0)); })
+                    || (yo.length>=5 && enDep.find(k=>{ const o=pega(k.split('|')[0]); return o.length>=5 && (o.indexOf(yo)>-1 || yo.indexOf(o)>-1); }))
                     || (yo.length>6 && enDep.find(k=>dif(pega(k.split('|')[0]), yo) <= 2));
       if(parecido) return TC[parecido];
-      return porDep[dep] || null;   // si no aparece, el tiempo más largo de su departamento (para no prometer de menos)
+      // municipios que Coordinadora llama por el nombre de su cabecera
+      const ALIAS = { 'VALLE DEL GUAMUEZ|PUTUMAYO':'LA HORMIGA VALLE GUAMUEZ|PUTUMAYO', 'ZONA BANANERA|MAGDALENA':'PRADO SEVILLA|MAGDALENA', 'SANTACRUZ|NARINO':'GUACHAVEZ SAN CRUZ|NARINO' };
+      if(ALIAS[k] && TC[ALIAS[k]]) return TC[ALIAS[k]];
+      return null;   // Coordinadora no lo tiene: «Por ahora no tenemos envío disponible» (Paula, 2026-12-07)
     };
     // Lugares que tiene Coordinadora y no están en la lista de municipios de la tienda (Leticia, San Andrés isla, corregimientos…)
     const titulo = x => x.toLowerCase().replace(/(^|[ (-])([a-zñ])/g,(m,p,c)=>p+c.toUpperCase()).replace(/ (Y|De|Del|La|Las|Los|El) /g,(m,w)=>' '+w.toLowerCase()+' ');
@@ -97,7 +102,16 @@
     const hoy = new Date();
     document.getElementById('cob2F0').textContent = f(hoy);
     document.getElementById('cob2F1').textContent = corto(habil(hoy,1)) + ' o ' + corto(habil(hoy,2));
+    const res = document.getElementById('cob2Res'), wa = document.getElementById('cob2Wa');
+    const sinEnvio = (lugar, aviso) => {
+      res.classList.add('sin-envio');
+      document.getElementById('cob2Destino').innerHTML = 'Por ahora no tenemos envío disponible a <b>' + lugar + '</b>';
+      document.getElementById('cob2Aviso').textContent = aviso || '';
+      wa.href = 'https://wa.me/573004067138?text=' + encodeURIComponent('Hola, vengo del sitio web. ¿Hacen envíos a ' + lugar + '?');
+    };
     const pinta = (lugar, t) => {
+      if(!t) return sinEnvio(lugar);
+      res.classList.remove('sin-envio');
       document.getElementById('cob2Destino').innerHTML = 'Envío a <b>' + lugar + '</b>';
       if(t){
         document.getElementById('cob2F2').textContent = 'Entre el ' + corto(habil(hoy,1+t)) + ' y el ' + corto(habil(hoy,2+t));
@@ -126,17 +140,17 @@
         LUGARES.filter(l=>l.muni.indexOf(q) !== 0 && (l.q.indexOf(' '+q) > -1))
       ).slice(0, 7);
       if(!lista.length){
-        document.getElementById('cob2Destino').innerHTML = 'Elige tu ciudad en la lista';
-        document.getElementById('cob2F2').textContent = '—'; document.getElementById('cob2Trans').textContent = '—';
-        sug.innerHTML = `<div class="cob2-sug-nada">No encontramos «${inp.value.trim()}». Revisa cómo está escrito o escríbenos por WhatsApp.</div>`;
-        sug.hidden = false; return;
+        sug.hidden = true;
+        sinEnvio(inp.value.trim(), 'Revisa que esté bien escrito. Si está bien, pregúntanos y miramos otra opción.');
+        return;
       }
+      res.classList.remove('sin-envio');
       sug.innerHTML = lista.map((l,i)=>`<button type="button" role="option" data-i="${i}">${l.etq.replace(/, (.*)$/,'<span>, $1</span>')}</button>`).join('');
       sug.hidden = false;
       // si el nombre que escribió es uno solo (ej. «bogota», «medellin»), ya muestra la fecha;
       // si hay varios con ese nombre («San Andrés», «Albania»), pide elegir; si va a mitad de palabra, espera.
       const otros = LUGARES.some(l=>exactos.indexOf(l) < 0 && l.muni.indexOf(q + ' ') === 0);
-      if(exactos.length === 1 && !otros) pinta(exactos[0].etq, exactos[0].dias());
+      if(exactos.length === 1 && !otros){ pinta(exactos[0].etq, exactos[0].dias()); if(lista.length === 1) sug.hidden = true; }
       else {
         document.getElementById('cob2Destino').innerHTML = exactos.length ? 'Hay varios lugares llamados <b>' + inp.value.trim() + '</b>: elige el tuyo' : 'Elige tu ciudad en la lista';
         document.getElementById('cob2F2').textContent = '—'; document.getElementById('cob2Trans').textContent = '—';
