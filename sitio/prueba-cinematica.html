@@ -1118,6 +1118,7 @@ h1 .c-navy{color:var(--navy);}
   letter-spacing:-0.1px;width:100%;
 }
 .fg input:focus,.fg select:focus{border-color:var(--blue);}
+.fg input.falta{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 6%,var(--white));}
 .fg input::placeholder{color:var(--light);}
 .co-total{
   display:flex;justify-content:space-between;align-items:center;
@@ -2976,9 +2977,9 @@ function openCo(contra){
 }
 function closeCo(){
   document.getElementById('coOv').classList.remove('on');
-  // Restaurar botón de pago
+  // Restaurar botón de pago (no mientras se está mandando el pedido: antes Escape lo reactivaba y se duplicaba)
   const btn = document.getElementById('coBtnPay');
-  if(btn){ btn.innerHTML='Pagar ahora'; btn.disabled=false; }
+  if(btn && !enviandoPedido){ btn.innerHTML=BTN_PAGO_HTML(); btn.disabled=false; }
 }
 // Un clic fuera del recuadro ya no cierra el formulario si la clienta empezó a llenarlo (se perdía lo escrito).
 function closeCoIfBg(e){
@@ -3001,18 +3002,51 @@ function metaIds(){
   if(!fbc){try{fbc=sessionStorage.getItem('sp_fbc')||'';}catch(e){}}
   return { fbp:leer('_fbp'), fbc, navegador:navigator.userAgent, pagina:location.origin+location.pathname };
 }
+// ── Datos de la clienta y envío del pedido (revisión 2026-12-08) ──
+// Todos los campos son obligatorios (antes se podía pagar sin dirección) y el celular se manda solo con números.
+let enviandoPedido=false;
+function datosPedido(){
+  const v=id=>document.getElementById(id).value.trim();
+  const datos={n:v('coN'),e:v('coE'),c:v('coC').replace(/\D/g,'').replace(/^57(?=3\d{9}$)/,''),d:v('coD'),ciudad:v('coCd'),depto:v('coDp')};
+  const faltan=[];
+  if(!datos.n) faltan.push(['coN','tu nombre']);
+  if(datos.c.length!==10) faltan.push(['coC','un celular de 10 números']);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.e)) faltan.push(['coE','un correo válido']);
+  if(!datos.d) faltan.push(['coD','la dirección de entrega']);
+  if(!datos.ciudad) faltan.push(['coCd','la ciudad']);
+  if(!datos.depto) faltan.push(['coDp','el departamento']);
+  document.querySelectorAll('#coOv input.falta').forEach(i=>i.classList.remove('falta'));
+  if(faltan.length){
+    faltan.forEach(([id])=>document.getElementById(id).classList.add('falta'));
+    const pri=document.getElementById(faltan[0][0]); pri.focus(); pri.scrollIntoView({block:'center',behavior:'smooth'});
+    alert('Para continuar escribe '+faltan.map(f=>f[1]).join(', ')+'.');
+    return null;
+  }
+  return datos;
+}
+// Manda el pedido a n8n y espera la respuesta. Devuelve 'ok', 'tarde' (no respondió a tiempo: casi seguro llegó) o lanza error.
+async function enviarPedidoN8n(cuerpo, espera){
+  const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(), espera);
+  try{
+    const r=await fetch('https://proyectosconpaulagpc.app.n8n.cloud/webhook/wompifirmaparaorganosdepeluchepedidos',{
+      method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, signal:ctrl.signal, body:JSON.stringify(cuerpo)});
+    if(!r.ok) throw new Error('n8n '+r.status);
+    return 'ok';
+  }catch(err){
+    if(err.name==='AbortError') return 'tarde';
+    throw err;
+  }finally{ clearTimeout(t); }
+}
+// Texto original del botón de pago en línea (para devolverlo igual después de un error o al cerrar)
+const BTN_PAGO_HTML = () => window.__btnPagoHtml || (window.__btnPagoHtml = document.getElementById('coBtnPay').innerHTML);
+
 async function pagarWompi(){
-  const n=document.getElementById('coN').value.trim();
-  const e=document.getElementById('coE').value.trim();
-  const c=document.getElementById('coC').value.trim();
-  const d=document.getElementById('coD').value.trim();
-  const ciudad=document.getElementById('coCd').value.trim();
-  const depto=document.getElementById('coDp').value.trim();
-  if(!n||!e||!c){alert('Completa nombre, correo y celular para continuar.');return;}
+  if(enviandoPedido) return;
+  const datos=datosPedido(); if(!datos) return;
+  const {n,e,c,d,ciudad,depto}=datos;
 
   const WOMPI_PUBLIC_KEY = 'pub_prod_FuyHbAnx1CTkEcBV9QVUd3MTGPiDKxVI';
   const WORKER_URL       = 'https://wompi-firma.paulaplf555.workers.dev/';
-  const N8N_URL          = 'https://proyectosconpaulagpc.app.n8n.cloud/webhook/wompifirmaparaorganosdepeluchepedidos';
   const totalCentavos    = sum(false) * 100;
   const currency         = 'COP';
   const referencia       = 'OP-' + Date.now();
@@ -3020,42 +3054,39 @@ async function pagarWompi(){
 
   // Mostrar loading
   const btn = document.getElementById('coBtnPay');
-  const txtOriginal = btn.innerHTML;
+  BTN_PAGO_HTML();
   btn.innerHTML = '⏳ Procesando...';
   btn.disabled = true;
+  enviandoPedido = true;
 
   try {
-    // 1. Enviar pedido completo a n8n
+    // 1. Registrar el pedido en n8n ANTES de ir a Wompi (antes se mandaba sin esperar y podía perderse)
     const productos = cart.map(it => `${it.n} x${it.qty}`).join(', ');
-    fetch(N8N_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({
-        referencia,
-        nombre: n,
-        correo: e,
-        celular: c,
-        direccion: d,
-        ciudad,
-        departamento: depto,
-        productos,
-        total: sum(false),
-        total_fmt: fmt(sum(false)),
-        tipo: 'Pago anticipado',
-        estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO'),
-        ...metaIds()
-      })
-    }).catch(()=>{}); // No bloqueamos si n8n falla
+    await enviarPedidoN8n({
+      referencia,
+      nombre: n,
+      correo: e,
+      celular: c,
+      direccion: d,
+      ciudad,
+      departamento: depto,
+      productos,
+      total: sum(false),
+      total_fmt: fmt(sum(false)),
+      tipo: 'Pago anticipado',
+      estado: 'Pendiente',
+      fecha: new Date().toLocaleString('es-CO'),
+      ...metaIds()
+    }, 12000);
 
-    // 2. Pedir firma al Worker de Cloudflare
+    // 2. Pedir firma al Worker de Cloudflare (si falla, avisar en vez de abrir Wompi con una firma mala)
     const res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ referencia, monto: totalCentavos, moneda: currency })
     });
-    const { firma } = await res.json();
+    const { firma } = res.ok ? await res.json() : {};
+    if(!firma || typeof firma!=='string') throw new Error('sin firma');
 
     // 3. Abrir Wompi
     const params = new URLSearchParams({
@@ -3074,9 +3105,10 @@ async function pagarWompi(){
     window.location.href = 'https://checkout.wompi.co/p/?' + params.toString();
 
   } catch(err) {
-    btn.innerHTML = txtOriginal;
+    enviandoPedido = false;
+    btn.innerHTML = BTN_PAGO_HTML();
     btn.disabled = false;
-    alert('Error al procesar el pago. Intenta de nuevo.');
+    alert('No pudimos abrir el pago. Revisa tu conexión e intenta de nuevo; si sigue fallando, escríbenos por WhatsApp.');
   }
 }
 function toggleContraBtn(checked){
@@ -3091,15 +3123,10 @@ function toggleContraBtn(checked){
 }
 
 async function pedirContraentrega(){
-  const n=document.getElementById('coN').value.trim();
-  const e=document.getElementById('coE').value.trim();
-  const c=document.getElementById('coC').value.trim();
-  const d=document.getElementById('coD').value.trim();
-  const ciudad=document.getElementById('coCd').value.trim();
-  const depto=document.getElementById('coDp').value.trim();
-  if(!n||!e||!c){alert('Completa nombre, correo y celular para continuar.');return;}
+  if(enviandoPedido) return;
+  const datos=datosPedido(); if(!datos) return;
+  const {n,e,c,d,ciudad,depto}=datos;
 
-  const N8N_CE_URL = 'https://proyectosconpaulagpc.app.n8n.cloud/webhook/wompifirmaparaorganosdepeluchepedidos';
   const productos = cart.map(it => `${it.n} x${it.qty}`).join(', ');
   const referencia = 'OP-' + Date.now();
   const totalContra = sum(true);
@@ -3107,37 +3134,40 @@ async function pedirContraentrega(){
   const btn = document.getElementById('coBtnContra');
   btn.innerHTML = '⏳ Enviando pedido...';
   btn.disabled = true;
+  enviandoPedido = true;
 
   try {
-    await fetch(N8N_CE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        referencia,
-        nombre: n,
-        correo: e,
-        celular: c,
-        direccion: d,
-        ciudad,
-        departamento: depto,
-        productos,
-        total: totalContra,
-        total_fmt: fmt(totalContra),
-        tipo: 'Contraentrega',
-        estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO'),
-        ...metaIds()
-      })
-    });
+    // Antes mostraba «¡Pedido recibido!» aunque n8n respondiera con error; ahora revisa la respuesta.
+    await enviarPedidoN8n({
+      referencia,
+      nombre: n,
+      correo: e,
+      celular: c,
+      direccion: d,
+      ciudad,
+      departamento: depto,
+      productos,
+      total: totalContra,
+      total_fmt: fmt(totalContra),
+      tipo: 'Contraentrega',
+      estado: 'Pendiente',
+      fecha: new Date().toLocaleString('es-CO'),
+      ...metaIds()
+    }, 20000);
 
-    // Mostrar pantalla de confirmación
+    // Pedido hecho: vaciar el carrito y el formulario (antes quedaba lleno y se podía repetir el pedido)
+    enviandoPedido = false;
+    cart = []; renderCart();
+    ['coN','coC','coE','coD','coCd','coDp'].forEach(id=>{ const i=document.getElementById(id); if(i) i.value=''; });
+    btn.innerHTML = 'Confirmar pedido contraentrega';
     closeCo();
     mostrarConfirmacionContra(n);
 
   } catch(err) {
-    btn.innerHTML = '📦 Confirmar pedido contraentrega';
+    enviandoPedido = false;
+    btn.innerHTML = 'Confirmar pedido contraentrega';
     btn.disabled = false;
-    alert('Error al enviar el pedido. Intenta de nuevo.');
+    alert('No pudimos enviar tu pedido. Revisa tu conexión e intenta de nuevo; si sigue fallando, escríbenos por WhatsApp.');
   }
 }
 
@@ -3230,8 +3260,10 @@ function hideDep(){
 
 // Resetear botón de pago si venimos de Wompi
 window.addEventListener('pageshow', function(){
+  // Al volver de Wompi con «atrás», el botón queda listo otra vez
+  enviandoPedido = false;
   const btn = document.getElementById('coBtnPay');
-  if(btn){ btn.innerHTML='Pagar ahora'; btn.disabled=false; }
+  if(btn){ btn.innerHTML=BTN_PAGO_HTML(); btn.disabled=false; }
 });
 
 // Reveal on scroll
