@@ -563,29 +563,41 @@ h1 .c-navy{color:var(--navy);}
 .pp-var-lbl{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px;}
 .pp-var-lbl a{color:var(--blue-acc);text-transform:none;letter-spacing:0;font-size:12.5px;cursor:pointer;}
 .pp-vars{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
-.pp-vars button{min-width:50px;padding:9px 14px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
+.pp-vars button{min-width:44px;padding:7px 12px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
 .pp-vars button.on{background:var(--navy);color:var(--white);border-color:var(--navy);}
 .pp-vars.falta button{border-color:var(--gold);}
-.pp-acc{display:flex;gap:10px;align-items:stretch;}
+.pp-acc{display:flex;gap:8px;align-items:stretch;}
 .pp-cant{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-pill);overflow:hidden;}
 .pp-cant button{width:40px;height:100%;border:none;background:var(--white);font-size:18px;font-weight:900;color:var(--navy);cursor:pointer;}
 .pp-cant span{min-width:26px;text-align:center;font-weight:900;}
-.pp-btn{flex:1;border:none;border-radius:var(--r-pill);padding:15px 18px;font-family:var(--font);font-weight:800;font-size:15px;cursor:pointer;color:var(--white);}
+.pp-btn{flex:1;border:none;border-radius:var(--r-pill);padding:13px 12px;font-family:var(--font);font-weight:800;font-size:15px;cursor:pointer;color:var(--white);}
 .pp-btn.add{background:var(--blue-acc);} .pp-btn.add:hover{background:var(--blue-acc-d);}
-.pp-btn.buy{background:var(--green);width:100%;} .pp-btn.buy:hover{background:var(--green-d);}
+.pp-btn.buy{background:var(--green);} .pp-btn.buy:hover{background:var(--green-d);}
 .pp-conf{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);}
 .pp-comp{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.pp-comp-op{position:relative;border:1.5px solid var(--border);border-radius:var(--r);padding:12px;background:var(--white);}
-.pp-comp-op.on{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 6%,var(--white));}
+.pp-comp-op{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;font-family:var(--font);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 12px 12px 40px;background:var(--white);cursor:pointer;}
+.pp-comp-op::before{content:'';position:absolute;left:13px;top:15px;width:18px;height:18px;border-radius:50%;border:2px solid var(--light);background:var(--white);box-sizing:border-box;}
+.pp-comp-op.on{border-color:color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 6%,var(--white));}
+.pp-comp-op.sel{border:2px solid var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy) 12%,transparent);}
+.pp-comp-op.on.sel{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent);}
+.pp-comp-op.sel::before{border-color:var(--navy);background:radial-gradient(circle,var(--navy) 0 4px,var(--white) 5px);}
+.pp-comp-op.on.sel::before{border-color:var(--green);background:radial-gradient(circle,var(--green) 0 4px,var(--white) 5px);}
 .pp-comp-op h5{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 .pp-comp-v{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;}
 .pp-comp-s{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.35;}
 .pp-comp-s b{color:var(--green-d);}
 .pp-comp-envio{display:inline-block;margin-top:6px;background:var(--green);color:var(--white);font-size:14px;font-weight:900;padding:4px 11px;border-radius:var(--r-pill);}
 .pp-comp-tag{position:absolute;top:-10px;right:10px;background:var(--oferta);color:var(--navy);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:var(--r-pill);letter-spacing:.04em;white-space:nowrap;}
-.pp-comp-btn{grid-column:1/-1;border:none;border-radius:var(--r-pill);background:var(--green);color:var(--white);font:900 15px var(--font);padding:13px;cursor:pointer;}
-.pp-comp-btn:hover{background:var(--green-d);}
-.pp-comp-nota{grid-column:1/-1;margin:0;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;}
+.pp-seg{display:flex;flex-direction:column;gap:8px;min-width:0;border:1.5px dashed color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 5%,var(--white));border-radius:var(--r);padding:12px;}
+.pp-seg[hidden]{display:none;}
+.pp-seg-t{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pp-seg-t b{color:var(--navy);text-transform:none;letter-spacing:0;font-size:13px;}
+.pp-seg-fila{display:flex;gap:8px;overflow-x:auto;min-width:0;padding:2px 2px 4px;scrollbar-width:thin;}
+.pp-seg-fila button{flex:0 0 76px;border:1.5px solid var(--border);border-radius:12px;background:var(--white);padding:0 2px 6px;overflow:hidden;font:800 11px/1.2 var(--font);color:var(--navy);cursor:pointer;}
+.pp-seg-fila img{width:calc(100% + 4px);margin:0 -2px 5px;aspect-ratio:1/1;object-fit:cover;display:block;}
+.pp-seg-fila button.on{border:2px solid var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 25%,transparent);}
+.pp-dos .pp-cant{display:none;}
+.pp-info{min-width:0;}
 .pp-conf div{display:flex;gap:8px;align-items:center;background:var(--off);border-radius:var(--r-sm);padding:9px 10px;}
 .pp-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
 .pp-secs.dos{grid-template-columns:repeat(2,1fr);}
@@ -616,6 +628,8 @@ h1 .c-navy{color:var(--navy);}
   .pp-in{padding:14px 14px 120px;}
   .pp-marca{font-size:14px;}
   .pp-conf{grid-template-columns:1fr;}
+  .pp-lg{display:none;}
+  .pp-cant button{width:32px;}
   .pp-incl{grid-template-columns:1fr;}
   .pp-precio .p{font-size:30px;}
 }
@@ -2610,7 +2624,7 @@ function openProduct(id,sinHistorial){
   const pij=esPij(p), combo=p.tipo==='combo';
   const vistas=new Set(), fotos=[];
   (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'},...(EXTRA_ORGANO[p.id]||[]),{foto:FOTO_TODOS,pos:'50% 62%'},VIDEO_PEDIDOS]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
-  pp={p,fotos,sel:{},q:1};
+  pp={p,fotos,sel:{},q:1,modo:1,seg:p.id,segVar:null,otra:null,otraT:null};
   const vars = combo ? [{k:'top',lbl:'Talla del suéter',ops:TALLAS,medidas:true},{k:'pants',lbl:'Talla del pantalón',ops:TALLAS}]
     : p.variantes&&p.variantes.length ? [{k:'v',lbl:p.varLabel||'Color de iris',ops:p.variantes.map(v=>v.replace(/^Talla /,'')),medidas:pij}] : [];
   pp.vars=vars;
@@ -2646,8 +2660,8 @@ function openProduct(id,sinHistorial){
         ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
           <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false" onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div></div>`).join('')}
         <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
-          <button class="pp-btn add" type="button" onclick="ppAgregar(false)">Agregar al carrito</button></div>
-        <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">⚡ Comprar ahora</button>
+          <button class="pp-btn add" id="ppAdd" type="button" onclick="ppAgregar(false)">Agregar<span class="pp-lg"> al carrito</span></button>
+          <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">⚡ Comprar<span class="pp-lg"> ahora</span></button></div>
         <div class="pp-conf">
           <div>🚚 Envío gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</div>
           <div>💵 Pago contraentrega</div>
@@ -2679,27 +2693,74 @@ function ppSel(k,o,btn){
   const g=document.getElementById('ppVar'+k); g.classList.remove('falta');
   g.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
 }
-// Promo bien visible en la página del producto (opción B, Paula 2026-12-08):
-// peluche = «1 peluche» contra «2 peluches»; suéter o pantalón suelto = «solo esta prenda» contra «pijama completa».
+// Promo bien visible en la página del producto (Paula, 2026-12-08): dos tarjetas con casilla.
+// Peluche: «1 peluche» o «2 peluches» (al marcar 2 aparece para escoger el 2.º, de cualquier modelo).
+// Suéter o pantalón suelto: «solo esta prenda» o «pijama completa» (al marcarla aparece para escoger la otra prenda y su talla).
+// Del lado de uno solo va solo el precio, sin hablar de envío; en «2 peluches» se resalta el envío gratis.
 function ppPromo(p){
-  const caja=(t1,v1,s1,tag,t2,v2,s2,btn,acc,nota)=>`<div class="pp-comp">
-    <div class="pp-comp-op"><h5>${t1}</h5><div class="pp-comp-v">${v1}</div>${s1?`<div class="pp-comp-s">${s1}</div>`:''}</div>
-    <div class="pp-comp-op on"><span class="pp-comp-tag">${tag}</span><h5>${t2}</h5><div class="pp-comp-v">${v2}</div>${s2}</div>
-    <button class="pp-comp-btn" type="button" onclick="${acc}">${btn}</button>${nota?`<p class="pp-comp-nota">${nota}</p>`:''}</div>`;
-  if(esPan(p)) return '';
-  // Paula: en «1 peluche» solo el precio (sin hablar de envío); en «2 peluches» resaltar el envío gratis
-  if(!esPij(p)) return caja('1 peluche',fmt(p.p),'','PROMO','2 peluches',fmt(PROMO_PAIR_PRICE),
-    `${PROMO_PAIR_PRICE>=ENVIO_GRATIS_DESDE?'<div class="pp-comp-envio">🚚 + Envío gratis</div>':''}<div class="pp-comp-s">Te sale a ${fmt(PROMO_PAIR_PRICE/2)} cada uno</div>`,`Quiero 2 por ${fmt(PROMO_PAIR_PRICE)}`,'ppDos()',
-    '¿Dos distintos? Agrega este y elige otro: la promo se aplica sola en el carrito.');
-  if(p.tipo==='combo') return '';
-  const combo=COMBOS.find(c=>c.modelo===p.modelo), otra=p.tipo==='top'?'pantalón':'suéter';
-  return caja('Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','AHORRAS '+fmt(combo.o-combo.p),'Pijama completa',fmt(combo.p),
-    `<div class="pp-comp-s">El ${otra} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'Quiero la pijama completa',`openProduct(${combo.id})`,'');
+  if(esPan(p) || p.tipo==='combo') return '';
+  const tarjeta=(m,titulo,valor,extra,tag)=>`<button type="button" class="pp-comp-op${m===2?' on':''}${m===1?' sel':''}" role="radio" aria-checked="${m===1}" onclick="ppModo(${m})">${tag?`<span class="pp-comp-tag">${tag}</span>`:''}<h5>${titulo}</h5><div class="pp-comp-v">${valor}</div>${extra}</button>`;
+  const fila=(lista,fn,actual)=>`<div class="pp-seg-fila">${lista.map(x=>`<button type="button" class="${x.id===actual?'on':''}" aria-pressed="${x.id===actual}" onclick="${fn}(${x.id},this)"><img src="${x.img}" alt="" style="object-position:${x.pos}" loading="lazy">${x.n}</button>`).join('')}</div>`;
+  if(!esPij(p)){
+    const lista=[p,...P.filter(x=>!esPij(x)&&!esPan(x)&&x.id!==p.id)].map(x=>({id:x.id,img:PIMGS[x.id],pos:'50% 0%',n:x.id===p.id?'Otro igual':x.n}));
+    return `<div class="pp-comp" role="radiogroup" aria-label="¿Cuántos peluches?">
+      ${tarjeta(1,'1 peluche',fmt(p.p),'','')}
+      ${tarjeta(2,'2 peluches',fmt(PROMO_PAIR_PRICE),`${PROMO_PAIR_PRICE>=ENVIO_GRATIS_DESDE?'<div class="pp-comp-envio">🚚 + Envío gratis</div>':''}<div class="pp-comp-s">Te sale a ${fmt(PROMO_PAIR_PRICE/2)} cada uno</div>`,'PROMO')}</div>
+      <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu 2.º peluche · <b id="ppSegN">Otro ${p.n}</b></div>${fila(lista,'ppSegSel',p.id)}
+        <div id="ppSegVar"></div></div>`;
+  }
+  const combo=COMBOS.find(c=>c.modelo===p.modelo), otraTipo=p.tipo==='top'?'pants':'top', nom=otraTipo==='pants'?'pantalón':'suéter';
+  const otras=PIJ.filter(x=>x.tipo===otraTipo), def=otras.find(x=>x.modelo===p.modelo)||otras[0];
+  return `<div class="pp-comp" role="radiogroup" aria-label="¿Solo esta prenda o la pijama completa?">
+    ${tarjeta(1,'Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','')}
+    ${tarjeta(2,'Pijama completa',fmt(combo.p),`<div class="pp-comp-s">El ${nom} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'AHORRAS '+fmt(combo.o-combo.p))}</div>
+    <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu ${nom} · <b id="ppSegN">${def.n}</b></div>${fila(otras.map(x=>({id:x.id,img:x.foto,pos:x.pos,n:x.modelo})),'ppOtraSel',def.id)}
+      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false" onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div></div>`;
 }
-function ppDos(){ pp.q=2; document.getElementById('ppQty').textContent=2; ppAgregar(false); }
+function ppMarcar(cont,btn){ cont.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
+function ppModo(m){
+  pp.modo=m; const info=document.querySelector('#ppage .pp-info');
+  info.querySelectorAll('.pp-comp-op').forEach((b,k)=>{ const on=k===m-1; b.classList.toggle('sel',on); b.setAttribute('aria-checked',on); });
+  info.classList.toggle('pp-dos',m===2);
+  document.getElementById('ppSeg').hidden=m!==2;
+  document.getElementById('ppAdd').innerHTML=m===2?'Agregar los 2':'Agregar<span class="pp-lg"> al carrito</span>';
+  if(!esPij(pp.p)&&m===2&&!document.getElementById('ppSegV')){ const x=porId(pp.seg); if(x.variantes&&x.variantes.length) ppSegSel(pp.seg,document.querySelector('#ppSeg .pp-seg-fila button.on')); }
+  if(esPij(pp.p)){
+    if(m===2&&!pp.otra){ const b=document.querySelector('#ppSeg .pp-seg-fila button.on'); pp.otra=+b.getAttribute('onclick').match(/\d+/)[0]; }
+    const l=document.querySelector('#ppVar0')?.previousElementSibling; if(l) l.firstChild.textContent=m===2?'Talla del '+(pp.p.tipo==='top'?'suéter':'pantalón'):'Talla';
+  }
+}
+function ppSegSel(id,btn){
+  pp.seg=id; pp.segVar=null; ppMarcar(btn.parentElement,btn);
+  const x=porId(id); document.getElementById('ppSegN').textContent=id===pp.p.id?'Otro '+x.n:x.n;
+  const v=document.getElementById('ppSegVar');
+  v.innerHTML=x.variantes&&x.variantes.length?`<div class="pp-seg-t">${x.varLabel||'Color de iris'} del 2.º</div><div class="pp-vars" id="ppSegV" role="group">${x.variantes.map(o=>`<button type="button" aria-pressed="false" onclick="pp.segVar='${o}';ppMarcar(this.parentElement,this);this.parentElement.classList.remove('falta')">${o}</button>`).join('')}</div>`:'';
+}
+function ppOtraSel(id,btn){ pp.otra=id; ppMarcar(btn.parentElement,btn); document.getElementById('ppSegN').textContent=porId(id).n; }
+function ppOtraTalla(t,btn){ pp.otraT=t; const g=btn.parentElement; g.classList.remove('falta'); ppMarcar(g,btn); }
+// Revisa y agrega «los 2» (devuelve false si falta algo por elegir)
+function ppAgregarDos(){
+  const {p,sel}=pp, conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
+  const falta=(id,msg)=>{ const g=document.getElementById(id); if(g){ g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); } showToast(msg); return false; };
+  if(pp.vars.length&&!sel[0]) return falta('ppVar0','Elige: '+pp.vars[0].lbl.toLowerCase());
+  if(!esPij(p)){
+    const x=porId(pp.seg);
+    if(x.variantes&&x.variantes.length&&!pp.segVar) return falta('ppSegV','Elige el color de iris del 2.º peluche');
+    const v1=pp.vars.length?p.variantes.find(o=>o===sel[0]):null;
+    addToCart(v1?conVar(p,v1):p,1);
+    addToCart(pp.segVar?conVar(x,pp.segVar):x,1);
+    return true;
+  }
+  if(!pp.otraT) return falta('ppOtraT','Elige la talla del '+(p.tipo==='top'?'pantalón':'suéter'));
+  const o=porId(pp.otra);
+  addToCart(conVar(p,'Talla '+sel[0]),1);
+  addToCart(conVar(o,'Talla '+pp.otraT),1);
+  return true;
+}
 function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; }
 function ppAgregar(comprar){
   const {p,vars,sel,q}=pp;
+  if(pp.modo===2){ if(ppAgregarDos()&&comprar){ closeProduct(); openCo(false); } return; }
   const falta=vars.findIndex((v,k)=>!sel[k]);
   if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
   const conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
