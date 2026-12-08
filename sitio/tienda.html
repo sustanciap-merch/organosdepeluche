@@ -1034,6 +1034,7 @@ h1 .c-navy{color:var(--navy);}
 .cp-summary-row.total .cp-sum-val{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-0.5px;}
 .cp-summary-row .cp-sum-val{font-weight:700;color:var(--text);}
 .cp-sum-green{color:var(--green-d) !important;font-weight:800 !important;}
+.cp-sum-det{display:block;font-size:11px;font-weight:700;color:var(--green-d);margin-top:1px;}
 
 /* FOOTER */
 .cp-foot{padding:16px 20px 20px;border-top:0.5px solid var(--border);flex-shrink:0;background:var(--white);}
@@ -2056,10 +2057,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="cp-summary-row">
       <span>Envío</span>
-      <span class="cp-sum-val cp-sum-green" id="cpEnvio">Gratis 🎉</span>
+      <span class="cp-sum-val" id="cpEnvio">$15.000</span>
     </div>
     <div class="cp-summary-row" id="cpPromoRow" style="display:none">
-      <span>Descuento promo</span>
+      <span>Descuento<small class="cp-sum-det" id="cpDescDet"></small></span>
       <span class="cp-sum-val cp-sum-green" id="cpDescuento"></span>
     </div>
     <div class="cp-summary-row total">
@@ -3000,15 +3001,19 @@ function renderCart(){
 
   document.getElementById('cpRawTotal').textContent = fmt(rawT);
   document.getElementById('cpTotal').textContent = fmt(total);
-  document.getElementById('cpEnvio').textContent = envio() ? fmt(envio()) : 'Gratis 🎉';
-  document.getElementById('cpEnvio').classList.toggle('cp-sum-green', !envio());
+  // El envío siempre se muestra en $15.000; si sale gratis, se descuenta abajo junto con la promo (Paula, 2026-12-08)
+  const envGratis = !envio();
+  document.getElementById('cpEnvio').textContent = fmt(ENVIO);
   document.getElementById('coTotalVal').textContent = fmt(total);
 
   const promoRow = document.getElementById('cpPromoRow');
-  if(promoActive()){
+  const dPromo = promoDiscount(), dEnvio = envGratis ? ENVIO : 0;
+  if(dPromo>0 || dEnvio>0){
     if(promoRow) promoRow.style.display='flex';
     const desc = document.getElementById('cpDescuento');
-    if(desc) desc.textContent = '−'+fmt(promoDiscount());
+    if(desc) desc.textContent = '−'+fmt(dPromo+dEnvio);
+    const det = document.getElementById('cpDescDet');
+    if(det) det.textContent = [dPromo>0?'Promo '+fmt(dPromo):'', dEnvio>0?'Envío gratis '+fmt(dEnvio):''].filter(Boolean).join(' + ');
   } else {
     if(promoRow) promoRow.style.display='none';
   }
