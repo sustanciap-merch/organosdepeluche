@@ -11,7 +11,7 @@
   document.body.classList.add('galeria-' + op);   // «galeria-», no «gal-»: .gal-b es la caja de la galería
 
   // video (pedidos contraentrega): en la foto grande se reproduce solo, sin sonido y en bucle; en la miniatura va su portada con ▶
-  const medio = (f, p, k) => f.video ? `<video class="gal-video" src="${f.video}" poster="${f.foto}" muted loop playsinline preload="none" aria-label="Video: ${p.n} · pedidos empacados, contraentrega disponible" style="object-position:${f.pos || '50% 50%'}"></video>` : img(f, p, k);
+  const medio = (f, p, k) => f.video ? `<video class="gal-video" src="${f.video}" poster="${f.foto}" muted loop playsinline preload="none" aria-label="Video: ${f.alt || p.n}" style="object-position:${f.pos || '50% 50%'}"></video>` : img(f, p, k);
   const mini = (f, p, k) => img(f, p, k) + (f.video ? '<span class="gal-play" aria-hidden="true">▶</span>' : '');
   const img = (f, p, k) => `<img src="${f.foto}" alt="${p.n}${k ? ' · foto ' + (k + 1) : ''}" style="object-position:${f.pos || '50% 50%'};${fitCss(f)}" ${k ? 'loading="lazy"' : ''}>`;
   const sellos = p => {
