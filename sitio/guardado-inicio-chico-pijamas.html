@@ -152,6 +152,16 @@ body{font-family:var(--font);color:var(--text);background:var(--white);overflow-
   padding:2px 10px;border-radius:60px;
 }
 .top-bar a{color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap;}
+.top-bar.tb-avance{flex-wrap:wrap;gap:6px 12px;padding:8px 16px 9px;}
+.tb-txt b{color:var(--white);}
+.tb-barra{display:block;flex:0 1 220px;min-width:140px;height:8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--white) 22%,transparent);overflow:hidden;}
+.tb-barra i{display:block;height:100%;border-radius:var(--r-pill);background:var(--green);transition:width .5s ease;}
+.cp-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;}
+.cp-dos>div{border-radius:12px;padding:10px 12px;border:1.5px solid var(--border);background:var(--white);}
+.cp-dos>div.on{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 7%,var(--white));}
+.cp-dos small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.cp-dos b{display:block;font-size:18px;font-weight:900;color:var(--navy);margin-top:2px;}
+.cp-dos em{display:inline-block;margin-top:5px;font-style:normal;background:var(--green);color:var(--white);font-size:11px;font-weight:900;padding:2px 8px;border-radius:var(--r-pill);}
 
 /* ── HEADER — blanco sólido ── */
 header{
@@ -498,6 +508,9 @@ h1 .c-navy{color:var(--navy);}
 .sello{position:absolute;top:10px;left:10px;z-index:2;width:62px;height:62px;border-radius:50%;background:var(--oferta);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;transform:rotate(-10deg);box-shadow:var(--sh-lg);}
 .sello b{font-size:19px;letter-spacing:-0.5px;}
 .sello span{font-size:8.5px;letter-spacing:.08em;margin-top:2px;}
+.sello-pesos{width:76px;height:76px;}
+.sello-pesos b{font-size:15px;letter-spacing:-0.3px;}
+.sello-pesos span{margin:0 0 3px;}
 
 /* ── Pestaña Pijamas: primero las completas, luego las prendas sueltas ── */
 #pijBlock{max-width:1200px;}
@@ -560,17 +573,41 @@ h1 .c-navy{color:var(--navy);}
 .pp-var-lbl{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px;}
 .pp-var-lbl a{color:var(--blue-acc);text-transform:none;letter-spacing:0;font-size:12.5px;cursor:pointer;}
 .pp-vars{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
-.pp-vars button{min-width:50px;padding:9px 14px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
+.pp-vars button{min-width:44px;padding:7px 12px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
 .pp-vars button.on{background:var(--navy);color:var(--white);border-color:var(--navy);}
 .pp-vars.falta button{border-color:var(--gold);}
-.pp-acc{display:flex;gap:10px;align-items:stretch;}
+.pp-acc{display:flex;gap:8px;align-items:stretch;}
 .pp-cant{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-pill);overflow:hidden;}
 .pp-cant button{width:40px;height:100%;border:none;background:var(--white);font-size:18px;font-weight:900;color:var(--navy);cursor:pointer;}
 .pp-cant span{min-width:26px;text-align:center;font-weight:900;}
-.pp-btn{flex:1;border:none;border-radius:var(--r-pill);padding:15px 18px;font-family:var(--font);font-weight:800;font-size:15px;cursor:pointer;color:var(--white);}
+.pp-btn{flex:1;border:none;border-radius:var(--r-pill);padding:13px 12px;font-family:var(--font);font-weight:800;font-size:15px;cursor:pointer;color:var(--white);}
 .pp-btn.add{background:var(--blue-acc);} .pp-btn.add:hover{background:var(--blue-acc-d);}
-.pp-btn.buy{background:var(--green);width:100%;} .pp-btn.buy:hover{background:var(--green-d);}
+.pp-btn.buy{background:var(--green);} .pp-btn.buy:hover{background:var(--green-d);}
 .pp-conf{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);}
+.pp-comp{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pp-comp-op{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;font-family:var(--font);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 12px 12px 40px;background:var(--white);cursor:pointer;}
+.pp-comp-op::before{content:'';position:absolute;left:13px;top:15px;width:18px;height:18px;border-radius:50%;border:2px solid var(--light);background:var(--white);box-sizing:border-box;}
+.pp-comp-op.on{border-color:color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 6%,var(--white));}
+.pp-comp-op.sel{border:2px solid var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy) 12%,transparent);}
+.pp-comp-op.on.sel{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent);}
+.pp-comp-op.sel::before{border-color:var(--navy);background:radial-gradient(circle,var(--navy) 0 4px,var(--white) 5px);}
+.pp-comp-op.on.sel::before{border-color:var(--green);background:radial-gradient(circle,var(--green) 0 4px,var(--white) 5px);}
+.pp-comp-op h5{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pp-comp-v{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;}
+.pp-comp-s{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.35;}
+.pp-comp-s b{color:var(--green-d);}
+.pp-comp-envio{display:inline-block;margin-top:6px;background:var(--green);color:var(--white);font-size:14px;font-weight:900;padding:4px 11px;border-radius:var(--r-pill);}
+.pp-comp-tag{position:absolute;top:-10px;right:10px;background:var(--oferta);color:var(--navy);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:var(--r-pill);letter-spacing:.04em;white-space:nowrap;}
+.pp-seg{display:flex;flex-direction:column;gap:8px;min-width:0;border:1.5px dashed color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 5%,var(--white));border-radius:var(--r);padding:12px;}
+.pp-seg[hidden]{display:none;}
+.pp-seg-t{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pp-seg-t b{color:var(--navy);text-transform:none;letter-spacing:0;font-size:13px;}
+.pp-seg-fila{display:flex;gap:8px;overflow-x:auto;min-width:0;padding:2px 2px 4px;scrollbar-width:thin;}
+.pp-seg-fila button{flex:0 0 76px;border:1.5px solid var(--border);border-radius:12px;background:var(--white);padding:0 2px 6px;overflow:hidden;font:800 11px/1.2 var(--font);color:var(--navy);cursor:pointer;}
+.pp-seg-fila img{width:calc(100% + 4px);margin:0 -2px 5px;aspect-ratio:1/1;object-fit:cover;display:block;}
+.pp-seg-fila button.on{border:2px solid var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 25%,transparent);}
+.pp-dos .pp-cant{display:none;}
+.pp-info{min-width:0;}
 .pp-conf div{display:flex;gap:8px;align-items:center;background:var(--off);border-radius:var(--r-sm);padding:9px 10px;}
 .pp-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
 .pp-secs.dos{grid-template-columns:repeat(2,1fr);}
@@ -601,6 +638,8 @@ h1 .c-navy{color:var(--navy);}
   .pp-in{padding:14px 14px 120px;}
   .pp-marca{font-size:14px;}
   .pp-conf{grid-template-columns:1fr;}
+  .pp-lg{display:none;}
+  .pp-cant button{width:32px;}
   .pp-incl{grid-template-columns:1fr;}
   .pp-precio .p{font-size:30px;}
 }
@@ -1005,6 +1044,7 @@ h1 .c-navy{color:var(--navy);}
 .cp-summary-row.total .cp-sum-val{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-0.5px;}
 .cp-summary-row .cp-sum-val{font-weight:700;color:var(--text);}
 .cp-sum-green{color:var(--green-d) !important;font-weight:800 !important;}
+.cp-sum-det{display:block;font-size:11px;font-weight:700;color:var(--green-d);margin-top:1px;}
 
 /* FOOTER */
 .cp-foot{padding:16px 20px 20px;border-top:0.5px solid var(--border);flex-shrink:0;background:var(--white);}
@@ -1077,6 +1117,7 @@ h1 .c-navy{color:var(--navy);}
   letter-spacing:-0.1px;width:100%;
 }
 .fg input:focus,.fg select:focus{border-color:var(--blue);}
+.fg input.falta{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 6%,var(--white));}
 .fg input::placeholder{color:var(--light);}
 .co-total{
   display:flex;justify-content:space-between;align-items:center;
@@ -1727,9 +1768,9 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 </style>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="prueba/cine.css?v=1796307027">
-<link rel="stylesheet" href="prueba/merch.css?v=1796701375">
-<link rel="stylesheet" href="prueba/cobertura.css?v=1796701375">
-<link rel="stylesheet" href="prueba/galeria.css?v=1796698192">
+<link rel="stylesheet" href="prueba/merch.css?v=1796749239">
+<link rel="stylesheet" href="prueba/cobertura.css?v=1796761627">
+<link rel="stylesheet" href="prueba/galeria.css?v=1796744453">
 <link rel="stylesheet" href="prueba/hero-cifras.css?v=1796703174">
 <link rel="stylesheet" href="prueba/flotantes.css?v=1796705054">
 </head>
@@ -1753,7 +1794,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     <a href="#colecciones">Colecciones</a>
     <a href="#testimonios">Reseñas</a>
     <a href="#mapa">Dónde llegamos</a>
-    <a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20los%20%C3%B3rganos%20de%20peluche" target="_blank" rel="noopener">Contacto</a>
+    <a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20la%20tienda" target="_blank" rel="noopener">Contacto</a>
   </div>
   <div class="hdr-actions">
     <a href="#colecciones" class="btn-hdr-green">Comprar ahora →</a>
@@ -1889,11 +1930,27 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     <h2>Cada pañoleta ayuda a un perrito de la calle</h2>
     <p class="m-lead">Esta colección lleva el nombre de Maya, una perrita que la fundadora rescató de la calle y que nos dejó este año.</p>
     <div class="m1-impacto"><b>100 %</b><span>de las ganancias va a una fundación para <strong>esterilizar y alimentar</strong> perritos.</span></div>
-    <div class="m1-elige" role="group" aria-label="Elige la tela">
+    <div class="m1-elige" role="group" aria-label="Tela de la pañoleta">
       <button class="on" aria-pressed="true" data-i="401" data-k="neuro-blanca" data-n="Neuro blanca"><img src="fotos/maya/neuro-blanca.avif" alt="">Neuro blanca</button>
-      <button aria-pressed="false" data-i="402" data-k="cardio-negra" data-n="Cardio negra"><img src="fotos/maya/cardio-negra.avif" alt="">Cardio negra</button>
     </div>
-    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" onclick="addMaya(+this.dataset.i)" data-i="401">Agregar al carrito</button></div>
+    <div class="m1-talla" id="m1Talla">
+      <div class="m1-talla-lbl">Talla según el cuello <button type="button" class="m1-guia-btn" id="m1GuiaBtn" aria-expanded="false" aria-controls="m1Guia">¿Qué talla es mi perrito?</button></div>
+      <div class="m1-tallas" id="m1Tallas" role="group" aria-label="Talla de la pañoleta"></div>
+    </div>
+    <div class="m1-guia" id="m1Guia" hidden>
+      <img src="fotos/maya/como-medir.jpg?v=4" alt="Dibujo de un perrito con un metro de costura que le da la vuelta completa a la base del cuello; en el detalle, dos dedos entre el metro y el cuello" loading="lazy">
+      <div class="m1-guia-txt">
+        <h3>Cómo medir el cuello</h3>
+        <ol>
+          <li>Con un metro de costura, mide la base del cuello, donde va el collar. Sin metro, usa una cuerda y luego mídela con una regla.</li>
+          <li>No aprietes: deben caber <b>dos dedos</b> entre el metro y el cuello.</li>
+          <li>Si tu perrito es muy peludo, súmale 2 a 3 cm.</li>
+          <li>Si queda entre dos tallas, escoge la más grande.</li>
+        </ol>
+        <table class="m1-tabla" id="m1Tabla"><tr><th>Talla</th><th>Cuello</th><th>Por ejemplo</th></tr></table>
+      </div>
+    </div>
+    <div class="m1-buy"><span class="mp-price">$25.000</span><button class="btn btn-green" id="m1Add" data-i="401">Agregar al carrito</button></div>
   </div>
 </div></div>
 </section>
@@ -1987,7 +2044,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
   <div class="cp-items" id="cpItems">
     <div class="cp-empty">
       <span class="cp-empty-ico">🛒</span>
-      <p>Tu carrito está vacío.<br>¡Agrega tu primer órgano!</p>
+      <p>Tu carrito está vacío.<br>¡Agrega tu primer producto!</p>
       <button class="cp-empty-cta" onclick="closePanel();document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo →</button>
     </div>
   </div>
@@ -2000,10 +2057,10 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     </div>
     <div class="cp-summary-row">
       <span>Envío</span>
-      <span class="cp-sum-val cp-sum-green" id="cpEnvio">Gratis 🎉</span>
+      <span class="cp-sum-val" id="cpEnvio">$15.000</span>
     </div>
     <div class="cp-summary-row" id="cpPromoRow" style="display:none">
-      <span>Descuento promo</span>
+      <span>Descuento<small class="cp-sum-det" id="cpDescDet"></small></span>
       <span class="cp-sum-val cp-sum-green" id="cpDescuento"></span>
     </div>
     <div class="cp-summary-row total">
@@ -2015,8 +2072,8 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
   <!-- Footer acciones -->
   <div class="cp-foot" id="cpFoot" style="display:none">
     <div class="cp-btns">
-      <button class="cp-btn-pay" onclick="openCo(false)">⚡ Pagar ahora</button>
-      <button class="cp-btn-contra" onclick="openCo(true)">📦 Pedir contraentrega <span style="font-size:11px;opacity:0.7;font-weight:600;">(+$5.000)</span></button>
+      <button class="cp-btn-pay" onclick="openCo(false)">Pagar ahora</button>
+      <button class="cp-btn-contra" onclick="openCo(true)">📦 Pedir contraentrega</button>
       <button class="cp-btn-add" onclick="closePanel();document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">+ Seguir comprando</button>
     </div>
     <div class="cp-secure">🔒 Pago 100% seguro · SSL · Wompi · Nequi · PSE</div>
@@ -2031,7 +2088,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div class="co-title" id="coTitle">Finalizar pedido</div>
       <div class="co-sub" id="coSub">Completa tus datos para continuar.</div>
     </div>
-    <div id="co-contra-notice" style="display:none;background:#ebf0fa;border:1.5px solid rgba(30,144,255,0.3);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:#1a3a6b;font-weight:600;line-height:1.6;">Los pedidos contraentrega tienen un recargo de <strong>$5.000</strong>, correspondiente a los cobros adicionales de las transportadoras. Este valor se suma al total y se paga al momento de la entrega.</div>
+    <div id="co-contra-notice" style="display:none;background:#ebf0fa;border:1.5px solid rgba(30,144,255,0.3);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:#1a3a6b;font-weight:600;line-height:1.6;">Pagas en efectivo al momento de la entrega.</div>
     <div class="fgrid">
       <div class="fg full"><label>Nombre completo</label><input id="coN" type="text" placeholder="Tu nombre"></div>
       <div class="fg full"><label>WhatsApp (guía de rastreo)</label><input id="coC" type="tel" placeholder="300 000 0000"></div>
@@ -2054,7 +2111,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <span class="co-total-val" id="coTotalVal">$0</span>
     </div>
     <div id="co-contra-fee" style="display:none;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:4px;padding:0 2px;">
-      <span>Recargo contraentrega</span><span>+ $5.000</span>
+      <span>Incluye recargo por contraentrega</span><span>+ $5.000</span>
     </div>
     <div class="co-actions">
       <button class="co-btn-pay" id="coBtnPay" onclick="pagarWompi()">
@@ -2065,7 +2122,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div id="co-contra-wrap" style="display:none;flex-direction:column;gap:10px;">
         <label style="display:flex;align-items:flex-start;gap:10px;background:#fff8ed;border:1.5px solid #fde68a;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:12px;color:#92400e;font-weight:600;line-height:1.5;">
           <input type="checkbox" id="co-contra-check" onchange="toggleContraBtn(this.checked)" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:#012165;">
-          <span>Acepto el recargo de $5.000 y me comprometo a estar disponible para recibir mi pedido. Este recargo corresponde a los costos adicionales que cobran las transportadoras por pagos contra entrega.</span>
+          <span>Acepto el recargo de $5.000 por contraentrega y me comprometo a estar disponible para recibir mi pedido y pagarlo al momento de la entrega.</span>
         </label>
       </div>
       <button id="coBtnContra" onclick="pedirContraentrega()" disabled style="visibility:hidden;height:0;padding:0;margin:0;overflow:hidden;background:#1e90ff;color:#fff;border:none;border-radius:60px;width:100%;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:not-allowed;opacity:0.5;align-items:center;justify-content:center;gap:8px;display:flex;transition:all .15s;box-sizing:border-box;min-height:48px;">Confirmar pedido contraentrega</button>
@@ -2213,7 +2270,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
         <div class="cob2-filas">
           <div><span>Tiempo total</span><b id="cob2Trans"></b></div>
           <div><span>Envío</span><b>$15.000 · <em>gratis desde $100.000</em></b></div>
-          <div><span>Pago contraentrega</span><b>Disponible (+$5.000)</b></div>
+          <div><span>Pago contraentrega</span><b>Disponible</b></div>
           <div><span>Pago en línea</span><b>Wompi · Nequi · PSE</b></div>
         </div>
         <p class="cob2-nota">Fechas aproximadas: despacho en 1 a 2 días hábiles + el tiempo de la transportadora desde Barranquilla. No cuentan sábados, domingos ni festivos.</p>
@@ -2273,10 +2330,10 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       Envío a toda Colombia
     </div>
     <h2 style="font-size:clamp(32px,4vw,52px);font-weight:900;color:white;line-height:1.1;margin-bottom:16px;letter-spacing:-0.5px;">
-      ¿Listo para regalar<br>un órgano?
+      ¿Listo para<br>tu regalo?
     </h2>
     <p style="font-size:16px;font-weight:600;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:36px;">
-      Más de 3.200 peluches enviados a médicos, estudiantes y curiosos.<br>
+      Más de 3.200 pedidos enviados a médicos, estudiantes y curiosos.<br>
       Contraentrega disponible. Pago con Wompi, Nequi o PSE.
     </p>
 
@@ -2304,7 +2361,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
           <li><a href="#">Envíos</a></li>
           <li><a href="#">Devoluciones</a></li>
           <li><a href="#">Preguntas frecuentes</a></li>
-          <li><a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20los%20%C3%B3rganos%20de%20peluche" target="_blank" rel="noopener">Contacto</a></li>
+          <li><a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20la%20tienda" target="_blank" rel="noopener">Contacto</a></li>
         </ul>
       </div>
     </div>
@@ -2316,6 +2373,21 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 </footer>
 
 <script>
+// 2.ª foto de todos los órganos: la chica con todos los peluches (fondo azul con ChatGPT)
+const FOTO_TODOS='fotos/todos-los-peluches.jpg';
+// 3.er elemento: video de pedidos empacados y contraentrega (sin sonido; sin difuminar, se quitó el segundo y medio donde se leía la guía de un cliente)
+const VIDEO_PEDIDOS={foto:'fotos/videos/pedidos-contraentrega.jpg',video:'fotos/videos/pedidos-contraentrega.mp4',pos:'50% 50%',alt:'Pedidos empacados, contraentrega disponible'};
+// fotos/videos propios de un órgano (van 2.º en su galería, antes de las comunes):
+// Corazón = chica tapándose con el corazón, estudio azul con ChatGPT y la felpa como la foto del producto (Paula, 2026-12-08)
+// Muela = video «¿Regalo para un odontólogo?», sin el final del precio, color «fresco» (Paula, 2026-12-08)
+// Útero = video de cerca, sin el final de CapCut, color «azul suave» (Paula, 2026-12-08)
+// Corazón = también los dos (corazón y cerebro) en la cama, foto realista. En el Cerebro Paula las quitó (2026-12-08)
+const CAMA={foto:'fotos/cama-corazon-cerebro.jpg',pos:'50% 55%'};
+const EXTRA_ORGANO={
+  1:[{foto:'fotos/corazon-chica.jpg',pos:'50% 40%'},CAMA],
+  7:[{foto:'fotos/videos/muela.jpg',video:'fotos/videos/muela.mp4',pos:'50% 40%',alt:'¿Regalo para un odontólogo? La muela de peluche'}],
+  9:[{foto:'fotos/videos/utero.jpg',video:'fotos/videos/utero.mp4',pos:'50% 45%',alt:'El útero de peluche de cerca'}],
+};
 const PIMGS={
   1:'fotos/corazon.jpg',
   2:'fotos/cerebro.jpg',
@@ -2329,16 +2401,16 @@ const PIMGS={
   11:'fotos/ojo.jpg',
 };
 const P=[
-  {id:1,e:'🫀',n:'Corazón',c:'Sistema cardiovascular',t:null,p:65000,o:null,d:'Cuatro cámaras perfectamente diferenciadas, aorta y vena cava incluidas. El favorito de cardiólogos y sus pacientes.',s:'★★★★★'},
-  {id:2,e:'🧠',n:'Cerebro',c:'Sistema nervioso',t:null,p:65000,o:null,d:'Dos hemisferios con surcos y circunvoluciones en alto relieve. Para los que piensan demasiado (o no suficiente).',s:'★★★★★'},
-  {id:3,e:'🫁',n:'Pulmones',c:'Sistema respiratorio',t:null,p:65000,o:null,d:'El par dinámico del tórax. Árbol bronquial bordado en detalle. Vienen siempre juntos, como deben ser.',s:'★★★★☆'},
-  {id:4,e:'🫘',n:'Riñón',c:'Sistema urinario',t:null,p:65000,o:null,d:'Con cápsula fibrosa, pelvis renal y vasos sanguíneos bordados. Filtra hasta las malas energías.',s:'★★★★★'},
-  {id:6,e:'🦠',n:'Neurona',c:'Sistema nervioso',t:null,p:65000,o:null,d:'Axón, mielina y dendritas en versión abrazable. La más científica y única de la colección. ¡La viste en Instagram!',s:'★★★★★'},
-  {id:7,e:'🦷',n:'Muela',c:'Odontología',t:null,p:65000,o:null,d:'Raíces, esmalte y dentina bordados. Con garantía 30 días por defectos de fábrica. Para odontólogos que ya lo tienen todo.',s:'★★★★☆'},
-  {id:8,e:'🩻',n:'Hueso Fémur',c:'Sistema óseo',t:null,p:65000,o:null,d:'50 cm de puro hueso abrazable. Epífisis y diáfisis perfectamente diferenciadas. La más imponente.',s:'★★★★★'},
-  {id:9,e:'🫀',n:'Útero',c:'Sistema reproductivo',t:null,p:65000,o:null,d:'Con ovarios, trompas de Falopio y cuerpo uterino. Un regalo que rompe estereotipos y celebra la medicina.',s:'★★★★★'},
-  {id:10,e:'🫀',n:'Hígado',c:'Sistema digestivo',t:null,p:65000,o:null,d:'Con vesícula biliar incluida, vena porta y arteria hepática bordadas. Imponente y educativo.',s:'★★★★★'},
-  {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:null,p:65000,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
+  {id:1,e:'🫀',n:'Corazón',c:'Sistema cardiovascular',t:null,p:75000,o:null,d:'Cuatro cámaras perfectamente diferenciadas, aorta y vena cava incluidas. El favorito de cardiólogos y sus pacientes.',s:'★★★★★'},
+  {id:2,e:'🧠',n:'Cerebro',c:'Sistema nervioso',t:null,p:75000,o:null,d:'Dos hemisferios con surcos y circunvoluciones en alto relieve. Para los que piensan demasiado (o no suficiente).',s:'★★★★★'},
+  {id:3,e:'🫁',n:'Pulmones',c:'Sistema respiratorio',t:null,p:75000,o:null,d:'El par dinámico del tórax. Árbol bronquial bordado en detalle. Vienen siempre juntos, como deben ser.',s:'★★★★☆'},
+  {id:4,e:'🫘',n:'Riñón',c:'Sistema urinario',t:null,p:75000,o:null,d:'Con cápsula fibrosa, pelvis renal y vasos sanguíneos bordados. Filtra hasta las malas energías.',s:'★★★★★'},
+  {id:6,e:'🦠',n:'Neurona',c:'Sistema nervioso',t:null,p:75000,o:null,d:'Axón, mielina y dendritas en versión abrazable. La más científica y única de la colección. ¡La viste en Instagram!',s:'★★★★★'},
+  {id:7,e:'🦷',n:'Muela',c:'Odontología',t:null,p:75000,o:null,d:'Raíces, esmalte y dentina bordados. Con garantía 30 días por defectos de fábrica. Para odontólogos que ya lo tienen todo.',s:'★★★★☆'},
+  {id:8,e:'🩻',n:'Hueso Fémur',c:'Sistema óseo',t:null,p:75000,o:null,d:'50 cm de puro hueso abrazable. Epífisis y diáfisis perfectamente diferenciadas. La más imponente.',s:'★★★★★'},
+  {id:9,e:'🫀',n:'Útero',c:'Sistema reproductivo',t:null,p:75000,o:null,d:'Con ovarios, trompas de Falopio y cuerpo uterino. Un regalo que rompe estereotipos y celebra la medicina.',s:'★★★★★'},
+  {id:10,e:'🫀',n:'Hígado',c:'Sistema digestivo',t:null,p:75000,o:null,d:'Con vesícula biliar incluida, vena porta y arteria hepática bordadas. Imponente y educativo.',s:'★★★★★'},
+  {id:11,e:'👁️',n:'Globo Ocular',c:'Sistema sensorial',t:null,p:75000,o:null,d:'Córnea, iris, pupila y nervio óptico en peluche. Disponible en 3 colores de iris: azul, verde y café.',s:'★★★★★',variantes:['Iris azul','Iris verde','Iris café']},
 ];
 
 // ── PIJAMAS ──
@@ -2355,8 +2427,8 @@ const PIJ_MODELOS={
 const pijItem=(id,tipo,modelo,p,pos,mas=[])=>{
   const top=tipo==='top', m=PIJ_MODELOS[modelo], nombre=(top?'sueter-':'pantalon-')+modelo.toLowerCase()+'.avif';
   return {id,cat:'pijamas',tipo,e:top?'👕':'👖',n:(top?'Suéter ':'Pantalón ')+modelo,c:'Pijama · '+(top?'Suéter':'Pantalón'),t:null,p,o:null,
-  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $99.900.'
-       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $99.900.',
+  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $87.000.'
+       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $87.000.',
   s:'',varLabel:'Talla',variantes:TALLAS.map(t=>'Talla '+t),modelo,
   foto:'fotos/pijamas/cama/'+nombre,pos:'50% 50%',
   ganchoFoto:{foto:'fotos/pijamas/gancho/'+nombre,pos:'50% 45%'},
@@ -2386,12 +2458,24 @@ const esPij=p=>p.cat==='pijamas';
 // ── COLECCIÓN MAYA: pañoletas para perritos, $25.000 cada una ──
 // El 100 % de las ganancias va a una fundación que esteriliza y alimenta perritos (dato de Paula, 2026-12-04).
 // No entran en la promo de órganos ni en la de pijamas.
+// Tallas de la pañoleta según la circunferencia del cuello del perrito (promedio de tiendas de pañoletas; Paula, 2026-12-08)
+const TALLAS_PANOLETA=[
+  ['XS','20 – 28 cm','Chihuahua, Yorkie, gatos'],
+  ['S','28 – 36 cm','Shih tzu, Poodle toy, Pug'],
+  ['M','36 – 46 cm','Beagle, Cocker, Bulldog francés'],
+  ['L','46 – 56 cm','Labrador, Golden'],
+  ['XL','56 – 66 cm','Pastor alemán, Rottweiler'],
+];
 const MAYA=[
-  {id:401,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif'},
-  {id:402,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Cardio negra',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/cardio-negra.avif'},
+  {id:401,cat:'panoletas',e:'🐶',n:'Pañoleta Maya · Neuro blanca',c:'Colección Maya · 100 % a los perritos',p:25000,foto:'fotos/maya/neuro-blanca.avif',variantes:TALLAS_PANOLETA.map(t=>'Talla '+t[0])},
 ];
 const esPan=p=>p.cat==='panoletas';
-function addMaya(id){ const p=MAYA.find(x=>x.id===id); if(p) addToCart(p,1); }
+function addMaya(id,talla){
+  const p=MAYA.find(x=>x.id===id); if(!p) return false;
+  if(p.variantes&&p.variantes.length){ if(!talla) return false; const v='Talla '+talla; addToCart({...p,varSeleccionada:v,n:p.n+' · '+v},1); }
+  else addToCart(p,1);
+  return true;
+}
 
 // ── Más vendidos, ventas y calificación ──
 // Datos de Paula (2026-12-04): más de 4.000 peluches vendidos; corazón ≈50 %, cerebro ≈30 %.
@@ -2427,7 +2511,7 @@ const PIJ_COMBO_INFO = {
 };
 const COMBOS = ['Cardio','Neuro','General'].map((modelo,i)=>{
   const top=PIJ.find(x=>x.tipo==='top'&&x.modelo===modelo), pants=PIJ.find(x=>x.tipo==='pants'&&x.modelo===modelo), info=PIJ_COMBO_INFO[modelo];
-  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:99900 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
+  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:87000 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
     foto:info.foto,pos:info.pos,incl:info.incl,top,pants,
     mas:[{foto:top.foto,pos:top.pos},{foto:pants.foto,pos:pants.pos},top.ganchoFoto,pants.ganchoFoto,top.modeloFoto,pants.modeloFoto],
     d:info.lema+' '+PIJ_MODELOS[modelo].sueter+', 100% algodón, y pantalón largo y elástico, '+PIJ_MODELOS[modelo].tela+'. No destiñe.'};
@@ -2476,10 +2560,10 @@ function renderGrid(lista){
 // Tarjetas de pijama: grandes para las completas, pequeñas para las prendas sueltas
 function pijCard(p,grande){
   const combo=p.tipo==='combo';
-  const ahorro=p.o?Math.round((1-p.p/p.o)*100):0;
+  const ahorro=p.o?p.o-p.p:0; // en la tarjeta el sello dice cuánto se ahorra en pesos (Paula, 2026-12-08)
   return `<div class="pcard" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter')openProduct(${p.id})">
     <div class="pcard-vis"${p.fit?' style="background:var(--white)"':''}>
-      ${combo?`<span class="sello" aria-label="Oferta: ${ahorro}% menos"><b>-${ahorro}%</b><span>OFERTA</span></span>`:''}
+      ${combo?`<span class="sello sello-pesos" aria-label="Ahorras ${fmt(ahorro)}"><span>AHORRA</span><b>${fmt(ahorro)}</b></span>`:''}
       <img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos};${fitCss(p)}" loading="lazy">
       ${masVend(p)}
       <button class="padd" type="button" aria-label="Elegir talla de ${p.n}" onclick="openProduct(${p.id});event.stopPropagation()">+ Carrito</button>
@@ -2528,20 +2612,39 @@ function pijDetalles(m){ return {
   Neuro:['Cerebro bordado','Estampado: cerebros, neuronas, sinapsis, plexos y vértebras'],
   General:['Cápsulas «CAPS 500 mg» bordadas','Estampado: jeringas, curitas, ADN, tabletas y fonendos'],
 }[m]; }
+// ── Meta (Tag Manager): qué producto, precio en pesos y categoría en cada paso ──
+// Tag Manager lee «meta» y se lo pasa al píxel (ViewContent, AddToCart, InitiateCheckout).
+// La compra NO va aquí: la manda n8n.
+const CAT_META = p => p.cat==='pijamas' ? 'Pijamas' : p.cat==='panoletas' ? 'Mascotas' : 'Órganos';
+function metaEvento(evento, items, valor){
+  const lista = items.map(({p,q})=>({id:String(p.id), quantity:q||1}));
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ meta: null }); // borra los datos del paso anterior
+  window.dataLayer.push({ event: evento, meta: {
+    content_ids: lista.map(x=>x.id),
+    contents: lista,
+    content_name: items.map(({p})=>p.n).join(', '),
+    content_category: [...new Set(items.map(({p})=>CAT_META(p)))].join(', '),
+    content_type: 'product',
+    num_items: lista.reduce((s,x)=>s+x.quantity,0),
+    value: Math.round(valor)||0,
+    currency: 'COP'
+  }});
+}
 function openProduct(id,sinHistorial){
   const p=porId(id); if(!p) return;
   const pij=esPij(p), combo=p.tipo==='combo';
   const vistas=new Set(), fotos=[];
-  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'}]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
-  pp={p,fotos,sel:{},q:1};
+  (pij?[{foto:p.foto,pos:p.pos,fit:p.fit},...(p.mas||[])]:[{foto:PIMGS[p.id],pos:'50% 0%'},...(EXTRA_ORGANO[p.id]||[]),{foto:FOTO_TODOS,pos:'50% 62%'},VIDEO_PEDIDOS]).forEach(f=>{ if(f.foto&&!vistas.has(f.foto)){ vistas.add(f.foto); fotos.push(f); } });
+  pp={p,fotos,sel:{},q:1,modo:1,seg:p.id,segVar:null,otra:null,otraT:null};
   const vars = combo ? [{k:'top',lbl:'Talla del suéter',ops:TALLAS,medidas:true},{k:'pants',lbl:'Talla del pantalón',ops:TALLAS}]
     : p.variantes&&p.variantes.length ? [{k:'v',lbl:p.varLabel||'Color de iris',ops:p.variantes.map(v=>v.replace(/^Talla /,'')),medidas:pij}] : [];
   pp.vars=vars;
   const ahorro=p.o?p.o-p.p:0;
   const detalles = pij
     ? (combo? [PIJ_MODELOS[p.modelo].sueter+', 100% algodón, manga corta','Pantalón largo con resorte, tela que no destiñe',...pijDetalles(p.modelo)]
-             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $99.900']
-             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $99.900'])
+             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $87.000']
+             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $87.000'])
     : FEATS_ORGANO;
   const res = RESENA_CLAVE[p.id] ? TESTIMONIOS.filter(t=>RESENA_CLAVE[p.id].test(t.text)).slice(0,3) : [];
   const rel = (pij ? [porId(1),porId(2),porId(6)] : [...[1,2,6].filter(x=>x!==p.id).map(porId),COMBOS[0]]).slice(0,3);
@@ -2565,15 +2668,15 @@ function openProduct(id,sinHistorial){
         ${combo?`<div class="pp-incl">
           <div><img src="${p.top.foto}" alt="" style="object-position:55% 60%"><span><b>${p.top.n}</b>${fmt(p.top.p)} por separado</span></div>
           <div><img src="${p.pants.foto}" alt="" style="object-position:50% 55%"><span><b>${p.pants.n}</b>${fmt(p.pants.p)} por separado</span></div></div>`:''}
-        ${!pij?`<div class="pp-conf" style="grid-template-columns:1fr"><div>🎁 Lleva 2 órganos por $125.000 y el envío es gratis</div></div>`:''}
+        ${ppPromo(p)}
         ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
           <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false" onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div></div>`).join('')}
         <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
-          <button class="pp-btn add" type="button" onclick="ppAgregar(false)">Agregar al carrito</button></div>
-        <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">⚡ Comprar ahora</button>
+          <button class="pp-btn add" id="ppAdd" type="button" onclick="ppAgregar(false)">Agregar<span class="pp-lg"> al carrito</span></button>
+          <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">Comprar<span class="pp-lg"> ahora</span></button></div>
         <div class="pp-conf">
           <div>🚚 Envío gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</div>
-          <div>💵 Pago contraentrega (+${fmt(CONTRA_FEE)})</div>
+          <div>💵 Pago contraentrega</div>
           <div>📦 Despacho en 1 a 2 días hábiles</div>
           <div>🛡️ Garantía por defectos de fábrica</div>
         </div>
@@ -2582,7 +2685,7 @@ function openProduct(id,sinHistorial){
     <div class="pp-secs${pij?'':' dos'}">
       <div class="pp-sec"><h4>Detalles</h4><ul>${detalles.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       ${pij?`<div class="pp-sec" id="ppMedidas"><h4>Tabla de medidas</h4><table class="pp-med"><tr><th>Talla</th><th>Cintura</th><th>Largo</th></tr>${MEDIDAS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`:''}
-      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 a 2 días hábiles y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir (+${fmt(CONTRA_FEE)}).</p></div>
+      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 a 2 días hábiles y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir.</p></div>
     </div>
     ${res.length?`<div class="pp-h2">Reseñas ${estrellas(p)}</div><div class="pp-res">${res.map(t=>`<div class="pp-re"><span class="est">${t.stars}</span><p>${t.text}</p><b>${t.name}</b><span>${t.role}</span></div>`).join('')}</div>`:''}
     <div class="pp-h2">Completa tu pedido</div>
@@ -2591,8 +2694,7 @@ function openProduct(id,sinHistorial){
   if(!sinHistorial && location.hash!=='#p-'+slug(p)) history.pushState({pp:p.id},'','#p-'+slug(p));
   page.hidden=false; page.scrollTop=0;
   document.body.style.overflow='hidden';
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'view_item', item_name: p.n });
+  metaEvento('view_item',[{p,q:1}],p.p);
 }
 function ppFoto(k){
   const f=pp.fotos[k], im=document.getElementById('ppImg'); im.src=f.foto; im.style.objectPosition=f.pos;
@@ -2603,15 +2705,81 @@ function ppSel(k,o,btn){
   const g=document.getElementById('ppVar'+k); g.classList.remove('falta');
   g.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
 }
+// Promo bien visible en la página del producto (Paula, 2026-12-08): dos tarjetas con casilla.
+// Peluche: «1 peluche» o «2 peluches» (al marcar 2 aparece para escoger el 2.º, de cualquier modelo).
+// Suéter o pantalón suelto: «solo esta prenda» o «pijama completa» (al marcarla aparece para escoger la otra prenda y su talla).
+// Del lado de uno solo va solo el precio, sin hablar de envío; en «2 peluches» se resalta el envío gratis.
+function ppPromo(p){
+  if(esPan(p) || p.tipo==='combo') return '';
+  const tarjeta=(m,titulo,valor,extra,tag)=>`<button type="button" class="pp-comp-op${m===2?' on':''}${m===1?' sel':''}" role="radio" aria-checked="${m===1}" onclick="ppModo(${m})">${tag?`<span class="pp-comp-tag">${tag}</span>`:''}<h5>${titulo}</h5><div class="pp-comp-v">${valor}</div>${extra}</button>`;
+  const fila=(lista,fn,actual)=>`<div class="pp-seg-fila">${lista.map(x=>`<button type="button" class="${x.id===actual?'on':''}" aria-pressed="${x.id===actual}" onclick="${fn}(${x.id},this)"><img src="${x.img}" alt="" style="object-position:${x.pos}" loading="lazy">${x.n}</button>`).join('')}</div>`;
+  if(!esPij(p)){
+    const lista=[p,...P.filter(x=>!esPij(x)&&!esPan(x)&&x.id!==p.id)].map(x=>({id:x.id,img:PIMGS[x.id],pos:'50% 0%',n:x.id===p.id?'Otro igual':x.n}));
+    return `<div class="pp-comp" role="radiogroup" aria-label="¿Cuántos peluches?">
+      ${tarjeta(1,'1 peluche',fmt(p.p),'','')}
+      ${tarjeta(2,'2 peluches',fmt(PROMO_PAIR_PRICE),`${PROMO_PAIR_PRICE>=ENVIO_GRATIS_DESDE?'<div class="pp-comp-envio">🚚 + Envío gratis</div>':''}<div class="pp-comp-s">Te sale a ${fmt(PROMO_PAIR_PRICE/2)} cada uno</div>`,'PROMO')}</div>
+      <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu 2.º peluche · <b id="ppSegN">Otro ${p.n}</b></div>${fila(lista,'ppSegSel',p.id)}
+        <div id="ppSegVar"></div></div>`;
+  }
+  const combo=COMBOS.find(c=>c.modelo===p.modelo), otraTipo=p.tipo==='top'?'pants':'top', nom=otraTipo==='pants'?'pantalón':'suéter';
+  const otras=PIJ.filter(x=>x.tipo===otraTipo), def=otras.find(x=>x.modelo===p.modelo)||otras[0];
+  return `<div class="pp-comp" role="radiogroup" aria-label="¿Solo esta prenda o la pijama completa?">
+    ${tarjeta(1,'Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','')}
+    ${tarjeta(2,'Pijama completa',fmt(combo.p),`<div class="pp-comp-s">El ${nom} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'AHORRAS '+fmt(combo.o-combo.p))}</div>
+    <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu ${nom} · <b id="ppSegN">${def.n}</b></div>${fila(otras.map(x=>({id:x.id,img:x.foto,pos:x.pos,n:x.modelo})),'ppOtraSel',def.id)}
+      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false" onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div></div>`;
+}
+function ppMarcar(cont,btn){ cont.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
+function ppModo(m){
+  pp.modo=m; const info=document.querySelector('#ppage .pp-info');
+  info.querySelectorAll('.pp-comp-op').forEach((b,k)=>{ const on=k===m-1; b.classList.toggle('sel',on); b.setAttribute('aria-checked',on); });
+  info.classList.toggle('pp-dos',m===2);
+  document.getElementById('ppSeg').hidden=m!==2;
+  document.getElementById('ppAdd').innerHTML=m===2?'Agregar los 2':'Agregar<span class="pp-lg"> al carrito</span>';
+  if(!esPij(pp.p)&&m===2&&!document.getElementById('ppSegV')){ const x=porId(pp.seg); if(x.variantes&&x.variantes.length) ppSegSel(pp.seg,document.querySelector('#ppSeg .pp-seg-fila button.on')); }
+  if(esPij(pp.p)){
+    if(m===2&&!pp.otra){ const b=document.querySelector('#ppSeg .pp-seg-fila button.on'); pp.otra=+b.getAttribute('onclick').match(/\d+/)[0]; }
+    const l=document.querySelector('#ppVar0')?.previousElementSibling; if(l) l.firstChild.textContent=m===2?'Talla del '+(pp.p.tipo==='top'?'suéter':'pantalón'):'Talla';
+  }
+}
+function ppSegSel(id,btn){
+  pp.seg=id; pp.segVar=null; ppMarcar(btn.parentElement,btn);
+  const x=porId(id); document.getElementById('ppSegN').textContent=id===pp.p.id?'Otro '+x.n:x.n;
+  const v=document.getElementById('ppSegVar');
+  v.innerHTML=x.variantes&&x.variantes.length?`<div class="pp-seg-t">${x.varLabel||'Color de iris'} del 2.º</div><div class="pp-vars" id="ppSegV" role="group">${x.variantes.map(o=>`<button type="button" aria-pressed="false" onclick="pp.segVar='${o}';ppMarcar(this.parentElement,this);this.parentElement.classList.remove('falta')">${o}</button>`).join('')}</div>`:'';
+}
+function ppOtraSel(id,btn){ pp.otra=id; ppMarcar(btn.parentElement,btn); document.getElementById('ppSegN').textContent=porId(id).n; }
+function ppOtraTalla(t,btn){ pp.otraT=t; const g=btn.parentElement; g.classList.remove('falta'); ppMarcar(g,btn); }
+// Revisa y agrega «los 2» (devuelve false si falta algo por elegir)
+function ppAgregarDos(){
+  const {p,sel}=pp, conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
+  const falta=(id,msg)=>{ const g=document.getElementById(id); if(g){ g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); } showToast(msg); return false; };
+  if(pp.vars.length&&!sel[0]) return falta('ppVar0','Elige: '+pp.vars[0].lbl.toLowerCase());
+  if(!esPij(p)){
+    const x=porId(pp.seg);
+    if(x.variantes&&x.variantes.length&&!pp.segVar) return falta('ppSegV','Elige el color de iris del 2.º peluche');
+    const v1=pp.vars.length?p.variantes.find(o=>o===sel[0]):null;
+    addToCart(v1?conVar(p,v1):p,1);
+    addToCart(pp.segVar?conVar(x,pp.segVar):x,1);
+    return true;
+  }
+  if(!pp.otraT) return falta('ppOtraT','Elige la talla del '+(p.tipo==='top'?'pantalón':'suéter'));
+  const o=porId(pp.otra);
+  addToCart(conVar(p,'Talla '+sel[0]),1);
+  addToCart(conVar(o,'Talla '+pp.otraT),1);
+  return true;
+}
 function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; }
 function ppAgregar(comprar){
   const {p,vars,sel,q}=pp;
+  if(pp.modo===2){ if(ppAgregarDos()&&comprar){ closeProduct(); openCo(false); } return; }
   const falta=vars.findIndex((v,k)=>!sel[k]);
   if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
   const conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
   if(p.tipo==='combo'){
-    addToCart(conVar(p.top,'Talla '+sel[0]),q);
-    addToCart(conVar(p.pants,'Talla '+sel[1]),q);
+    addToCart(conVar(p.top,'Talla '+sel[0]),q,true);
+    addToCart(conVar(p.pants,'Talla '+sel[1]),q,true);
+    metaEvento('add_to_cart',[{p,q}],p.p*q); // la pijama completa cuenta como un producto a $87.000
   } else if(vars.length){
     const v=p.variantes.find(x=>x.replace(/^Talla /,'')===sel[0]);
     addToCart(conVar(p,v),q);
@@ -2729,15 +2897,14 @@ function quickAdd(id){
 // CART
 // Cada variante es un renglón distinto del carrito
 const cartKey=p=>p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id);
-function addToCart(p,q){
+function addToCart(p,q,sinEvento){
   const key=cartKey(p);
   const ex=cart.find(i=>i.key===key);
   ex?ex.qty+=q:cart.push({...p,key,qty:q});
   renderCart();bump();
   if(!panelOpen)openPanel();
 
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'add_to_cart' });
+  if(!sinEvento) metaEvento('add_to_cart',[{p,q}],p.p*q);
 }
 function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
 function changeQ(key,d){
@@ -2745,10 +2912,10 @@ function changeQ(key,d){
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PROMO_PAIR_PRICE = 125000;  // 2 órganos de peluche
-const PIJ_COMBO_PRICE  = 99900;   // suéter + pantalón
+const PIJ_COMBO_PRICE  = 87000;   // suéter + pantalón
 const ENVIO            = 15000;   // si la compra no llega a $100.000
 const ENVIO_GRATIS_DESDE = 100000; // envío gratis desde este valor (ya con promos)
-const CONTRA_FEE       = 5000;
+const CONTRA_FEE       = 5000;   // Paula (2026-12-08): se cobra, pero solo se menciona en la pantalla de pago contraentrega
 const rawTotal = () => cart.reduce((s,i)=>s+i.p*i.qty, 0);
 const totalQty = () => cart.reduce((s,i)=>s+i.qty, 0);
 const qtyDe = f => cart.filter(f).reduce((s,i)=>s+i.qty, 0);
@@ -2766,7 +2933,7 @@ const organosTotal = () => {
   const pares=Math.floor(precios.length/2);
   return pares*PROMO_PAIR_PRICE + (precios.length%2 ? precios[precios.length-1] : 0);
 };
-// Pijamas: cada suéter + pantalón = $99.900; lo que sobre, a precio normal
+// Pijamas: cada suéter + pantalón = $87.000; lo que sobre, a precio normal
 const pijTotal = () => {
   const c=pijCombos();
   const pTop=PIJ.find(x=>x.tipo==='top').p, pPants=PIJ.find(x=>x.tipo==='pants').p;
@@ -2785,17 +2952,18 @@ const promoDiscount = () => rawTotal() - organosTotal() - pijTotal() - panTotal(
 function mensajePromo(){
   const o=organosQty(), c=pijCombos(), t=nTops(), pa=nPants(), ok=[], falta=[];
   if(o>=2){ const pares=Math.floor(o/2); ok.push(pares+' par'+(pares>1?'es':'')+' de órganos × $125.000'+(o%2?' + 1 al precio normal':'')); }
-  else if(o===1) falta.push('Agrega <b>1 órgano más</b> y lleva 2 por <b>$125.000</b>');
-  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $99.900');
-  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$99.900</b>');
-  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$99.900</b>');
+  else if(o===1) falta.push('Llevas <b>1 peluche: '+fmt(cart.find(i=>!esPij(i)&&!esPan(i)).p)+'</b><br>Si llevas <b>2: '+fmt(PROMO_PAIR_PRICE)+'</b>'+(envio()?' <b>con envío gratis</b>':'')); // muy claro: 1 = $75.000, 2 = $125.000 con envío gratis (Paula, 2026-12-08)
+  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $87.000');
+  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$87.000</b>');
+  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$87.000</b>');
   if(cart.length && envio()) falta.push('Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-subtotal())+'</b> para el <b>envío gratis</b>');
-  const env = envio() ? ' · Envío '+fmt(envio()) : ' · Envío gratis';
+  const env = envio() ? '' : ' · Envío gratis'; // el costo del envío ya sale en el resumen; arriba solo lo que anima (Paula, 2026-12-08)
   return { ok, falta, env };
 }
 const count=()=>cart.reduce((s,i)=>s+i.qty,0);
 
 function renderCart(){
+  guardarCarrito();
   const el=document.getElementById('cpItems');
   const ft=document.getElementById('cpFoot');
   const summaryEl=document.getElementById('cpSummary');
@@ -2804,7 +2972,7 @@ function renderCart(){
   updateFab();
 
   if(!cart.length){
-    el.innerHTML='<div class="cp-empty"><span class="cp-empty-ico">🛒</span><p>Tu carrito está vacío.<br>¡Agrega tu primer órgano!</p></div>';
+    el.innerHTML='<div class="cp-empty"><span class="cp-empty-ico">🛒</span><p>Tu carrito está vacío.<br>¡Agrega tu primer producto!</p></div>';
     ft.style.display='none';
     if(summaryEl) summaryEl.style.display='none';
     if(pb) pb.style.display='none';
@@ -2822,6 +2990,11 @@ function renderCart(){
     if(mp.ok.length){
       pb.style.cssText='display:block;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:var(--white);font-size:12px;font-weight:700;text-align:center;padding:10px 16px;border-bottom:1px solid var(--border);';
       pb.innerHTML='🎉 <b style="color:var(--green);">¡Promo activa!</b> '+mp.ok.join(' · ')+mp.env+(mp.falta.length?'<br><span style="opacity:.8;font-weight:600;">💡 '+mp.falta[0]+'</span>':'');
+    } else if(organosQty()===1){
+      // Paula (2026-12-08): con 1 peluche, dos cajitas bien claras: «Llevas 1: $75.000» y «Si llevas 2: $125.000 + envío gratis»
+      const uno=cart.find(i=>!esPij(i)&&!esPan(i)).p;
+      pb.style.cssText='display:block;padding:10px;';
+      pb.innerHTML=`<div class="cp-dos"><div><small>Llevas 1</small><b>${fmt(uno)}</b></div><div class="on"><small>Si llevas 2</small><b>${fmt(PROMO_PAIR_PRICE)}</b>${envio()?'<em>🚚 Envío gratis</em>':''}</div></div>`;
     } else {
       pb.style.cssText='display:block;background:var(--off);color:var(--muted);font-size:11px;font-weight:700;text-align:center;padding:9px 16px;border-bottom:1px dashed var(--border);';
       pb.innerHTML='💡 '+(mp.falta[0]||'Elige tus productos')+mp.env;
@@ -2834,15 +3007,19 @@ function renderCart(){
 
   document.getElementById('cpRawTotal').textContent = fmt(rawT);
   document.getElementById('cpTotal').textContent = fmt(total);
-  document.getElementById('cpEnvio').textContent = envio() ? fmt(envio()) : 'Gratis 🎉';
-  document.getElementById('cpEnvio').classList.toggle('cp-sum-green', !envio());
+  // El envío siempre se muestra en $15.000; si sale gratis, se descuenta abajo junto con la promo (Paula, 2026-12-08)
+  const envGratis = !envio();
+  document.getElementById('cpEnvio').textContent = fmt(ENVIO);
   document.getElementById('coTotalVal').textContent = fmt(total);
 
   const promoRow = document.getElementById('cpPromoRow');
-  if(promoActive()){
+  const dPromo = promoDiscount(), dEnvio = envGratis ? ENVIO : 0;
+  if(dPromo>0 || dEnvio>0){
     if(promoRow) promoRow.style.display='flex';
     const desc = document.getElementById('cpDescuento');
-    if(desc) desc.textContent = '−'+fmt(promoDiscount());
+    if(desc) desc.textContent = '−'+fmt(dPromo+dEnvio);
+    const det = document.getElementById('cpDescDet');
+    if(det) det.textContent = [dPromo>0?'Promo '+fmt(dPromo):'', dEnvio>0?'Envío gratis '+fmt(dEnvio):''].filter(Boolean).join(' + ');
   } else {
     if(promoRow) promoRow.style.display='none';
   }
@@ -2871,7 +3048,20 @@ function renderCart(){
     </div>`).join('');
 }
 
+// Barra de arriba (Paula, 2026-12-08): con el carrito vacío dice «Envío gratis desde $100.000»;
+// al agregar cosas se llena una barrita hasta el envío gratis.
+let topBarOriginal=null;
+function barraEnvio(){
+  const tb=document.querySelector('.top-bar'); if(!tb) return;
+  if(topBarOriginal===null) topBarOriginal=tb.innerHTML;
+  if(!cart.length){ tb.classList.remove('tb-avance'); tb.innerHTML=topBarOriginal; return; }
+  const st=subtotal(), pct=Math.min(100,Math.round(st/ENVIO_GRATIS_DESDE*100)), listo=!envio();
+  tb.classList.add('tb-avance');
+  tb.innerHTML=`<span class="tb-txt">${listo?'🎉 <b>¡Ya tienes envío gratis!</b>':'🚚 Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-st)+'</b> para el envío gratis'}</span>
+    <span class="tb-barra" role="progressbar" aria-label="Avance hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>`;
+}
 function updateFab(){
+  barraEnvio();
   const n=count(),t=sum();
   document.getElementById('fabN').textContent=n;
   const tv=document.getElementById('fabT');
@@ -2900,6 +3090,7 @@ function toggleCart(){panelOpen?closePanel():openPanel();}
 // CHECKOUT
 function openCo(contra){
   isContra=contra;
+  if(cart.length) metaEvento('initiate_checkout',cart.map(it=>({p:it,q:it.qty})),sum(contra));
   document.getElementById('coTotalVal').textContent=fmt(sum(contra));
   // Hint promo en checkout
   const hint = document.getElementById('co-promo-hint');
@@ -2910,10 +3101,10 @@ function openCo(contra){
   }
   if(contra){
     document.getElementById('co-contra-notice').style.display='none';
-    document.getElementById('co-contra-fee').style.display='none';
+    document.getElementById('co-contra-fee').style.display='flex'; // el recargo solo se menciona aquí, en la pantalla de pago (Paula, 2026-12-08)
     document.getElementById('coTagTxt').textContent='Contraentrega';
     document.getElementById('coTitle').textContent='Pedido contraentrega';
-    document.getElementById('coSub').textContent='Llena tus datos y te confirmamos por WhatsApp antes de enviar. Ten en cuenta que los pedidos contraentrega tienen un recargo de $5.000 por costos de las transportadoras.';
+    document.getElementById('coSub').textContent='Llena tus datos y te confirmamos por WhatsApp antes de enviar. Pagas al recibir; la contraentrega tiene un recargo de '+fmt(CONTRA_FEE)+' por costos de la transportadora.';
     document.getElementById('coBtnPay').style.display='none';
     document.getElementById('co-contra-wrap').style.display='flex';
     document.getElementById('co-contra-check').checked = false;
@@ -2928,10 +3119,8 @@ function openCo(contra){
     btnC.disabled = true;
     btnC.style.opacity = '0.5';
     btnC.style.cursor = 'not-allowed';
-    setTimeout(()=>{
-      const box = document.querySelector('.co-box');
-      if(box) box.scrollTop = box.scrollHeight;
-    }, 150);
+    // El formulario abre arriba (título y «Nombre» a la vista). Antes bajaba solo hasta el botón y en
+    // pantallas bajas escondía los campos mientras la clienta escribía (Paula, 2026-12-08).
   } else {
     document.getElementById('co-contra-notice').style.display='none';
     document.getElementById('co-contra-fee').style.display='none';
@@ -2949,29 +3138,81 @@ function openCo(contra){
     btnCH.style.overflow='hidden';
   }
   document.getElementById('coOv').classList.add('on');
+  const coBox=document.querySelector('.co-box'); if(coBox) coBox.scrollTop=0;
   closePanel();
 }
 function closeCo(){
   document.getElementById('coOv').classList.remove('on');
-  // Restaurar botón de pago
+  // Restaurar botón de pago (no mientras se está mandando el pedido: antes Escape lo reactivaba y se duplicaba)
   const btn = document.getElementById('coBtnPay');
-  if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
+  if(btn && !enviandoPedido){ btn.innerHTML=BTN_PAGO_HTML(); btn.disabled=false; }
 }
-function closeCoIfBg(e){if(e.target===document.getElementById('coOv'))closeCo();}
+// Un clic fuera del recuadro ya no cierra el formulario si la clienta empezó a llenarlo (se perdía lo escrito).
+function closeCoIfBg(e){
+  if(e.target!==document.getElementById('coOv')) return;
+  if([...document.querySelectorAll('#coOv input[type=text],#coOv input[type=email],#coOv input[type=tel]')].some(i=>i.value.trim())) return;
+  closeCo();
+}
+// Huellas de Meta (fbp = navegador, fbc = clic en un anuncio) para que n8n
+// le diga a Meta de qué anuncio vino la compra. Si el píxel está bloqueado,
+// el fbc se arma con el fbclid con el que llegó la clienta.
+(function(){
+  try{
+    const id=new URLSearchParams(location.search).get('fbclid');
+    if(id) sessionStorage.setItem('sp_fbc','fb.1.'+Date.now()+'.'+id);
+  }catch(e){}
+})();
+function metaIds(){
+  const leer=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';};
+  let fbc=leer('_fbc');
+  if(!fbc){try{fbc=sessionStorage.getItem('sp_fbc')||'';}catch(e){}}
+  return { fbp:leer('_fbp'), fbc, navegador:navigator.userAgent, pagina:location.origin+location.pathname };
+}
+// ── Datos de la clienta y envío del pedido (revisión 2026-12-08) ──
+// Todos los campos son obligatorios (antes se podía pagar sin dirección) y el celular se manda solo con números.
+let enviandoPedido=false;
+function datosPedido(){
+  const v=id=>document.getElementById(id).value.trim();
+  const datos={n:v('coN'),e:v('coE'),c:v('coC').replace(/\D/g,'').replace(/^57(?=3\d{9}$)/,''),d:v('coD'),ciudad:v('coCd'),depto:v('coDp')};
+  const faltan=[];
+  if(!datos.n) faltan.push(['coN','tu nombre']);
+  if(datos.c.length!==10) faltan.push(['coC','un celular de 10 números']);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.e)) faltan.push(['coE','un correo válido']);
+  if(!datos.d) faltan.push(['coD','la dirección de entrega']);
+  if(!datos.ciudad) faltan.push(['coCd','la ciudad']);
+  if(!datos.depto) faltan.push(['coDp','el departamento']);
+  document.querySelectorAll('#coOv input.falta').forEach(i=>i.classList.remove('falta'));
+  if(faltan.length){
+    faltan.forEach(([id])=>document.getElementById(id).classList.add('falta'));
+    const pri=document.getElementById(faltan[0][0]); pri.focus(); pri.scrollIntoView({block:'center',behavior:'smooth'});
+    alert('Para continuar escribe '+faltan.map(f=>f[1]).join(', ')+'.');
+    return null;
+  }
+  return datos;
+}
+// Manda el pedido a n8n y espera la respuesta. Devuelve 'ok', 'tarde' (no respondió a tiempo: casi seguro llegó) o lanza error.
+async function enviarPedidoN8n(cuerpo, espera){
+  const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(), espera);
+  try{
+    const r=await fetch('https://proyectosconpaulagpc.app.n8n.cloud/webhook/wompifirmaparaorganosdepeluchepedidos',{
+      method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, signal:ctrl.signal, body:JSON.stringify(cuerpo)});
+    if(!r.ok) throw new Error('n8n '+r.status);
+    return 'ok';
+  }catch(err){
+    if(err.name==='AbortError') return 'tarde';
+    throw err;
+  }finally{ clearTimeout(t); }
+}
+// Texto original del botón de pago en línea (para devolverlo igual después de un error o al cerrar)
+const BTN_PAGO_HTML = () => window.__btnPagoHtml || (window.__btnPagoHtml = document.getElementById('coBtnPay').innerHTML);
+
 async function pagarWompi(){
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'initiate_checkout' });
-  const n=document.getElementById('coN').value.trim();
-  const e=document.getElementById('coE').value.trim();
-  const c=document.getElementById('coC').value.trim();
-  const d=document.getElementById('coD').value.trim();
-  const ciudad=document.getElementById('coCd').value.trim();
-  const depto=document.getElementById('coDp').value.trim();
-  if(!n||!e||!c){alert('Completa nombre, correo y celular para continuar.');return;}
+  if(enviandoPedido) return;
+  const datos=datosPedido(); if(!datos) return;
+  const {n,e,c,d,ciudad,depto}=datos;
 
   const WOMPI_PUBLIC_KEY = 'pub_prod_FuyHbAnx1CTkEcBV9QVUd3MTGPiDKxVI';
   const WORKER_URL       = 'https://wompi-firma.paulaplf555.workers.dev/';
-  const N8N_URL          = 'https://proyectosconpaulagpc.app.n8n.cloud/webhook/wompifirmaparaorganosdepeluchepedidos';
   const totalCentavos    = sum(false) * 100;
   const currency         = 'COP';
   const referencia       = 'OP-' + Date.now();
@@ -2979,41 +3220,39 @@ async function pagarWompi(){
 
   // Mostrar loading
   const btn = document.getElementById('coBtnPay');
-  const txtOriginal = btn.innerHTML;
+  BTN_PAGO_HTML();
   btn.innerHTML = '⏳ Procesando...';
   btn.disabled = true;
+  enviandoPedido = true;
 
   try {
-    // 1. Enviar pedido completo a n8n
+    // 1. Registrar el pedido en n8n ANTES de ir a Wompi (antes se mandaba sin esperar y podía perderse)
     const productos = cart.map(it => `${it.n} x${it.qty}`).join(', ');
-    fetch(N8N_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({
-        referencia,
-        nombre: n,
-        correo: e,
-        celular: c,
-        direccion: d,
-        ciudad,
-        departamento: depto,
-        productos,
-        total: sum(false),
-        total_fmt: fmt(sum(false)),
-        tipo: 'Pago anticipado',
-        estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO')
-      })
-    }).catch(()=>{}); // No bloqueamos si n8n falla
+    await enviarPedidoN8n({
+      referencia,
+      nombre: n,
+      correo: e,
+      celular: c,
+      direccion: d,
+      ciudad,
+      departamento: depto,
+      productos,
+      total: sum(false),
+      total_fmt: fmt(sum(false)),
+      tipo: 'Pago anticipado',
+      estado: 'Pendiente',
+      fecha: new Date().toLocaleString('es-CO'),
+      ...metaIds()
+    }, 12000);
 
-    // 2. Pedir firma al Worker de Cloudflare
+    // 2. Pedir firma al Worker de Cloudflare (si falla, avisar en vez de abrir Wompi con una firma mala)
     const res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ referencia, monto: totalCentavos, moneda: currency })
     });
-    const { firma } = await res.json();
+    const { firma } = res.ok ? await res.json() : {};
+    if(!firma || typeof firma!=='string') throw new Error('sin firma');
 
     // 3. Abrir Wompi
     const params = new URLSearchParams({
@@ -3032,9 +3271,10 @@ async function pagarWompi(){
     window.location.href = 'https://checkout.wompi.co/p/?' + params.toString();
 
   } catch(err) {
-    btn.innerHTML = txtOriginal;
+    enviandoPedido = false;
+    btn.innerHTML = BTN_PAGO_HTML();
     btn.disabled = false;
-    alert('Error al procesar el pago. Intenta de nuevo.');
+    alert('No pudimos abrir el pago. Revisa tu conexión e intenta de nuevo; si sigue fallando, escríbenos por WhatsApp.');
   }
 }
 function toggleContraBtn(checked){
@@ -3043,23 +3283,16 @@ function toggleContraBtn(checked){
   btn.style.opacity = checked ? '1' : '0.5';
   btn.style.cursor = checked ? 'pointer' : 'not-allowed';
   if(checked){
-    setTimeout(()=>{
-      const box = document.querySelector('.co-box');
-      if(box) box.scrollTop = box.scrollHeight;
-    }, 100);
+    // Solo lo justo para que se vea el botón, sin saltar hasta el fondo
+    setTimeout(()=>{ btn.scrollIntoView({block:'nearest',behavior:'smooth'}); }, 100);
   }
 }
 
 async function pedirContraentrega(){
-  const n=document.getElementById('coN').value.trim();
-  const e=document.getElementById('coE').value.trim();
-  const c=document.getElementById('coC').value.trim();
-  const d=document.getElementById('coD').value.trim();
-  const ciudad=document.getElementById('coCd').value.trim();
-  const depto=document.getElementById('coDp').value.trim();
-  if(!n||!e||!c){alert('Completa nombre, correo y celular para continuar.');return;}
+  if(enviandoPedido) return;
+  const datos=datosPedido(); if(!datos) return;
+  const {n,e,c,d,ciudad,depto}=datos;
 
-  const N8N_CE_URL = 'https://proyectosconpaulagpc.app.n8n.cloud/webhook/wompifirmaparaorganosdepeluchepedidos';
   const productos = cart.map(it => `${it.n} x${it.qty}`).join(', ');
   const referencia = 'OP-' + Date.now();
   const totalContra = sum(true);
@@ -3067,36 +3300,40 @@ async function pedirContraentrega(){
   const btn = document.getElementById('coBtnContra');
   btn.innerHTML = '⏳ Enviando pedido...';
   btn.disabled = true;
+  enviandoPedido = true;
 
   try {
-    await fetch(N8N_CE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        referencia,
-        nombre: n,
-        correo: e,
-        celular: c,
-        direccion: d,
-        ciudad,
-        departamento: depto,
-        productos,
-        total: totalContra,
-        total_fmt: fmt(totalContra),
-        tipo: 'Contraentrega',
-        estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO')
-      })
-    });
+    // Antes mostraba «¡Pedido recibido!» aunque n8n respondiera con error; ahora revisa la respuesta.
+    await enviarPedidoN8n({
+      referencia,
+      nombre: n,
+      correo: e,
+      celular: c,
+      direccion: d,
+      ciudad,
+      departamento: depto,
+      productos,
+      total: totalContra,
+      total_fmt: fmt(totalContra),
+      tipo: 'Contraentrega',
+      estado: 'Pendiente',
+      fecha: new Date().toLocaleString('es-CO'),
+      ...metaIds()
+    }, 20000);
 
-    // Mostrar pantalla de confirmación
+    // Pedido hecho: vaciar el carrito y el formulario (antes quedaba lleno y se podía repetir el pedido)
+    enviandoPedido = false;
+    cart = []; renderCart();
+    ['coN','coC','coE','coD','coCd','coDp'].forEach(id=>{ const i=document.getElementById(id); if(i) i.value=''; });
+    btn.innerHTML = 'Confirmar pedido contraentrega';
     closeCo();
     mostrarConfirmacionContra(n);
 
   } catch(err) {
-    btn.innerHTML = '📦 Confirmar pedido contraentrega';
+    enviandoPedido = false;
+    btn.innerHTML = 'Confirmar pedido contraentrega';
     btn.disabled = false;
-    alert('Error al enviar el pedido. Intenta de nuevo.');
+    alert('No pudimos enviar tu pedido. Revisa tu conexión e intenta de nuevo; si sigue fallando, escríbenos por WhatsApp.');
   }
 }
 
@@ -3188,9 +3425,76 @@ function hideDep(){
 }
 
 // Resetear botón de pago si venimos de Wompi
+// ── Carrito guardado en el celular de la clienta (Paula, 2026-12-08) ──
+// Si recarga la página o vuelve atrás desde Wompi sin pagar, no pierde lo que había elegido. Se guarda 7 días.
+// Solo se guarda qué producto, qué talla/color y cuántos; el precio sale siempre del catálogo de hoy.
+// (var y no const: renderCart puede llamarse antes de llegar aquí; hasta recuperar el carrito no se guarda nada)
+var CARRITO_KEY='sp_carrito', carritoListo=false;
+function guardarCarrito(){
+  if(!carritoListo) return;
+  try{
+    if(!cart.length){ localStorage.removeItem(CARRITO_KEY); return; }
+    localStorage.setItem(CARRITO_KEY, JSON.stringify({t:Date.now(), items:cart.map(i=>({id:i.id, v:i.varSeleccionada||null, q:i.qty}))}));
+  }catch(e){}
+}
+function recuperarCarrito(){
+  try{
+    const g=JSON.parse(localStorage.getItem(CARRITO_KEY)||'null');
+    if(!g||!Array.isArray(g.items)||Date.now()-g.t>7*864e5){ localStorage.removeItem(CARRITO_KEY); return; }
+    const items=[];
+    g.items.forEach(({id,v,q})=>{
+      const p=porId(id)||(typeof MAYA!=='undefined'&&MAYA.find(x=>x.id===id)); if(!p||!(q>0)) return;
+      if(v && !(p.variantes||[]).includes(v)) return;   // talla/color que ya no existe
+      const it=v?{...p,varSeleccionada:v,n:p.n+' · '+v}:{...p};
+      items.push({...it,key:cartKey(it),qty:Math.min(q,20)});
+    });
+    if(items.length){ cart=items; carritoListo=true; renderCart(); }
+  }catch(e){}
+  finally{ carritoListo=true; }   // aunque no haya nada guardado, desde aquí se empieza a guardar
+}
+
+// ── Al volver de Wompi: mensaje según cómo quedó el pago (Paula, 2026-12-08) ──
+// Wompi regresa a la tienda con ?id=<transacción>. Se consulta su estado en Wompi (público, sin llaves).
+function mostrarRegresoWompi(tipo, ref){
+  const T={
+    ok:{ico:'🎉',tit:'¡Gracias! Tu pago fue aprobado',txt:'Recibimos tu pedido'+(ref?' <b>'+ref+'</b>':'')+'. Despachamos en 1 a 2 días hábiles y te escribimos por WhatsApp con la guía de envío.',btn:'Seguir viendo la tienda'},
+    proceso:{ico:'⏳',tit:'Tu pago está en proceso',txt:'Wompi todavía está confirmando tu pago'+(ref?' (pedido <b>'+ref+'</b>)':'')+'. Apenas quede aprobado te escribimos por WhatsApp.',btn:'Entendido'},
+    no:{ico:'😕',tit:'Tu pago no se completó',txt:'No se hizo ningún cobro. Tus productos siguen en el carrito para que lo intentes de nuevo; si necesitas ayuda, escríbenos por WhatsApp.',btn:'Volver al carrito'},
+    duda:{ico:'🧾',tit:'Volviste de Wompi',txt:'Si tu pago fue aprobado, Wompi te envió el comprobante al correo y te escribimos por WhatsApp. Si tienes dudas, escríbenos.',btn:'Entendido'}
+  }[tipo];
+  const ov=document.createElement('div'); ov.id='wompi-regreso';
+  ov.style.cssText='position:fixed;inset:0;background:color-mix(in srgb,var(--navy) 85%,transparent);z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;';
+  ov.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="wrTit" style="background:var(--white);border-radius:20px;padding:32px 26px;max-width:420px;width:100%;text-align:center;box-shadow:var(--sh-lg);font-family:var(--font);">
+      <div style="font-size:52px;margin-bottom:10px;">${T.ico}</div>
+      <h2 id="wrTit" style="font-size:22px;font-weight:900;color:var(--navy);margin:0 0 10px;letter-spacing:-0.5px;">${T.tit}</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 20px;">${T.txt}</p>
+      <button type="button" id="wrBtn" style="background:var(--navy);color:var(--white);border:none;border-radius:var(--r-pill);padding:13px 32px;font-family:var(--font);font-size:14px;font-weight:800;cursor:pointer;width:100%;">${T.btn}</button>
+    </div>`;
+  document.body.appendChild(ov);
+  document.getElementById('wrBtn').onclick=()=>{ ov.remove(); if(tipo==='no'&&cart.length) openPanel(); };
+}
+async function revisarRegresoWompi(){
+  const q=new URLSearchParams(location.search), id=q.get('id');
+  if(!id || !/^[\w-]{6,}$/.test(id)) return;
+  // quitar ?id= de la dirección para que al recargar no vuelva a salir el mensaje
+  q.delete('id'); q.delete('env');
+  history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+  let tx=null;
+  try{ const r=await fetch('https://production.wompi.co/v1/transactions/'+encodeURIComponent(id)); if(r.ok) tx=(await r.json()).data; }catch(e){}
+  const st=tx&&tx.status, ref=tx&&tx.reference;
+  if(st==='APPROVED'){ cart=[]; renderCart(); mostrarRegresoWompi('ok',ref); }
+  else if(st==='PENDING') mostrarRegresoWompi('proceso',ref);
+  else if(st==='DECLINED'||st==='VOIDED'||st==='ERROR') mostrarRegresoWompi('no',ref);
+  else mostrarRegresoWompi('duda',ref);
+}
+recuperarCarrito();
+revisarRegresoWompi();
+
 window.addEventListener('pageshow', function(){
+  // Al volver de Wompi con «atrás», el botón queda listo otra vez
+  enviandoPedido = false;
   const btn = document.getElementById('coBtnPay');
-  if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
+  if(btn){ btn.innerHTML=BTN_PAGO_HTML(); btn.disabled=false; }
 });
 
 // Reveal on scroll
@@ -3301,11 +3605,13 @@ const RESENAS_REALES = [
   { foto:'r12-corazon-cama', text:'Cuando literalmente te entregan el corazón', name:'Stephania', role:'Corazón · Instagram' },
   { foto:'w04-corazon-cerebro', text:'Están muy hermosos, me encantaron mucho❤️❤️. Muchas gracias!!', role:'Corazón + Cerebro · WhatsApp' },
   { foto:'r08-corazon-ojo', text:'Hola pasaba a agradecer la verdad a mí esposa les encantó son la representación de mí amor por ella mí ojos verdes que son solo para verla a ella y mí corazón que solo la puede amar a ella gracias milll', role:'Corazón + Globo ocular · WhatsApp' },
+  { foto:'r13-rinon', text:'Hola buenos días. Mil gracias ya me llego mi riñon, esta hermoso 😍', role:'Riñón · WhatsApp' },
   { foto:'w11-corazon', text:'Hola, ya llegó! Muchas gracias 😊', role:'Corazón · WhatsApp' },
   { foto:'r06-neurona-cerebro', text:'Ya llegaron. Mil gracias. Hermosos 😍😍😍', name:'Dra. Sandra', role:'Neurona + Cerebro · WhatsApp' },
   { foto:'w05-cerebro', text:'Ya llegó mil mil gracias', role:'Cerebro · WhatsApp' },
   { foto:'r10-corazon-nota', text:'Señorita muchas gracias!! Ya le llegó el detalle a ella, y cabe resaltar que la nota quedó muy bonita y muy bien escrita. Muchos éxitos. 🙏🫡🤝🏽', role:'Corazón con nota · WhatsApp' },
   { foto:'w02-corazon-bolsa', text:'Ya me llegó está precioso me gustó, un buen producto', role:'Corazón · WhatsApp' },
+  { foto:'r14-cerebro-instagram', text:'La riqueza y fortuna son las personas que te rodean y el afecto genuino que te demuestran ❤️ Empezó el precumple con este detalle tan encantador acompañado de palabras hermosas y un abrazo reconfortante.', role:'Cerebro · Instagram' },
   { foto:'r02-cerebro', text:'Llego! Llego!!! Muchas gracias, hermoso mi cerebro 🧠', role:'Cerebro · WhatsApp' },
   { foto:'w07-cerebro-neurona', text:'Muchas graciass, hermoso', role:'Corazón + Cerebro + Neurona · WhatsApp' },
   { foto:'r09-corazon-escritorio', text:'Mimorrrr llego mi nuevo corazón', name:'Esmeralda', role:'Corazón · WhatsApp' },
@@ -3314,6 +3620,7 @@ const RESENAS_REALES = [
   { foto:'r03-corazon', text:'Buenos días, ya me llego, esta muy bonito, muchas gracias 🥰', role:'Corazón · WhatsApp' },
   { text:'Hola, ya me llego el pedido, muchísimas gracias 🙏🏻, esta genial 😁', role:'Pedido · WhatsApp' },
   { foto:'r07-dos-corazones', text:'Divinos', role:'2 Corazones · WhatsApp' },
+  { foto:'r15-corazon-bolsa', text:'Buenos dias. Llego, muchas gracias! 🫀', role:'Corazón · WhatsApp' },
   { foto:'w09-bolsa', text:'Ya llegó Adri, está precioso!!!!!!', role:'Regalo · WhatsApp' },
   { foto:'r01-bolsa', text:'Muchas gracias estoy muy feliz. A mi amiga le encantará muchísimo. Ella estudia enfermería', role:'Regalo · WhatsApp' },
   { text:'Tranquila, muchas gracias. El peluche está increíble 😍', role:'Peluche · WhatsApp' },
@@ -3768,6 +4075,25 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
   sec.querySelectorAll('.col-card').forEach(function(c){ var n=c.querySelector('.col-name'), b=c.querySelector('.col-body');
     if(n && b){ var t=document.createElement('div'); t.className='col-titulo'; t.textContent=n.textContent; b.insertBefore(t,b.firstChild); } });
 })();
+// Colección Maya: tallas según el cuello (de TALLAS_PANOLETA en index.html), guía «¿Qué talla es mi perrito?» y botón de agregar
+(function(){
+  var caja=document.getElementById('m1Tallas'), tabla=document.getElementById('m1Tabla'); if(!caja || typeof TALLAS_PANOLETA==='undefined') return;
+  var talla=null;
+  TALLAS_PANOLETA.forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.t=t[0];
+    b.innerHTML='<b>'+t[0]+'</b><small>'+t[1]+'</small>';
+    b.addEventListener('click',function(){ talla=t[0]; document.getElementById('m1Talla').classList.remove('falta');
+      caja.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); });
+    caja.appendChild(b);
+    var tr=document.createElement('tr'); tr.innerHTML='<td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td>'; tabla.appendChild(tr);
+  });
+  var gb=document.getElementById('m1GuiaBtn'), g=document.getElementById('m1Guia');
+  gb.addEventListener('click',function(){ var abrir=g.hidden; g.hidden=!abrir; gb.setAttribute('aria-expanded',abrir); });
+  document.getElementById('m1Add').addEventListener('click',function(){
+    if(!talla){ var c=document.getElementById('m1Talla'); c.classList.add('falta'); c.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige la talla de tu perrito'); return; }
+    addMaya(+this.dataset.i, talla);
+  });
+})();
 // Colección Maya: elegir la tela cambia la foto y lo que se agrega al carrito
 document.querySelectorAll('.m1-elige button').forEach(function(b){
   b.addEventListener('click',function(){
@@ -3802,13 +4128,21 @@ function cerrarColeccion(){ delete document.body.dataset.abierta;
   refrescarScroll(); setTimeout(function(){ irA(document.getElementById('colecciones')); },80); }
 document.getElementById('colCerrar').addEventListener('click',cerrarColeccion);
 document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#c-"]'); if(!a) return; e.preventDefault(); abrirColeccion(a.getAttribute('href').slice(3)); });
+// Enlaces que llegan con una colección (?cat=pijamas, #c-organos): la abre al entrar.
+// organosdepeluche.sustanciap.com y pijamas.sustanciap.com redirigen aquí (sitio/vercel.json). Paula, 2026-12-08.
+(function(){ var c=new URLSearchParams(location.search).get('cat')||(location.hash.indexOf('#c-')===0?location.hash.slice(3):'');
+  if(!NOMBRE_COL[c]) return;
+  // Espera a que la página termine de cargar (las animaciones recalculan y la devolvían arriba)
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  var ir=function(){ setTimeout(function(){ abrirColeccion(c); },300); };
+  if(document.readyState==='complete') ir(); else window.addEventListener('load',ir,{once:true}); })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
-<script src="prueba/merch-cine.js?v=1796704775"></script>
+<script src="prueba/merch-cine.js?v=1796761627"></script>
 <script src="prueba/tiempos-coordinadora.js?v=1796551028"></script>
 <script src="prueba/cobertura.js?v=1796701375"></script>
-<script src="prueba/galeria.js?v=1796701375"></script>
+<script src="prueba/galeria.js?v=1796761627"></script>
 </body>
 </html>
