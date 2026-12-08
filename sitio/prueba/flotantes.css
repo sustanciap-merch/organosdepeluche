@@ -14,8 +14,13 @@
   /* C · Solo dos, un poco más grandes, a la altura de la cara */
   .cine-on .fm-c .fl{display:none;}
   .cine-on .fm-c .f1,.cine-on .fm-c .f4{display:block;bottom:auto;}
-  .cine-on .fm-c .f1{left:auto;right:3%;top:32%;width:23vw;}
-  .cine-on .fm-c .f4{right:auto;left:3%;top:36%;width:22vw;}
+  /* Elegida por Paula (2026-12-07). Misma posición de la foto que eligió; tamaño con tope para pantallas anchas */
+  /* --fw = ancho de la foto (en celular casi siempre la pantalla). Los peluches se apoyan justo ENCIMA de lo que
+     sostiene la chica: el ojo sobre su corazón (a ~80 % de la altura de la foto desde abajo) y el corazón sobre su cerebro (~72 %),
+     así no se montan en ningún tamaño de celular (incluido Safari con su barra, que deja la pantalla más bajita). */
+  .cine-on .fm-c{--fw:min(100vw,calc((100svh - var(--hh) - var(--tb,0px) - 150px) / 1.25));}
+  .cine-on .fm-c .f1{left:auto;right:3%;top:auto;bottom:calc(var(--fw) * .74 + 6px);width:clamp(66px,min(23vw,12svh),108px);}
+  .cine-on .fm-c .f4{right:auto;left:3%;top:auto;bottom:calc(var(--fw) * 1.04 + 22px);width:clamp(60px,min(21vw,11svh),100px);}
 
   /* E · Como en computador: la foto en su tarjeta azul y los peluches alrededor, completos */
   .cine-on .fm-e .fl{display:none;}
