@@ -3323,7 +3323,7 @@ const RESENAS_REALES = [
 
 function mkCard(t) {
   return `<div class="tcard ${t.accent}${t.real?' tcard-real':''}">
-    ${t.real ? `<div class="tcard-real-tag">✓ Mensaje real de cliente</div>` : `<div class="tcard-stars">${t.stars}</div>`}
+    ${t.real ? `<div class="tcard-real-tag">💬 Mensaje de ${/Instagram/.test(t.role)?'Instagram':'WhatsApp'}</div>` : `<div class="tcard-stars">${t.stars}</div>`}
     <p class="tcard-quote">${t.text}</p>
     <div class="tcard-author">
       ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" loading="lazy">` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
