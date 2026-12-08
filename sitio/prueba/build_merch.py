@@ -169,10 +169,10 @@ rep('</head>','<link rel="stylesheet" href="prueba/cobertura.css?v='+ver('prueba
 # En pijamas el «+» abre la ficha para elegir la talla (no se puede agregar sin talla).
 sub(r"function pijCard\(p,grande\)\{.*?\n\}\n",r"""function pijCard(p,grande){
   const combo=p.tipo==='combo';
-  const ahorro=p.o?Math.round((1-p.p/p.o)*100):0;
+  const ahorro=p.o?p.o-p.p:0; // en la tarjeta el sello dice cuánto se ahorra en pesos (Paula, 2026-12-08)
   return `<div class="pcard" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter')openProduct(${p.id})">
     <div class="pcard-vis"${p.fit?' style="background:var(--white)"':''}>
-      ${combo?`<span class="sello" aria-label="Oferta: ${ahorro}% menos"><b>-${ahorro}%</b><span>OFERTA</span></span>`:''}
+      ${combo?`<span class="sello sello-pesos" aria-label="Ahorras ${fmt(ahorro)}"><span>AHORRA</span><b>${fmt(ahorro)}</b></span>`:''}
       <img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos};${fitCss(p)}" loading="lazy">
       ${masVend(p)}
       <button class="padd" type="button" aria-label="Elegir talla de ${p.n}" onclick="openProduct(${p.id});event.stopPropagation()">+ Carrito</button>

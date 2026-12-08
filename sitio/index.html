@@ -498,6 +498,9 @@ h1 .c-navy{color:var(--navy);}
 .sello{position:absolute;top:10px;left:10px;z-index:2;width:62px;height:62px;border-radius:50%;background:var(--oferta);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;transform:rotate(-10deg);box-shadow:var(--sh-lg);}
 .sello b{font-size:19px;letter-spacing:-0.5px;}
 .sello span{font-size:8.5px;letter-spacing:.08em;margin-top:2px;}
+.sello-pesos{width:76px;height:76px;}
+.sello-pesos b{font-size:15px;letter-spacing:-0.3px;}
+.sello-pesos span{margin:0 0 3px;}
 
 /* ── Pestaña Pijamas: primero las completas, luego las prendas sueltas ── */
 #pijBlock{max-width:1200px;}
@@ -2373,10 +2376,10 @@ function renderGrid(lista){
 // Tarjetas de pijama: grandes para las completas, pequeñas para las prendas sueltas
 function pijCard(p,grande){
   const combo=p.tipo==='combo';
-  const ahorro=p.o?Math.round((1-p.p/p.o)*100):0;
+  const ahorro=p.o?p.o-p.p:0; // en la tarjeta el sello dice cuánto se ahorra en pesos (Paula, 2026-12-08)
   return `<div class="pcard" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter')openProduct(${p.id})">
     <div class="pcard-vis"${p.fit?' style="background:var(--white)"':''}>
-      ${combo?`<span class="sello" aria-label="Oferta: ${ahorro}% menos"><b>-${ahorro}%</b><span>OFERTA</span></span>`:''}
+      ${combo?`<span class="sello sello-pesos" aria-label="Ahorras ${fmt(ahorro)}"><span>AHORRA</span><b>${fmt(ahorro)}</b></span>`:''}
       <img src="${p.foto}" alt="${p.n}" style="object-position:${p.pos};${fitCss(p)}" loading="lazy">
       ${masVend(p)}
     </div>
