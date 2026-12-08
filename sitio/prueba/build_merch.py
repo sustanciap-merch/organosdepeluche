@@ -92,7 +92,7 @@ colecciones='''<!-- COLECCIONES -->
     <p>Todo se compra en un solo carrito y se paga una sola vez.</p>
   </div>
   <div class="col-grid">
-'''+tarjeta_activa('organos','Órganos de peluche','prueba/img/chica-color.avif','Mujer abrazando un corazón y un cerebro de peluche','10 modelos anatómicos con relleno hipoalergénico. 2 por $125.000 y envío gratis.','Ver órganos')+tarjeta_activa('pijamas','Pijamas de dormir','prueba/img/pij-estudiando-blanco.avif','Pareja con la pijama Neuro estudiando','Suéter bordado 100% algodón y pantalón elástico que no destiñe. Tallas S a XL.','Ver pijamas')+f'''    <a class="col-card col-maya" href="#c-maya" aria-label="Mascotas, disponible">
+'''+tarjeta_activa('organos','Órganos de peluche','prueba/img/chica-color.avif','Mujer abrazando un corazón y un cerebro de peluche','10 modelos anatómicos con relleno hipoalergénico. Lleva 2 y el envío es gratis.','Ver órganos')+tarjeta_activa('pijamas','Pijamas de dormir','prueba/img/pij-estudiando-blanco.avif','Pareja con la pijama Neuro estudiando','Suéter bordado 100% algodón y pantalón elástico que no destiñe. Tallas S a XL.','Ver pijamas')+f'''    <a class="col-card col-maya" href="#c-maya" aria-label="Mascotas, disponible">
       <div class="col-vis"><span class="col-pill"><i></i>Disponible</span><span class="col-100">100 %<small>para los perritos</small></span><img src="fotos/maya/neuro-blanca.avif" alt="Perrita sonriendo con la pañoleta Neuro blanca" loading="lazy"><span class="col-name">Mascotas</span></div>
       <div class="col-body"><p class="col-desc">Pañoletas para perritos a $25.000. Adentro está la Colección Maya: el 100 % de las ganancias va a esterilizar y alimentar perritos.</p><span class="col-cta">Ver colección →</span></div>
     </a>
