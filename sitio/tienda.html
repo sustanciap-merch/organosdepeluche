@@ -574,6 +574,17 @@ h1 .c-navy{color:var(--navy);}
 .pp-btn.add{background:var(--blue-acc);} .pp-btn.add:hover{background:var(--blue-acc-d);}
 .pp-btn.buy{background:var(--green);width:100%;} .pp-btn.buy:hover{background:var(--green-d);}
 .pp-conf{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);}
+.pp-comp{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pp-comp-op{position:relative;border:1.5px solid var(--border);border-radius:var(--r);padding:12px;background:var(--white);}
+.pp-comp-op.on{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 6%,var(--white));}
+.pp-comp-op h5{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pp-comp-v{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;}
+.pp-comp-s{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.35;}
+.pp-comp-s b{color:var(--green-d);}
+.pp-comp-tag{position:absolute;top:-10px;right:10px;background:var(--oferta);color:var(--navy);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:var(--r-pill);letter-spacing:.04em;white-space:nowrap;}
+.pp-comp-btn{grid-column:1/-1;border:none;border-radius:var(--r-pill);background:var(--green);color:var(--white);font:900 15px var(--font);padding:13px;cursor:pointer;}
+.pp-comp-btn:hover{background:var(--green-d);}
+.pp-comp-nota{grid-column:1/-1;margin:0;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;}
 .pp-conf div{display:flex;gap:8px;align-items:center;background:var(--off);border-radius:var(--r-sm);padding:9px 10px;}
 .pp-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
 .pp-secs.dos{grid-template-columns:repeat(2,1fr);}
@@ -2641,7 +2652,7 @@ function openProduct(id,sinHistorial){
         ${combo?`<div class="pp-incl">
           <div><img src="${p.top.foto}" alt="" style="object-position:55% 60%"><span><b>${p.top.n}</b>${fmt(p.top.p)} por separado</span></div>
           <div><img src="${p.pants.foto}" alt="" style="object-position:50% 55%"><span><b>${p.pants.n}</b>${fmt(p.pants.p)} por separado</span></div></div>`:''}
-        ${!pij?`<div class="pp-conf" style="grid-template-columns:1fr"><div>🎁 Lleva 2 órganos por $125.000 y el envío es gratis</div></div>`:''}
+        ${ppPromo(p)}
         ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
           <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false" onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div></div>`).join('')}
         <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
@@ -2678,6 +2689,23 @@ function ppSel(k,o,btn){
   const g=document.getElementById('ppVar'+k); g.classList.remove('falta');
   g.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
 }
+// Promo bien visible en la página del producto (opción B, Paula 2026-12-08):
+// peluche = «1 peluche» contra «2 peluches»; suéter o pantalón suelto = «solo esta prenda» contra «pijama completa».
+function ppPromo(p){
+  const caja=(t1,v1,s1,tag,t2,v2,s2,btn,acc,nota)=>`<div class="pp-comp">
+    <div class="pp-comp-op"><h5>${t1}</h5><div class="pp-comp-v">${v1}</div><div class="pp-comp-s">${s1}</div></div>
+    <div class="pp-comp-op on"><span class="pp-comp-tag">${tag}</span><h5>${t2}</h5><div class="pp-comp-v">${v2}</div><div class="pp-comp-s">${s2}</div></div>
+    <button class="pp-comp-btn" type="button" onclick="${acc}">${btn}</button>${nota?`<p class="pp-comp-nota">${nota}</p>`:''}</div>`;
+  if(esPan(p)) return '';
+  if(!esPij(p)) return caja('1 peluche',fmt(p.p+ENVIO),`${fmt(p.p)} + ${fmt(ENVIO)} de envío`,'PROMO','2 peluches',fmt(PROMO_PAIR_PRICE),
+    `${PROMO_PAIR_PRICE>=ENVIO_GRATIS_DESDE?'<b>Envío gratis</b> · ':''}te sale a ${fmt(PROMO_PAIR_PRICE/2)} cada uno`,`Quiero 2 por ${fmt(PROMO_PAIR_PRICE)}`,'ppDos()',
+    '¿Dos distintos? Agrega este y elige otro: la promo se aplica sola en el carrito.');
+  if(p.tipo==='combo') return '';
+  const combo=COMBOS.find(c=>c.modelo===p.modelo), otra=p.tipo==='top'?'pantalón':'suéter';
+  return caja('Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),`+ envío ${fmt(ENVIO)}`,'AHORRAS '+fmt(combo.o-combo.p),'Pijama completa',fmt(combo.p),
+    `El ${otra} te sale a <b>${fmt(combo.p-p.p)}</b>`,'Quiero la pijama completa',`openProduct(${combo.id})`,'');
+}
+function ppDos(){ pp.q=2; document.getElementById('ppQty').textContent=2; ppAgregar(false); }
 function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; }
 function ppAgregar(comprar){
   const {p,vars,sel,q}=pp;
