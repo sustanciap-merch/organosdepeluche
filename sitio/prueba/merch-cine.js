@@ -124,8 +124,12 @@
           // 1 · Paralaje suave: nada se fija ni se amplía. El texto sube y se desvanece,
           // la foto baja un poco más lento y cada peluche sube a su propia velocidad.
           const tp = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{ trigger:'.ch', start:()=>'top '+hh()+'px', end:'bottom top', scrub:true, invalidateOnRefresh:true } });
-          tp.to('.ch-copy > :not(.hero-metrics)',{y:()=>-H()*.18,autoAlpha:0},0)  // solo el texto y los botones; la sombra de fondo (celular) se queda quieta
-            .to('.ch-copy .hero-metrics',{y:()=>-H()*.18},0)  // la tarjeta de cifras sube pero NO se vuelve transparente (Paula, 2026-12-05)
+          // fromTo con el punto de partida fijo (visible y en su sitio): si la clienta empieza a bajar antes de que termine
+          // la entrada del inicio, al volver arriba el texto y los botones reaparecen (antes se quedaban invisibles). Paula, 2026-12-07.
+          // En celular la descripción y las cifras van escondidas en este efecto, así que no se tocan.
+          const textos = pc ? '.ch-copy > :not(.hero-metrics)' : '.ch-copy > :not(.hero-metrics):not(p)';
+          tp.fromTo(textos,{y:0,autoAlpha:1},{y:()=>-H()*.18,autoAlpha:0,immediateRender:false},0)  // solo el texto y los botones; la sombra de fondo (celular) se queda quieta
+            .fromTo('.ch-copy .hero-metrics',{y:0},{y:()=>-H()*.18,immediateRender:false},0)  // la tarjeta de cifras sube pero NO se vuelve transparente (Paula, 2026-12-05)
             .to('.ch-frame',{y:()=>H()*.14},0);
           const vel={'.f1':[-.55,25],'.f2':[-.35,-20],'.f3':[-.7,30],'.f4':[-.9,-25],'.f5':[-1.05,35],'.f6':[-.45,-30]};
           Object.entries(vel).forEach(([s,[v,r]])=>tp.to(s,{y:()=>v*H(),rotation:r},0));
