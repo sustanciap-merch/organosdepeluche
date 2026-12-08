@@ -58,10 +58,9 @@
   if(op === 'b'){
     // Fecha estimada = despacho 1–2 días hábiles (Paula) + días de transporte de Coordinadora desde Barranquilla
     // (prueba/tiempos-coordinadora.js). Sin sábados, domingos ni festivos de Colombia.
-    const inp = document.getElementById('cob2Ciudad'), lista = document.getElementById('cob2Lista');
+    const inp = document.getElementById('cob2Ciudad'), sug = document.getElementById('cob2Sug');
     const MUN = (typeof MUNICIPIOS_DEP !== 'undefined') ? MUNICIPIOS_DEP : {};
     const TC = (typeof TIEMPOS_COORD !== 'undefined') ? TIEMPOS_COORD : {};
-    lista.innerHTML = Object.keys(MUN).sort((a,b)=>a.localeCompare(b,'es')).map(m=>`<option value="${m}">`).join('');
     const FESTIVOS = ['2026-01-01','2026-01-12','2026-03-23','2026-04-02','2026-04-03','2026-05-01','2026-05-18','2026-06-08','2026-06-15','2026-06-29','2026-07-20','2026-08-07','2026-08-17','2026-10-12','2026-11-02','2026-11-16','2026-12-08','2026-12-25',
       '2027-01-01','2027-01-11','2027-03-22','2027-03-25','2027-03-26','2027-05-01','2027-05-10','2027-05-31','2027-06-07','2027-07-05','2027-07-20','2027-08-07','2027-08-16','2027-10-18','2027-11-01','2027-11-15','2027-12-08','2027-12-25'];
     const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -80,15 +79,21 @@
       if(porMuni[muni] && porMuni[muni].length===1) return porMuni[muni][0];
       // nombres escritos distinto en Coordinadora («Carmen de Viboral» = «EL CARMEN DE VIBORAL», «Ansermanuevo» = «ANSERMA NUEVO»…)
       const pega = x => x.replace(/^(EL|LA|LOS|LAS) /,'').replace(/ /g,''), yo = pega(muni);
-      const parecido = Object.keys(TC).filter(k=>k.split('|')[1]===dep).find(k=>{ const o=pega(k.split('|')[0]); return o===yo || (yo.length>4 && (o.indexOf(yo)===0 || yo.indexOf(o)===0)); });
+      // letras distintas (Leiva/Leyva): hasta 2 letras de diferencia en nombres largos
+      const dif = (a,b)=>{ if(Math.abs(a.length-b.length)>2) return 9; let p=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; };
+      const enDep = Object.keys(TC).filter(k=>k.split('|')[1]===dep);
+      const parecido = enDep.find(k=>{ const o=pega(k.split('|')[0]); return o===yo || (yo.length>4 && (o.indexOf(yo)===0 || yo.indexOf(o)===0)); })
+                    || (yo.length>6 && enDep.find(k=>dif(pega(k.split('|')[0]), yo) <= 2));
       if(parecido) return TC[parecido];
       return porDep[dep] || null;   // si no aparece, el tiempo más largo de su departamento (para no prometer de menos)
     };
     // Lugares que tiene Coordinadora y no están en la lista de municipios de la tienda (Leticia, San Andrés isla, corregimientos…)
     const titulo = x => x.toLowerCase().replace(/(^|[ (-])([a-zñ])/g,(m,p,c)=>p+c.toUpperCase()).replace(/ (Y|De|Del|La|Las|Los|El) /g,(m,w)=>' '+w.toLowerCase()+' ');
     const deMun = {}; Object.keys(MUN).forEach(c=>{ const dep=norm(MUN[c]); deMun[(dep==='BOGOTA D C'?'BOGOTA|CUNDINAMARCA':norm(c.replace(/\s*\(.*\)$/,'').replace(/D\.C\./,''))+'|'+dep)] = 1; });
-    const EXTRA = {}; Object.keys(TC).forEach(k=>{ if(deMun[k]) return; const [m,dp]=k.split('|'); EXTRA[titulo(m)+' ('+titulo(dp)+')'] = k; });
-    lista.innerHTML = Object.keys(MUN).concat(Object.keys(EXTRA)).sort((a,b)=>a.localeCompare(b,'es')).map(m=>`<option value="${m}">`).join('');
+    // departamentos con sus tildes (tomados de la lista de la tienda) y unos pocos nombres que se ven mucho
+    const depBonito = { 'SAN ANDRES Y PROVIDENCIA':'San Andrés y Providencia' }; Object.values(MUN).forEach(d=>{ depBonito[norm(d)] = depBonito[norm(d)] || d; });
+    const muniBonito = { 'SAN ANDRES ISLA':'San Andrés (isla)', 'PUERTO BOGOTA':'Puerto Bogotá' };
+    const EXTRA = {}; Object.keys(TC).forEach(k=>{ if(deMun[k]) return; const [m,dp]=k.split('|'); EXTRA[(muniBonito[m]||titulo(m))+' ('+(depBonito[dp]||titulo(dp))+')'] = k; });
     const hoy = new Date();
     document.getElementById('cob2F0').textContent = f(hoy);
     document.getElementById('cob2F1').textContent = corto(habil(hoy,1)) + ' o ' + corto(habil(hoy,2));
@@ -103,16 +108,45 @@
       }
     };
     const deLaTienda = clave => { const dep = MUN[clave]; return (dep === clave || clave.indexOf(dep) === 0) ? clave : clave.replace(/ \(.*\)$/,'') + ', ' + dep; };
+    // Todos los lugares que se pueden elegir: los municipios de la tienda + los que solo tiene Coordinadora
+    const sinDC = x => x.replace(/D\.C\./,'').replace(/\s*\(.*\)$/,'');
+    const LUGARES = Object.keys(MUN).map(c=>({ etq: deLaTienda(c), muni: norm(sinDC(c)), dias: ()=>diasA(c) }))
+      .concat(Object.keys(EXTRA).map(e=>({ etq: e.replace(/ \(([^()]*)\)$/,', $1'), muni: EXTRA[e].split('|')[0], dias: ()=>TC[EXTRA[e]] })));
+    LUGARES.forEach(l=>{ l.q = norm(l.etq); });
+    const elegido = l => { inp.value = l.etq; sug.hidden = true; pinta(l.etq, l.dias()); };
     pinta('Bogotá D.C.', diasA('Bogotá D.C.'));
-    const elegir = final => {
-      const q = norm(inp.value); if(!q) return;
-      const m = Object.keys(MUN).find(k=>norm(k) === q);
-      if(m) return pinta(deLaTienda(m), diasA(m));
-      const e = Object.keys(EXTRA).find(k=>norm(k) === q) || (porMuni[q] && porMuni[q].length===1 && Object.keys(EXTRA).find(k=>EXTRA[k].split('|')[0]===q));
-      if(e) return pinta(e.replace(/ \((.*)\)$/,', $1'), TC[EXTRA[e]]);
-      if(final){ document.getElementById('cob2Destino').innerHTML = 'Elige tu ciudad o municipio de la lista'; document.getElementById('cob2F2').textContent = '—'; document.getElementById('cob2Trans').textContent = '—'; }
+    // Mientras escribe: sugerencias debajo (no hace falta escribir el nombre exacto, ni con tildes)
+    let lista = [];
+    const sugerir = () => {
+      const q = norm(inp.value);
+      if(q.length < 2){ sug.hidden = true; return; }
+      const exactos = LUGARES.filter(l=>l.muni === q || l.q === q);
+      lista = exactos.concat(
+        LUGARES.filter(l=>l.muni !== q && l.q !== q && l.muni.indexOf(q) === 0),
+        LUGARES.filter(l=>l.muni.indexOf(q) !== 0 && (l.q.indexOf(' '+q) > -1))
+      ).slice(0, 7);
+      if(!lista.length){
+        document.getElementById('cob2Destino').innerHTML = 'Elige tu ciudad en la lista';
+        document.getElementById('cob2F2').textContent = '—'; document.getElementById('cob2Trans').textContent = '—';
+        sug.innerHTML = `<div class="cob2-sug-nada">No encontramos «${inp.value.trim()}». Revisa cómo está escrito o escríbenos por WhatsApp.</div>`;
+        sug.hidden = false; return;
+      }
+      sug.innerHTML = lista.map((l,i)=>`<button type="button" role="option" data-i="${i}">${l.etq.replace(/, (.*)$/,'<span>, $1</span>')}</button>`).join('');
+      sug.hidden = false;
+      // si el nombre que escribió es uno solo (ej. «bogota», «medellin»), ya muestra la fecha;
+      // si hay varios con ese nombre («San Andrés», «Albania»), pide elegir; si va a mitad de palabra, espera.
+      const otros = LUGARES.some(l=>exactos.indexOf(l) < 0 && l.muni.indexOf(q + ' ') === 0);
+      if(exactos.length === 1 && !otros) pinta(exactos[0].etq, exactos[0].dias());
+      else {
+        document.getElementById('cob2Destino').innerHTML = exactos.length ? 'Hay varios lugares llamados <b>' + inp.value.trim() + '</b>: elige el tuyo' : 'Elige tu ciudad en la lista';
+        document.getElementById('cob2F2').textContent = '—'; document.getElementById('cob2Trans').textContent = '—';
+      }
     };
-    inp.addEventListener('input', ()=>elegir(false)); inp.addEventListener('change', ()=>elegir(true));
+    sug.addEventListener('mousedown', e=>{ const b = e.target.closest('button'); if(b){ e.preventDefault(); elegido(lista[+b.dataset.i]); } });
+    inp.addEventListener('input', sugerir);
+    inp.addEventListener('focus', sugerir);
+    inp.addEventListener('keydown', e=>{ if(e.key === 'Enter' && lista.length && !sug.hidden){ e.preventDefault(); elegido(lista[0]); } if(e.key === 'Escape') sug.hidden = true; });
+    inp.addEventListener('blur', ()=>setTimeout(()=>{ sug.hidden = true; }, 150));
   }
 
   // C · ciudades que pasan solas (se pausan fuera de pantalla)
