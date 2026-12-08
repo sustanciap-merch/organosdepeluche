@@ -2490,7 +2490,7 @@ function openProduct(id,sinHistorial){
         <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">⚡ Comprar ahora</button>
         <div class="pp-conf">
           <div>🚚 Envío gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</div>
-          <div>💵 Pago contraentrega (+${fmt(CONTRA_FEE)})</div>
+          <div>💵 Pago contraentrega</div>
           <div>📦 Despacho en 1 a 2 días hábiles</div>
           <div>🛡️ Garantía por defectos de fábrica</div>
         </div>
@@ -2499,7 +2499,7 @@ function openProduct(id,sinHistorial){
     <div class="pp-secs${pij?'':' dos'}">
       <div class="pp-sec"><h4>Detalles</h4><ul>${detalles.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       ${pij?`<div class="pp-sec" id="ppMedidas"><h4>Tabla de medidas</h4><table class="pp-med"><tr><th>Talla</th><th>Cintura</th><th>Largo</th></tr>${MEDIDAS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`:''}
-      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 a 2 días hábiles y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir (+${fmt(CONTRA_FEE)}).</p></div>
+      <div class="pp-sec"><h4>Envío y pagos</h4><p>Envío gratis en compras desde ${fmt(ENVIO_GRATIS_DESDE)}; si no, ${fmt(ENVIO)}. Despacho en 1 a 2 días hábiles y entrega en 3 a 5 días a toda Colombia. Paga en línea o en efectivo al recibir.</p></div>
     </div>
     ${res.length?`<div class="pp-h2">Reseñas ${estrellas(p)}</div><div class="pp-res">${res.map(t=>`<div class="pp-re"><span class="est">${t.stars}</span><p>${t.text}</p><b>${t.name}</b><span>${t.role}</span></div>`).join('')}</div>`:''}
     <div class="pp-h2">Completa tu pedido</div>
