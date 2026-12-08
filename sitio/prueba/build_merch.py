@@ -142,9 +142,7 @@ rep('<!-- CATÁLOGO -->',colecciones+volver+'<!-- CATÁLOGO -->')
 # Paula: foto hecha por ChatGPT (primera versión de estudio + manos realistas), sin letras: el nombre y las medidas los pone la página.
 # Cuatro formas de mostrarlos para elegir: ?medidas=a|b|c|d (por ahora solo el Corazón tiene la foto nueva).
 rep('<!-- PÁGINA DEL PRODUCTO',maya+'<!-- PÁGINA DEL PRODUCTO')
-# Reseñas reales con foto (Paula, 2026-12-07): van arriba de las columnas de reseñas
-rep('  <div class="testi-columns">',open('prueba/resenas-reales.html',encoding='utf-8').read()+'  <div class="testi-columns">')
-rep('</head>','<link rel="stylesheet" href="prueba/resenas.css?v='+ver('prueba/resenas.css')+'">\n</head>')
+# Reseñas reales: ahora van dentro de las columnas de siempre (RESENAS_REALES en index.html). Paula, 2026-12-07.
 # Cobertura nacional: 4 opciones para Paula (?cobertura=a|b|c|d). Sin parámetro se ve la sección de hoy.
 rep('<!-- FOOTER -->',open('prueba/cobertura.html',encoding='utf-8').read()+'\n<!-- FOOTER -->')
 rep('<!-- CTA SECTION — estilo madre -->\n<section style=','<!-- CTA SECTION — estilo madre -->\n<section class="cta-final" style=')

@@ -745,6 +745,9 @@ h1 .c-navy{color:var(--navy);}
 .av-navy{background:#E8EDF8;}
 .tcard-author-name{font-size:13px;font-weight:700;letter-spacing:-0.2px;}
 .tcard-author-role{font-size:11px;color:var(--muted);margin-top:1px;}
+/* reseñas reales: etiqueta en vez de estrellas y la foto pequeña en vez de las iniciales */
+.tcard-real-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--green-d);background:var(--green-pale);padding:3px 10px;border-radius:var(--r-pill);margin-bottom:12px;}
+.tcard-foto{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);}
 
 /* Barra de confianza */
 .trust-bar{
@@ -1724,7 +1727,6 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="prueba/cine.css?v=1796307027">
 <link rel="stylesheet" href="prueba/merch.css?v=1796664616">
-<link rel="stylesheet" href="prueba/resenas.css?v=1796698878">
 <link rel="stylesheet" href="prueba/cobertura.css?v=1796523914">
 <link rel="stylesheet" href="prueba/galeria.css?v=1796698192">
 </head>
@@ -1904,39 +1906,6 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     <h2>Lo que dicen nuestros clientes</h2>
     <p>Más de 3.200 peluches enviados a médicos, estudiantes y curiosos en toda Colombia y Latinoamérica.</p>
   </div>
-<!-- RESEÑAS REALES con foto: mensajes que mandaron clientas y clientes por WhatsApp e Instagram, y los «Testimonio 1–11» de la galería de Wix (2026-12-07).
-     Texto tal cual lo escribieron. Fotos recortadas del mensaje y mejoradas solo en luz y nitidez (memoria/material-ia/resenas-reales).
-     Sin números de teléfono, sin fotos de personas ni de niños, solo nombre de pila cuando aparecía. -->
-<div class="rr">
-  <div class="rr-hdr"><span class="rr-tag"><i></i>Fotos reales de clientes</span><p>Así llegan nuestros peluches. Mensajes que nos mandaron, tal cual.</p></div>
-  <div class="rr-grid">
-    <figure class="rr-card"><img src="fotos/resenas/r12-corazon-cama.jpg" alt="Corazón de peluche sobre una cama, foto de una clienta" loading="lazy"><figcaption><q>Cuando literalmente te entregan el corazón</q><span class="rr-pie"><b>Stephania</b> · Instagram<em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w04-corazon-cerebro.jpg" alt="Corazón y cerebro de peluche sobre un sofá" loading="lazy"><figcaption><q>Están muy hermosos, me encantaron mucho❤️❤️. Muchas gracias!!</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón + Cerebro</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r08-corazon-ojo.jpg" alt="Corazón y globo ocular de peluche, foto de un cliente" loading="lazy"><figcaption><q>Hola pasaba a agradecer la verdad a mí esposa les encantó son la representación de mí amor por ella mí ojos verdes que son solo para verla a ella y mí corazón que solo la puede amar a ella gracias milll</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón + Globo ocular</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w11-corazon.jpg" alt="Corazón de peluche en la mano" loading="lazy"><figcaption><q>Hola, ya llegó! Muchas gracias 😊</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r06-neurona-cerebro.jpg" alt="Neurona y cerebro de peluche sobre una cama" loading="lazy"><figcaption><q>Ya llegaron<br>Mil gracias<br>Hermosos 😍😍😍</q><span class="rr-pie"><b>Dra. Sandra</b> · WhatsApp<em>Neurona + Cerebro</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w05-cerebro.jpg" alt="Cerebro de peluche frente a una ventana" loading="lazy"><figcaption><q>Ya llegó mil mil gracias</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Cerebro</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r10-corazon-nota.jpg" alt="Corazón de peluche con una nota escrita a mano" loading="lazy"><figcaption><q>Señorita muchas gracias!! Ya le llegó el detalle a ella, y cabe resaltar que la nota quedó muy bonita y muy bien escrita. Muchos éxitos. 🙏🫡🤝🏽</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón con nota</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w02-corazon-bolsa.jpg" alt="Corazón de peluche junto a su bolsa de regalo" loading="lazy"><figcaption><q>Ya me llegó está precioso me gustó, un buen producto</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r02-cerebro.jpg" alt="Cerebro de peluche en la mano de una clienta" loading="lazy"><figcaption><q>Llego! Llego!!! Muchas gracias, hermoso mi cerebro 🧠</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Cerebro</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w07-cerebro-neurona.jpg" alt="Corazón, cerebro y neurona de peluche" loading="lazy"><figcaption><q>Muchas graciass, hermoso</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón + Cerebro + Neurona</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r09-corazon-escritorio.jpg" alt="Corazón de peluche sobre un escritorio" loading="lazy"><figcaption><q>Mimorrrr llego mi nuevo corazón</q><span class="rr-pie"><b>Esmeralda</b> · WhatsApp<em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card rr-texto"><figcaption><q>Llegó a su destino… Y fue espectacular poder entregar tu producto a una persona tan especial para mí que deseaba mucho ese corazón tan espectacular que creaste ☺️</q><span class="rr-pie"><b>César</b> · WhatsApp<em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w03-corazon-bolsa.jpg" alt="Corazón de peluche y bolsa de regalo" loading="lazy"><figcaption><q>Mira linda ya llegó, muchísimas gracias ❤️ esta muy lindo</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r03-corazon.jpg" alt="Corazón de peluche en la mano" loading="lazy"><figcaption><q>Buenos días, ya me llego, esta muy bonito, muchas gracias 🥰</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card rr-texto"><figcaption><q>Hola, ya me llego el pedido, muchísimas gracias 🙏🏻, esta genial 😁</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Pedido</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r07-dos-corazones.jpg" alt="Dos corazones de peluche" loading="lazy"><figcaption><q>Divinos</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>2 Corazones</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w09-bolsa.jpg" alt="Bolsa de regalo «¡Hey! Llegó tu órgano»" loading="lazy"><figcaption><q>Ya llegó Adri, está precioso!!!!!!</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Regalo</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r01-bolsa.jpg" alt="Bolsa de regalo «¡Hey! Llegó tu órgano»" loading="lazy"><figcaption><q>Muchas gracias estoy muy feliz. A mi amiga le encantará muchísimo. Ella estudia enfermería</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Regalo</em></span></figcaption></figure>
-    <figure class="rr-card rr-texto"><figcaption><q>Tranquila, muchas gracias<br>El peluche está increíble 😍</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Peluche</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r05-corazon.jpg" alt="Corazón de peluche junto a la bolsa de regalo" loading="lazy"><figcaption><q>Perdón lo intenso pero ya llego mil gracias</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/w01-bolsa.jpg" alt="Bolsa de regalo «¡Hey! Llegó tu órgano»" loading="lazy"><figcaption><q>Ya me llegó el pedido, muchas gracias</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Regalo</em></span></figcaption></figure>
-    <figure class="rr-card rr-texto"><figcaption><q>Lo fui a buscar a coordinadora. Muy hermoso, muchas gracias. ❤️</q><span class="rr-pie"><b>Jhoanna</b> · WhatsApp<em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card"><img src="fotos/resenas/r04-corazon.jpg" alt="Corazón de peluche sobre la bolsa de regalo" loading="lazy"><figcaption><q>Oye muchas gracias 😊 Esta súper bonito</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Corazón</em></span></figcaption></figure>
-    <figure class="rr-card rr-texto"><figcaption><q>Yo te molesto un montón<br>Quería decirte q me llego hoy, mil gracias</q><span class="rr-pie"><b>Mensaje por WhatsApp</b><em>Pedido</em></span></figcaption></figure>
-  </div>
-  <button type="button" class="rr-mas" onclick="this.closest('.rr').classList.add('rr-todas')">Ver más fotos de clientes</button>
-</div>
   <div class="testi-columns">
     <div class="testi-col testi-col-1" id="col1"></div>
     <div class="testi-col testi-col-2" id="col2"></div>
@@ -3321,12 +3290,43 @@ const TESTIMONIOS = [
     name:'Valentina Cruz', role:'Estudiante de Medicina · Bogotá' },
 ];
 
+// ── RESEÑAS REALES (Paula, 2026-12-07): mensajes que mandaron clientes por WhatsApp e Instagram y los «Testimonio 1–11» de Wix.
+// Texto tal cual. La foto va pequeña y SIN editar (recorte del mensaje). Sin teléfonos, sin fotos de personas ni niños.
+// Van con el mismo diseño de las tarjetas de arriba y mezcladas con ellas. No llevan estrellas porque no dieron calificación.
+const RESENAS_REALES = [
+  { foto:'r12-corazon-cama', text:'Cuando literalmente te entregan el corazón', name:'Stephania', role:'Corazón · Instagram' },
+  { foto:'w04-corazon-cerebro', text:'Están muy hermosos, me encantaron mucho❤️❤️. Muchas gracias!!', role:'Corazón + Cerebro · WhatsApp' },
+  { foto:'r08-corazon-ojo', text:'Hola pasaba a agradecer la verdad a mí esposa les encantó son la representación de mí amor por ella mí ojos verdes que son solo para verla a ella y mí corazón que solo la puede amar a ella gracias milll', role:'Corazón + Globo ocular · WhatsApp' },
+  { foto:'w11-corazon', text:'Hola, ya llegó! Muchas gracias 😊', role:'Corazón · WhatsApp' },
+  { foto:'r06-neurona-cerebro', text:'Ya llegaron. Mil gracias. Hermosos 😍😍😍', name:'Dra. Sandra', role:'Neurona + Cerebro · WhatsApp' },
+  { foto:'w05-cerebro', text:'Ya llegó mil mil gracias', role:'Cerebro · WhatsApp' },
+  { foto:'r10-corazon-nota', text:'Señorita muchas gracias!! Ya le llegó el detalle a ella, y cabe resaltar que la nota quedó muy bonita y muy bien escrita. Muchos éxitos. 🙏🫡🤝🏽', role:'Corazón con nota · WhatsApp' },
+  { foto:'w02-corazon-bolsa', text:'Ya me llegó está precioso me gustó, un buen producto', role:'Corazón · WhatsApp' },
+  { foto:'r02-cerebro', text:'Llego! Llego!!! Muchas gracias, hermoso mi cerebro 🧠', role:'Cerebro · WhatsApp' },
+  { foto:'w07-cerebro-neurona', text:'Muchas graciass, hermoso', role:'Corazón + Cerebro + Neurona · WhatsApp' },
+  { foto:'r09-corazon-escritorio', text:'Mimorrrr llego mi nuevo corazón', name:'Esmeralda', role:'Corazón · WhatsApp' },
+  { text:'Llegó a su destino… Y fue espectacular poder entregar tu producto a una persona tan especial para mí que deseaba mucho ese corazón tan espectacular que creaste ☺️', name:'César', role:'Corazón · WhatsApp' },
+  { foto:'w03-corazon-bolsa', text:'Mira linda ya llegó, muchísimas gracias ❤️ esta muy lindo', role:'Corazón · WhatsApp' },
+  { foto:'r03-corazon', text:'Buenos días, ya me llego, esta muy bonito, muchas gracias 🥰', role:'Corazón · WhatsApp' },
+  { text:'Hola, ya me llego el pedido, muchísimas gracias 🙏🏻, esta genial 😁', role:'Pedido · WhatsApp' },
+  { foto:'r07-dos-corazones', text:'Divinos', role:'2 Corazones · WhatsApp' },
+  { foto:'w09-bolsa', text:'Ya llegó Adri, está precioso!!!!!!', role:'Regalo · WhatsApp' },
+  { foto:'r01-bolsa', text:'Muchas gracias estoy muy feliz. A mi amiga le encantará muchísimo. Ella estudia enfermería', role:'Regalo · WhatsApp' },
+  { text:'Tranquila, muchas gracias. El peluche está increíble 😍', role:'Peluche · WhatsApp' },
+  { foto:'r05-corazon', text:'Perdón lo intenso pero ya llego mil gracias', role:'Corazón · WhatsApp' },
+  { foto:'w01-bolsa', text:'Ya me llegó el pedido, muchas gracias', role:'Regalo · WhatsApp' },
+  { text:'Lo fui a buscar a coordinadora. Muy hermoso, muchas gracias. ❤️', name:'Jhoanna', role:'Corazón · WhatsApp' },
+  { foto:'r04-corazon', text:'Oye muchas gracias 😊 Esta súper bonito', role:'Corazón · WhatsApp' },
+  { text:'Yo te molesto un montón. Quería decirte q me llego hoy, mil gracias', role:'Pedido · WhatsApp' },
+].map((t,i)=>({ ...t, real:true, accent:['accent-navy','accent-blue','accent-green'][i%3], av:'av-green',
+  emoji:t.name ? t.name.replace(/^Dra\. /,'').slice(0,1) : '💬', name:t.name || 'Cliente', stars:'' }));
+
 function mkCard(t) {
-  return `<div class="tcard ${t.accent}">
-    <div class="tcard-stars">${t.stars}</div>
+  return `<div class="tcard ${t.accent}${t.real?' tcard-real':''}">
+    ${t.real ? `<div class="tcard-real-tag">✓ Mensaje real de cliente</div>` : `<div class="tcard-stars">${t.stars}</div>`}
     <p class="tcard-quote">${t.text}</p>
     <div class="tcard-author">
-      <div class="tcard-avatar ${t.av}">${t.emoji}</div>
+      ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" loading="lazy">` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
       <div>
         <div class="tcard-author-name">${t.name}</div>
         <div class="tcard-author-role">${t.role}</div>
@@ -3335,13 +3335,22 @@ function mkCard(t) {
   </div>`;
 }
 
-[1,2,3].forEach(n => {
-  const col = document.getElementById('col'+n);
-  const items = TESTIMONIOS.filter(t => t.col === n);
-  // Duplicamos 2 veces para el loop infinito perfecto
-  const html = [...items, ...items].map(mkCard).join('');
-  col.innerHTML = html;
-});
+// Reseñas reales mezcladas con las de siempre: una real, una de siempre…
+// En celular solo se ve la columna 1, así que ahí van todas.
+(function(){
+  const una = getComputedStyle(document.getElementById('col2')).display === 'none';
+  const cols = {1:[],2:[],3:[]};
+  RESENAS_REALES.forEach((t,i)=>cols[una?1:(i%3)+1].push(t));
+  const SEG = {1:4.5, 2:6.5, 3:4};   // segundos por tarjeta (misma velocidad de antes)
+  [1,2,3].forEach(n => {
+    const col = document.getElementById('col'+n);
+    const viejas = TESTIMONIOS.filter(t => una || t.col === n), reales = cols[n], items = [];
+    for(let i=0;i<Math.max(viejas.length,reales.length);i++){ if(reales[i]) items.push(reales[i]); if(viejas[i]) items.push(viejas[i]); }
+    // Duplicamos 2 veces para el loop infinito perfecto
+    col.innerHTML = [...items, ...items].map(mkCard).join('');
+    col.style.animationDuration = Math.round(items.length * SEG[n]) + 's';
+  });
+})();
 </script>
 
 <!-- MAPA SCRIPTS -->
