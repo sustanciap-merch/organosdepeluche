@@ -20,7 +20,8 @@
   root.classList.add('cine-on');
 
   // En celular se usa la versión elegida para órganos: B · Portada
-  const MV = 'b';
+  // ?flotantes=e: la foto en tarjeta con los peluches alrededor, como en computador (A · tarjeta)
+  const MV = document.body.classList.contains('fm-e') ? 'a' : 'b';
   // Efecto al deslizar: 1 = paralaje suave (el elegido). Guardados: 0 = se amplía, 2 = abrazo, 3 = noche sin ampliar
   const pEF=new URLSearchParams(location.search).get('efecto'), dEF=($('.ch')&&$('.ch').dataset.efecto)||'1';
   const EF = ['0','1','2','3'].includes(pEF) ? pEF : dEF;

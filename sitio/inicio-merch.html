@@ -1731,7 +1731,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 <link rel="stylesheet" href="prueba/cobertura.css?v=1796701375">
 <link rel="stylesheet" href="prueba/galeria.css?v=1796698192">
 <link rel="stylesheet" href="prueba/hero-cifras.css?v=1796703174">
-<link rel="stylesheet" href="prueba/flotantes.css?v=1796703448">
+<link rel="stylesheet" href="prueba/flotantes.css?v=1796703630">
 </head>
 <body>
 
@@ -3716,7 +3716,7 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
 // Vista previa: estética del carrito (?carrito=a|b|c). Fotos reales en vez de emojis y textos sin emojis.
 (function(){ var q=new URLSearchParams(location.search), h=q.get('cifras'); if(h==='a') return; if(['b','c','d'].indexOf(h)<0) h='b'; document.body.classList.add('hc-'+h); if(q.get('etiqueta-inicio')!=='si') document.body.classList.add('hc-sin-tag'); })();  // Paula eligió B (2026-12-07); ?cifras=a = la de antes
 (function(){ var b=new URLSearchParams(location.search).get('botones-inicio'); if(b==='1') return; if(['2','3','4','5'].indexOf(b)<0) b='3'; document.body.classList.add('hb-'+b); })();  // Paula eligió el 3 (2026-12-07): flecha en círculo + enlace; ?botones-inicio=1 = el de antes
-(function(){ var f=new URLSearchParams(location.search).get('flotantes'); if(['b','c','d'].indexOf(f)>-1) document.body.classList.add('fm-'+f); })();  // opciones de peluches flotantes en celular
+(function(){ var f=new URLSearchParams(location.search).get('flotantes'); if(['b','c','d','e'].indexOf(f)>-1) document.body.classList.add('fm-'+f); })();  // opciones de peluches flotantes en celular
 (function(){ var c=new URLSearchParams(location.search).get('carrito');
   // Elegido por Paula (2026-12-05): carrito C · Fondo suave. Es el de siempre si no se pide otro (?carrito=actual muestra el viejo).
   if(c==='actual') return; if(['a','b','c'].indexOf(c)<0) c='c';
@@ -3806,7 +3806,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
-<script src="prueba/merch-cine.js?v=1796700996"></script>
+<script src="prueba/merch-cine.js?v=1796703610"></script>
 <script src="prueba/tiempos-coordinadora.js?v=1796551028"></script>
 <script src="prueba/cobertura.js?v=1796701375"></script>
 <script src="prueba/galeria.js?v=1796701375"></script>

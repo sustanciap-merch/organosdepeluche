@@ -14,6 +14,14 @@
   .cine-on .fm-c .f1{left:auto;right:3%;top:32%;width:23vw;}
   .cine-on .fm-c .f4{right:auto;left:3%;top:36%;width:22vw;}
 
+  /* E · Como en computador: la foto en su tarjeta azul y los peluches alrededor, completos */
+  .cine-on .fm-e .fl{display:none;}
+  .cine-on .fm-e .f1,.cine-on .fm-e .f3,.cine-on .fm-e .f4,.cine-on .fm-e .f5{display:block;left:auto;right:auto;top:auto;bottom:auto;}
+  .cine-on .fm-e .f1{left:4%;top:32%;width:20vw;z-index:4;}
+  .cine-on .fm-e .f3{right:6%;top:33%;width:15vw;}
+  .cine-on .fm-e .f4{left:2%;bottom:15%;width:23vw;z-index:4;}
+  .cine-on .fm-e .f5{right:2%;bottom:16%;width:21vw;z-index:4;}
+
   /* D · Sin peluches flotantes: solo la foto */
   .cine-on .fm-d .fl{display:none;}
 }
