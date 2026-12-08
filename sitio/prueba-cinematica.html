@@ -2008,7 +2008,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
   <div class="cp-foot" id="cpFoot" style="display:none">
     <div class="cp-btns">
       <button class="cp-btn-pay" onclick="openCo(false)">⚡ Pagar ahora</button>
-      <button class="cp-btn-contra" onclick="openCo(true)">📦 Pedir contraentrega <span style="font-size:11px;opacity:0.7;font-weight:600;">(+$5.000)</span></button>
+      <button class="cp-btn-contra" onclick="openCo(true)">📦 Pedir contraentrega</button>
       <button class="cp-btn-add" onclick="closePanel();document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">+ Seguir comprando</button>
     </div>
     <div class="cp-secure">🔒 Pago 100% seguro · SSL · Wompi · Nequi · PSE</div>
@@ -2023,7 +2023,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div class="co-title" id="coTitle">Finalizar pedido</div>
       <div class="co-sub" id="coSub">Completa tus datos para continuar.</div>
     </div>
-    <div id="co-contra-notice" style="display:none;background:#ebf0fa;border:1.5px solid rgba(30,144,255,0.3);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:#1a3a6b;font-weight:600;line-height:1.6;">Los pedidos contraentrega tienen un recargo de <strong>$5.000</strong>, correspondiente a los cobros adicionales de las transportadoras. Este valor se suma al total y se paga al momento de la entrega.</div>
+    <div id="co-contra-notice" style="display:none;background:#ebf0fa;border:1.5px solid rgba(30,144,255,0.3);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:#1a3a6b;font-weight:600;line-height:1.6;">Pagas en efectivo al momento de la entrega.</div>
     <div class="fgrid">
       <div class="fg full"><label>Nombre completo</label><input id="coN" type="text" placeholder="Tu nombre"></div>
       <div class="fg full"><label>WhatsApp (guía de rastreo)</label><input id="coC" type="tel" placeholder="300 000 0000"></div>
@@ -2046,7 +2046,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <span class="co-total-val" id="coTotalVal">$0</span>
     </div>
     <div id="co-contra-fee" style="display:none;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:4px;padding:0 2px;">
-      <span>Recargo contraentrega</span><span>+ $5.000</span>
+      <span>Recargo contraentrega</span><span>$0</span>
     </div>
     <div class="co-actions">
       <button class="co-btn-pay" id="coBtnPay" onclick="pagarWompi()">
@@ -2057,7 +2057,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div id="co-contra-wrap" style="display:none;flex-direction:column;gap:10px;">
         <label style="display:flex;align-items:flex-start;gap:10px;background:#fff8ed;border:1.5px solid #fde68a;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:12px;color:#92400e;font-weight:600;line-height:1.5;">
           <input type="checkbox" id="co-contra-check" onchange="toggleContraBtn(this.checked)" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:#012165;">
-          <span>Acepto el recargo de $5.000 y me comprometo a estar disponible para recibir mi pedido. Este recargo corresponde a los costos adicionales que cobran las transportadoras por pagos contra entrega.</span>
+          <span>Me comprometo a estar disponible para recibir mi pedido y pagarlo al momento de la entrega.</span>
         </label>
       </div>
       <button id="coBtnContra" onclick="pedirContraentrega()" disabled style="visibility:hidden;height:0;padding:0;margin:0;overflow:hidden;background:#1e90ff;color:#fff;border:none;border-radius:60px;width:100%;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:not-allowed;opacity:0.5;align-items:center;justify-content:center;gap:8px;display:flex;transition:all .15s;box-sizing:border-box;min-height:48px;">Confirmar pedido contraentrega</button>
@@ -2752,7 +2752,7 @@ const PROMO_PAIR_PRICE = 125000;  // 2 órganos de peluche
 const PIJ_COMBO_PRICE  = 87000;   // suéter + pantalón
 const ENVIO            = 15000;   // si la compra no llega a $100.000
 const ENVIO_GRATIS_DESDE = 100000; // envío gratis desde este valor (ya con promos)
-const CONTRA_FEE       = 5000;
+const CONTRA_FEE       = 0;      // Paula (2026-12-08): la contraentrega ya no tiene recargo (antes $5.000)
 const rawTotal = () => cart.reduce((s,i)=>s+i.p*i.qty, 0);
 const totalQty = () => cart.reduce((s,i)=>s+i.qty, 0);
 const qtyDe = f => cart.filter(f).reduce((s,i)=>s+i.qty, 0);
@@ -2944,7 +2944,7 @@ function openCo(contra){
     document.getElementById('co-contra-fee').style.display='none';
     document.getElementById('coTagTxt').textContent='Contraentrega';
     document.getElementById('coTitle').textContent='Pedido contraentrega';
-    document.getElementById('coSub').textContent='Llena tus datos y te confirmamos por WhatsApp antes de enviar. Ten en cuenta que los pedidos contraentrega tienen un recargo de $5.000 por costos de las transportadoras.';
+    document.getElementById('coSub').textContent='Llena tus datos y te confirmamos por WhatsApp antes de enviar. Pagas al recibir.';
     document.getElementById('coBtnPay').style.display='none';
     document.getElementById('co-contra-wrap').style.display='flex';
     document.getElementById('co-contra-check').checked = false;
