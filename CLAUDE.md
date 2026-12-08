@@ -17,7 +17,7 @@ Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué camb
 ## Cobros y pedidos (no romper)
 - Wompi: llave pública de producción en `index.html`; la firma de integridad la hace un Worker de Cloudflare (`wompi-firma…workers.dev`, acepta cualquier dominio). El monto sale de `sum(false)`.
 - Pedidos (Wompi y contraentrega): webhook de n8n `…/webhook/wompifirmaparaorganosdepeluchepedidos`, campo `productos` con nombre, talla/color y cantidad.
-- Contraentrega: sin recargo (Paula, 2026-12-08; antes +$5.000). `CONTRA_FEE = 0`.
+- Contraentrega: +$5.000 (`CONTRA_FEE`). Solo se menciona en la pantalla de pago contraentrega (no en productos, carrito ni Cobertura).
 - Tag Manager GTM-WN76HX43 en `index.html` y `tienda.html` (no en vistas previas). Eventos `view_item`, `add_to_cart`, `initiate_checkout` con `meta` (producto, precio COP, categoría) vía `metaEvento()`. La compra (Purchase) la manda n8n, no el navegador. Los pedidos llevan fbp/fbc/navegador/pagina (`metaIds()`).
 - Para probar compras usa `prueba-cinematica.html` (cobros desactivados). No hagas pedidos reales ni envíes datos al webhook sin permiso.
 
