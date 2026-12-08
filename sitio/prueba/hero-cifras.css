@@ -1,3 +1,6 @@
+/* Paula (2026-12-07): estos cambios del inicio (cifras B, botones 3, sin etiqueta) son SOLO para computador y tablet.
+   En celular el inicio se queda como estaba antes: con la etiqueta y el botón verde normal. */
+@media(min-width:769px){
 /* ── Botones y cifras del inicio · opciones para Paula (?cifras=b|c|d; sin parámetro = la de hoy) ── */
 /* el botón secundario sólido (B y C): blanco con letra azul oscuro, mismo alto que el verde */
 body:is(.hc-b,.hc-c) .ch-btns .btn{padding:15px 28px;font-size:15px;font-weight:800;}
@@ -71,4 +74,5 @@ body.hb-4 .ch-btns .ghost{background:transparent;border:2px solid color-mix(in s
 body.hb-4 .ch-btns .ghost:hover{background:color-mix(in srgb,var(--white) 12%,transparent);}
 /* 5 · Grandes y rectos, letra en mayúsculas */
 body.hb-5 .ch-btns .btn{border-radius:var(--r-sm);padding:17px 30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
-@media(max-width:768px){ .cine-on .hc-sin-tag .ch-copy h1{top:24px;} }
+
+}
