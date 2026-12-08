@@ -2999,6 +2999,21 @@ function closeCo(){
   if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
 }
 function closeCoIfBg(e){if(e.target===document.getElementById('coOv'))closeCo();}
+// Huellas de Meta (fbp = navegador, fbc = clic en un anuncio) para que n8n
+// le diga a Meta de qué anuncio vino la compra. Si el píxel está bloqueado,
+// el fbc se arma con el fbclid con el que llegó la clienta.
+(function(){
+  try{
+    const id=new URLSearchParams(location.search).get('fbclid');
+    if(id) sessionStorage.setItem('sp_fbc','fb.1.'+Date.now()+'.'+id);
+  }catch(e){}
+})();
+function metaIds(){
+  const leer=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';};
+  let fbc=leer('_fbc');
+  if(!fbc){try{fbc=sessionStorage.getItem('sp_fbc')||'';}catch(e){}}
+  return { fbp:leer('_fbp'), fbc, navegador:navigator.userAgent, pagina:location.origin+location.pathname };
+}
 async function pagarWompi(){
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'initiate_checkout' });
@@ -3044,7 +3059,8 @@ async function pagarWompi(){
         total_fmt: fmt(sum(false)),
         tipo: 'Pago anticipado',
         estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO')
+        fecha: new Date().toLocaleString('es-CO'),
+        ...metaIds()
       })
     }).catch(()=>{}); // No bloqueamos si n8n falla
 
@@ -3126,7 +3142,8 @@ async function pedirContraentrega(){
         total_fmt: fmt(totalContra),
         tipo: 'Contraentrega',
         estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO')
+        fecha: new Date().toLocaleString('es-CO'),
+        ...metaIds()
       })
     });
 
