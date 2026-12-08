@@ -71,3 +71,4 @@ body.hb-4 .ch-btns .ghost{background:transparent;border:2px solid color-mix(in s
 body.hb-4 .ch-btns .ghost:hover{background:color-mix(in srgb,var(--white) 12%,transparent);}
 /* 5 · Grandes y rectos, letra en mayúsculas */
 body.hb-5 .ch-btns .btn{border-radius:var(--r-sm);padding:17px 30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
+@media(max-width:768px){ .cine-on .hc-sin-tag .ch-copy h1{top:24px;} }
