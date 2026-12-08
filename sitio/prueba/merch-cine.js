@@ -1,10 +1,8 @@
 /* Inicio Sustancia P Merch: hero cinemático (copia del de órganos, celular en versión B · Portada)
    Versiones para comparar: A (chica en pijama), B (día y noche), C (pareja) */
 (function(){
-  // En la prueba no se cobra ni se envían pedidos
-  window.pagarWompi = window.pedirContraentrega = function(){
-    alert('Página de prueba: aquí no se cobra ni se envían pedidos.');
-  };
+  // Este archivo también lo usa la tienda (tienda.html): aquí NO se bloquean los cobros.
+  // Las vistas previas ya los bloquean en su propio código (build_merch.py).
 
   const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
   const root = document.documentElement;

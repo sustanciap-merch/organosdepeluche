@@ -359,4 +359,8 @@ assert base.count(gtm_head+'</head>\n<body>\n'+gtm_body)==1  # en index.html va 
 quita('</head>\n<body>\n','\n'+gtm_head+'</head>\n<body>\n'+gtm_body)
 assert t.count('GTM-WN76HX43')==2 and 'noindex' not in t and 'Vista previa: aquí no se cobra' not in t
 assert t.count('metaEvento(')==base.count('metaEvento(') and t.count('...metaIds()')==2
+# Ningún script de la tienda puede bloquear los cobros (merch-cine.js lo hacía y la tienda no dejaba pedir, 2026-12-08)
+for src in re.findall(r'<script src="(prueba/[^"?]+)',t):
+    assert 'window.pagarWompi' not in open(src,encoding='utf-8').read() and 'pedirContraentrega =' not in open(src,encoding='utf-8').read(), ('bloquea cobros',src)
+assert 'no se cobra' not in t
 open('tienda.html','w',encoding='utf-8').write(t); print('tienda.html (la que se publica)')
