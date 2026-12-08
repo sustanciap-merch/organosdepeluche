@@ -162,6 +162,18 @@ body{font-family:var(--font);color:var(--text);background:var(--white);overflow-
 .cp-dos small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 .cp-dos b{display:block;font-size:18px;font-weight:900;color:var(--navy);margin-top:2px;}
 .cp-dos em{display:inline-block;margin-top:5px;font-style:normal;background:var(--green);color:var(--white);font-size:11px;font-weight:900;padding:2px 8px;border-radius:var(--r-pill);}
+/* Paula (2026-12-08): en la cajita verde, un «+» para escoger el 2.º peluche ahí mismo */
+.cp-dos>div.on{position:relative;}
+.cp-dos-mas{position:absolute;top:10px;right:10px;width:22px;height:22px;border:0;border-radius:50%;background:var(--green);color:var(--white);font:900 15px/1 var(--font);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s;}
+.cp-dos-mas::before{content:'';position:absolute;inset:-11px;} /* área de toque de 44 px sin que se vea más grande (Paula eligió el «+» pequeño, opción B) */
+.cp-dos-mas:hover{background:var(--green-d);}
+.cp-dos-mas[aria-expanded="true"]{transform:rotate(45deg);}
+.cp-elegir{margin-top:10px;text-align:left;}
+.cp-elegir-t{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 6px;}
+.cp-elegir .pp-seg-fila button{flex-basis:70px;}
+.cp-elegir-var{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.cp-elegir-var button{border:1.5px solid var(--border);border-radius:var(--r-pill);background:var(--white);font:800 12px/1 var(--font);color:var(--navy);padding:8px 12px;cursor:pointer;}
+.cp-elegir-var button:hover{border-color:var(--green);}
 
 /* ── HEADER — blanco sólido ── */
 header{
@@ -2917,6 +2929,24 @@ function addToCart(p,q,sinEvento){
 
   if(!sinEvento) metaEvento('add_to_cart',[{p,q}],p.p*q);
 }
+// Cajita «Si llevas 2» del carrito (Paula, 2026-12-08): el «+» abre ahí mismo la fila de peluches para escoger el 2.º
+const cpElegir={abierto:false,id:null};
+function cpElegirToggle(){ cpElegir.abierto=!cpElegir.abierto; cpElegir.id=null; renderCart(); }
+function cpElegirHTML(){
+  const it=cart.find(i=>!esPij(i)&&!esPan(i)); if(!it) return '';
+  const lista=[porId(it.id),...P.filter(x=>!esPij(x)&&!esPan(x)&&x.id!==it.id)];
+  const sel=cpElegir.id?porId(cpElegir.id):null;
+  return `<div class="cp-elegir"><div class="cp-elegir-t">Elige tu 2.º peluche</div>
+    <div class="pp-seg-fila">${lista.map(x=>`<button type="button" class="${x.id===cpElegir.id?'on':''}" onclick="cpElegirSel(${x.id})"><img src="${PIMGS[x.id]}" alt="" style="object-position:50% 0%" loading="lazy">${x.id===it.id?'Otro igual':x.n}</button>`).join('')}</div>
+    ${sel&&sel.variantes?`<div class="cp-elegir-t" style="margin-top:10px">${sel.varLabel||'Color de iris'}</div><div class="cp-elegir-var">${sel.variantes.map((v,k)=>`<button type="button" onclick="cpElegirVar(${k})">${v}</button>`).join('')}</div>`:''}</div>`;
+}
+function cpElegirSel(id){
+  const x=porId(id), it=cart.find(i=>!esPij(i)&&!esPan(i));
+  if(it&&id===it.id&&it.varSeleccionada){ cpElegir.abierto=false; addToCart(it,1); return; } // «Otro igual»: mismo color de iris
+  if(x.variantes&&x.variantes.length){ cpElegir.id=id; renderCart(); return; }
+  cpElegir.abierto=false; addToCart(x,1);
+}
+function cpElegirVar(k){ const x=porId(cpElegir.id), v=x.variantes[k]; cpElegir.abierto=false; addToCart({...x,varSeleccionada:v,n:x.n+' · '+v},1); }
 function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
 function changeQ(key,d){
   const it=cart.find(i=>i.key===key);if(!it)return;
@@ -2989,6 +3019,7 @@ function renderCart(){
   // Banner promo
   const qty2 = totalQty();
   if(pb){
+    if(organosQty()!==1) cpElegir.abierto=false; // el selector del 2.º peluche solo vive con 1 peluche en el carrito
     pb.style.display='block';
     const mp = mensajePromo();
     if(mp.ok.length){
@@ -2998,10 +3029,10 @@ function renderCart(){
       // Paula (2026-12-08): con 1 peluche, dos cajitas bien claras: «Llevas 1: $60.000» y «Si llevas 2: $120.000 + envío gratis»
       const uno=cart.find(i=>!esPij(i)&&!esPan(i)).p;
       pb.style.cssText='display:block;padding:10px;';
-      pb.innerHTML=`<div class="cp-dos"><div><small>Llevas 1</small><b>${fmt(uno)}</b></div><div class="on"><small>Si llevas 2</small><b>${fmt(2*uno)}</b>${envio()&&2*uno>=ENVIO_GRATIS_DESDE?'<em>🚚 Envío gratis</em>':''}</div></div>`;
+      pb.innerHTML=`<div class="cp-dos"><div><small>Llevas 1</small><b>${fmt(uno)}</b></div><div class="on"><small>Si llevas 2</small><b>${fmt(2*uno)}</b>${envio()&&2*uno>=ENVIO_GRATIS_DESDE?'<em>🚚 Envío gratis</em>':''}<button type="button" class="cp-dos-mas" aria-label="Agregar el 2.º peluche" aria-expanded="${cpElegir.abierto}" onclick="cpElegirToggle()">+</button></div></div>${cpElegir.abierto?cpElegirHTML():''}`;
     } else {
       pb.style.cssText='display:block;background:var(--off);color:var(--muted);font-size:11px;font-weight:700;text-align:center;padding:9px 16px;border-bottom:1px dashed var(--border);';
-      pb.innerHTML='💡 '+(mp.falta[0]||'Elige tus productos')+mp.env;
+      pb.innerHTML=mp.falta[0]?'💡 '+mp.falta[0]+mp.env:(cart.length&&!envio()?'🎉 <b>¡Ya tienes envío gratis!</b>':'💡 Elige tus productos'); // Paula, 2026-12-08
     }
   }
 
