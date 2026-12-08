@@ -2974,6 +2974,7 @@ function mensajePromo(){
 const count=()=>cart.reduce((s,i)=>s+i.qty,0);
 
 function renderCart(){
+  guardarCarrito();
   const el=document.getElementById('cpItems');
   const ft=document.getElementById('cpFoot');
   const summaryEl=document.getElementById('cpSummary');
@@ -3435,6 +3436,71 @@ function hideDep(){
 }
 
 // Resetear botón de pago si venimos de Wompi
+// ── Carrito guardado en el celular de la clienta (Paula, 2026-12-08) ──
+// Si recarga la página o vuelve atrás desde Wompi sin pagar, no pierde lo que había elegido. Se guarda 7 días.
+// Solo se guarda qué producto, qué talla/color y cuántos; el precio sale siempre del catálogo de hoy.
+// (var y no const: renderCart puede llamarse antes de llegar aquí; hasta recuperar el carrito no se guarda nada)
+var CARRITO_KEY='sp_carrito', carritoListo=false;
+function guardarCarrito(){
+  if(!carritoListo) return;
+  try{
+    if(!cart.length){ localStorage.removeItem(CARRITO_KEY); return; }
+    localStorage.setItem(CARRITO_KEY, JSON.stringify({t:Date.now(), items:cart.map(i=>({id:i.id, v:i.varSeleccionada||null, q:i.qty}))}));
+  }catch(e){}
+}
+function recuperarCarrito(){
+  try{
+    const g=JSON.parse(localStorage.getItem(CARRITO_KEY)||'null');
+    if(!g||!Array.isArray(g.items)||Date.now()-g.t>7*864e5){ localStorage.removeItem(CARRITO_KEY); return; }
+    const items=[];
+    g.items.forEach(({id,v,q})=>{
+      const p=porId(id)||(typeof MAYA!=='undefined'&&MAYA.find(x=>x.id===id)); if(!p||!(q>0)) return;
+      if(v && !(p.variantes||[]).includes(v)) return;   // talla/color que ya no existe
+      const it=v?{...p,varSeleccionada:v,n:p.n+' · '+v}:{...p};
+      items.push({...it,key:cartKey(it),qty:Math.min(q,20)});
+    });
+    if(items.length){ cart=items; carritoListo=true; renderCart(); }
+  }catch(e){}
+  finally{ carritoListo=true; }   // aunque no haya nada guardado, desde aquí se empieza a guardar
+}
+
+// ── Al volver de Wompi: mensaje según cómo quedó el pago (Paula, 2026-12-08) ──
+// Wompi regresa a la tienda con ?id=<transacción>. Se consulta su estado en Wompi (público, sin llaves).
+function mostrarRegresoWompi(tipo, ref){
+  const T={
+    ok:{ico:'🎉',tit:'¡Gracias! Tu pago fue aprobado',txt:'Recibimos tu pedido'+(ref?' <b>'+ref+'</b>':'')+'. Despachamos en 1 a 2 días hábiles y te escribimos por WhatsApp con la guía de envío.',btn:'Seguir viendo la tienda'},
+    proceso:{ico:'⏳',tit:'Tu pago está en proceso',txt:'Wompi todavía está confirmando tu pago'+(ref?' (pedido <b>'+ref+'</b>)':'')+'. Apenas quede aprobado te escribimos por WhatsApp.',btn:'Entendido'},
+    no:{ico:'😕',tit:'Tu pago no se completó',txt:'No se hizo ningún cobro. Tus productos siguen en el carrito para que lo intentes de nuevo; si necesitas ayuda, escríbenos por WhatsApp.',btn:'Volver al carrito'},
+    duda:{ico:'🧾',tit:'Volviste de Wompi',txt:'Si tu pago fue aprobado, Wompi te envió el comprobante al correo y te escribimos por WhatsApp. Si tienes dudas, escríbenos.',btn:'Entendido'}
+  }[tipo];
+  const ov=document.createElement('div'); ov.id='wompi-regreso';
+  ov.style.cssText='position:fixed;inset:0;background:color-mix(in srgb,var(--navy) 85%,transparent);z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;';
+  ov.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="wrTit" style="background:var(--white);border-radius:20px;padding:32px 26px;max-width:420px;width:100%;text-align:center;box-shadow:var(--sh-lg);font-family:var(--font);">
+      <div style="font-size:52px;margin-bottom:10px;">${T.ico}</div>
+      <h2 id="wrTit" style="font-size:22px;font-weight:900;color:var(--navy);margin:0 0 10px;letter-spacing:-0.5px;">${T.tit}</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 20px;">${T.txt}</p>
+      <button type="button" id="wrBtn" style="background:var(--navy);color:var(--white);border:none;border-radius:var(--r-pill);padding:13px 32px;font-family:var(--font);font-size:14px;font-weight:800;cursor:pointer;width:100%;">${T.btn}</button>
+    </div>`;
+  document.body.appendChild(ov);
+  document.getElementById('wrBtn').onclick=()=>{ ov.remove(); if(tipo==='no'&&cart.length) openPanel(); };
+}
+async function revisarRegresoWompi(){
+  const q=new URLSearchParams(location.search), id=q.get('id');
+  if(!id || !/^[\w-]{6,}$/.test(id)) return;
+  // quitar ?id= de la dirección para que al recargar no vuelva a salir el mensaje
+  q.delete('id'); q.delete('env');
+  history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+  let tx=null;
+  try{ const r=await fetch('https://production.wompi.co/v1/transactions/'+encodeURIComponent(id)); if(r.ok) tx=(await r.json()).data; }catch(e){}
+  const st=tx&&tx.status, ref=tx&&tx.reference;
+  if(st==='APPROVED'){ cart=[]; renderCart(); mostrarRegresoWompi('ok',ref); }
+  else if(st==='PENDING') mostrarRegresoWompi('proceso',ref);
+  else if(st==='DECLINED'||st==='VOIDED'||st==='ERROR') mostrarRegresoWompi('no',ref);
+  else mostrarRegresoWompi('duda',ref);
+}
+recuperarCarrito();
+revisarRegresoWompi();
+
 window.addEventListener('pageshow', function(){
   // Al volver de Wompi con «atrás», el botón queda listo otra vez
   enviandoPedido = false;
