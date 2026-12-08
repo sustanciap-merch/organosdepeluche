@@ -18,7 +18,7 @@ rep('</head>','<meta name="robots" content="noindex">\n<link rel="stylesheet" hr
 sub(r'<title>.*?</title>','<title>Vista previa · Inicio Sustancia P Merch</title>')
 rep('<a href="#catalogo">Catálogo</a>','<a href="#colecciones">Colecciones</a>\n    <a href="#catalogo">Catálogo</a>')
 # Paula (2026-12-05): menú como antes (Colecciones · Reseñas · Dónde llegamos · Contacto); inicio Colecciones → Reseñas → Mapa.
-sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#colecciones">Colecciones</a>\n    <a href="#testimonios">Reseñas</a>\n    <a href="#mapa">Dónde llegamos</a>\n    <a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20los%20%C3%B3rganos%20de%20peluche" target="_blank" rel="noopener">Contacto</a>\n  </div>')
+sub(r'<div class="nav-row">.*?</div>','<div class="nav-row">\n    <a href="#colecciones">Colecciones</a>\n    <a href="#testimonios">Reseñas</a>\n    <a href="#mapa">Dónde llegamos</a>\n    <a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20la%20tienda" target="_blank" rel="noopener">Contacto</a>\n  </div>')
 rep('<a href="#catalogo">Ver colección →</a>','<a href="#colecciones">Ver colecciones →</a>')
 rep('<a href="#catalogo" class="btn-hdr-green">Comprar ahora →</a>','<a href="#colecciones" class="btn-hdr-green">Comprar ahora →</a>')
 
