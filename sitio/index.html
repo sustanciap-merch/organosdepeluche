@@ -152,6 +152,20 @@ body{font-family:var(--font);color:var(--text);background:var(--white);overflow-
   padding:2px 10px;border-radius:60px;
 }
 .top-bar a{color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap;}
+.top-bar.tb-avance{flex-wrap:wrap;gap:6px 12px;padding:8px 16px 9px;}
+.tb-txt b{color:var(--white);}
+.tb-barra{display:block;flex:0 1 220px;min-width:140px;height:8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--white) 22%,transparent);overflow:hidden;}
+.hdr-barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--navy) 10%,transparent);pointer-events:none;}
+.hdr-barra[hidden]{display:none;}
+.hdr-barra i{display:block;height:100%;width:0;background:var(--green);transition:width .5s ease;}
+.tb-barra i{display:block;height:100%;border-radius:var(--r-pill);background:var(--green);transition:width .5s ease;}
+@media (prefers-reduced-motion:reduce){ .tb-barra i,.hdr-barra i{transition:none;} }
+.cp-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;}
+.cp-dos>div{border-radius:12px;padding:10px 12px;border:1.5px solid var(--border);background:var(--white);}
+.cp-dos>div.on{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 7%,var(--white));}
+.cp-dos small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.cp-dos b{display:block;font-size:18px;font-weight:900;color:var(--navy);margin-top:2px;}
+.cp-dos em{display:inline-block;margin-top:5px;font-style:normal;background:var(--green);color:var(--white);font-size:11px;font-weight:900;padding:2px 8px;border-radius:var(--r-pill);}
 
 /* ── HEADER — blanco sólido ── */
 header{
@@ -2833,6 +2847,11 @@ function renderCart(){
     if(mp.ok.length){
       pb.style.cssText='display:block;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:var(--white);font-size:12px;font-weight:700;text-align:center;padding:10px 16px;border-bottom:1px solid var(--border);';
       pb.innerHTML='🎉 <b style="color:var(--green);">¡Promo activa!</b> '+mp.ok.join(' · ')+mp.env+(mp.falta.length?'<br><span style="opacity:.8;font-weight:600;">💡 '+mp.falta[0]+'</span>':'');
+    } else if(organosQty()===1){
+      // Paula (2026-12-08): con 1 peluche, dos cajitas bien claras: «Llevas 1: $65.000» y «Si llevas 2: $125.000 + envío gratis»
+      const uno=cart.find(i=>!esPij(i)&&!esPan(i)).p;
+      pb.style.cssText='display:block;padding:10px;';
+      pb.innerHTML=`<div class="cp-dos"><div><small>Llevas 1</small><b>${fmt(uno)}</b></div><div class="on"><small>Si llevas 2</small><b>${fmt(PROMO_PAIR_PRICE)}</b>${envio()?'<em>🚚 Envío gratis</em>':''}</div></div>`;
     } else {
       pb.style.cssText='display:block;background:var(--off);color:var(--muted);font-size:11px;font-weight:700;text-align:center;padding:9px 16px;border-bottom:1px dashed var(--border);';
       pb.innerHTML='💡 '+(mp.falta[0]||'Elige tus productos')+mp.env;
@@ -2886,7 +2905,24 @@ function renderCart(){
     </div>`).join('');
 }
 
+// Barra de arriba (Paula, 2026-12-08): con el carrito vacío dice «Envío gratis desde $100.000»;
+// al agregar cosas se llena una barrita hasta el envío gratis.
+let topBarOriginal=null;
+function barraEnvio(){
+  const tb=document.querySelector('.top-bar'); if(!tb) return;
+  if(topBarOriginal===null) topBarOriginal=tb.innerHTML;
+  // y una rayita del mismo avance abajo del menú (que sí se queda pegado arriba al bajar)
+  const hd=document.querySelector('header'); let hb=document.getElementById('hdrBarra');
+  if(hd&&!hb){ hd.insertAdjacentHTML('beforeend','<span class="hdr-barra" id="hdrBarra" aria-hidden="true"><i></i></span>'); hb=document.getElementById('hdrBarra'); }
+  if(!cart.length){ tb.classList.remove('tb-avance'); tb.innerHTML=topBarOriginal; if(hb) hb.hidden=true; return; }
+  const st=subtotal(), pct=Math.min(100,Math.round(st/ENVIO_GRATIS_DESDE*100)), listo=!envio();
+  if(hb){ hb.hidden=false; hb.firstChild.style.width=pct+'%'; }
+  tb.classList.add('tb-avance');
+  tb.innerHTML=`<span class="tb-txt">${listo?'🎉 <b>¡Ya tienes envío gratis!</b>':'🚚 Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-st)+'</b> para el envío gratis'}</span>
+    <span class="tb-barra" role="progressbar" aria-label="Avance hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>`;
+}
 function updateFab(){
+  barraEnvio();
   const n=count(),t=sum();
   document.getElementById('fabN').textContent=n;
   const tv=document.getElementById('fabT');
