@@ -1727,7 +1727,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 </style>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="prueba/cine.css?v=1796307027">
-<link rel="stylesheet" href="prueba/merch.css?v=1796747474">
+<link rel="stylesheet" href="prueba/merch.css?v=1796749239">
 <link rel="stylesheet" href="prueba/cobertura.css?v=1796701375">
 <link rel="stylesheet" href="prueba/galeria.css?v=1796744453">
 <link rel="stylesheet" href="prueba/hero-cifras.css?v=1796703174">
@@ -1897,7 +1897,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div class="m1-tallas" id="m1Tallas" role="group" aria-label="Talla de la pañoleta"></div>
     </div>
     <div class="m1-guia" id="m1Guia" hidden>
-      <img src="fotos/maya/como-medir.jpg?v=2" alt="Manos midiendo la base del cuello de una perrita con un metro de costura, con dos dedos entre el metro y el cuello" loading="lazy">
+      <img src="fotos/maya/como-medir.jpg?v=3" alt="Dibujo de un perrito con un metro de costura que le da la vuelta completa a la base del cuello; en el detalle, dos dedos entre el metro y el cuello" loading="lazy">
       <div class="m1-guia-txt">
         <h3>Cómo medir el cuello</h3>
         <ol>
@@ -2999,21 +2999,6 @@ function closeCo(){
   if(btn){ btn.innerHTML='⚡ Pagar ahora'; btn.disabled=false; }
 }
 function closeCoIfBg(e){if(e.target===document.getElementById('coOv'))closeCo();}
-// Huellas de Meta (fbp = navegador, fbc = clic en un anuncio) para que n8n
-// le diga a Meta de qué anuncio vino la compra. Si el píxel está bloqueado,
-// el fbc se arma con el fbclid con el que llegó la clienta.
-(function(){
-  try{
-    const id=new URLSearchParams(location.search).get('fbclid');
-    if(id) sessionStorage.setItem('sp_fbc','fb.1.'+Date.now()+'.'+id);
-  }catch(e){}
-})();
-function metaIds(){
-  const leer=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';};
-  let fbc=leer('_fbc');
-  if(!fbc){try{fbc=sessionStorage.getItem('sp_fbc')||'';}catch(e){}}
-  return { fbp:leer('_fbp'), fbc, navegador:navigator.userAgent, pagina:location.origin+location.pathname };
-}
 async function pagarWompi(){
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'initiate_checkout' });
@@ -3059,8 +3044,7 @@ async function pagarWompi(){
         total_fmt: fmt(sum(false)),
         tipo: 'Pago anticipado',
         estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO'),
-        ...metaIds()
+        fecha: new Date().toLocaleString('es-CO')
       })
     }).catch(()=>{}); // No bloqueamos si n8n falla
 
@@ -3142,8 +3126,7 @@ async function pedirContraentrega(){
         total_fmt: fmt(totalContra),
         tipo: 'Contraentrega',
         estado: 'Pendiente',
-        fecha: new Date().toLocaleString('es-CO'),
-        ...metaIds()
+        fecha: new Date().toLocaleString('es-CO')
       })
     });
 

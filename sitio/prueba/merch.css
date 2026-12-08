@@ -156,7 +156,7 @@ a.col-card:hover .col-cta{color:var(--blue-acc-d);}
 .m1-talla.falta .m1-tallas button{border-color:var(--gold);}
 .m1-guia{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start;background:var(--white);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh);width:100%;}
 .m1-guia[hidden]{display:none;}
-.m1-guia img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);display:block;}
+.m1-guia img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--blue-pale);border-radius:var(--r);display:block;}
 .m1-guia h3{font-size:16px;font-weight:900;color:var(--navy);margin:0 0 8px;}
 .m1-guia ol{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:600;}
 .m1-guia ol b{color:var(--text);}
