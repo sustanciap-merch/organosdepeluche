@@ -339,3 +339,24 @@ for nombre,op in SALIDAS.items():
     open(nombre,'w',encoding='utf-8').write(s.replace('@@HERO@@',hero(op))); print(nombre)
 for viejo in [f'inicio-merch-{k}.html' for k in 'abcdef']:
     if os.path.exists(viejo): os.remove(viejo)  # vistas previas de comparación ya decididas
+
+# ── TIENDA (lo que se publica en merch.sustanciap.com) — 2026-12-08, Paula: «poner todo a funcionar con la landing nueva» ──
+# Es la vista previa elegida (hero D) pero con todo lo que la hace funcionar: Tag Manager, cobros (Wompi y contraentrega),
+# título real y sin «noindex». Vercel la sirve en «/» (sitio/vercel.json). index.html sigue siendo la base que se edita.
+base=open('index.html',encoding='utf-8',newline='').read().replace('\r\n','\n')
+t=s.replace('@@HERO@@',hero('d'))
+def quita(a,b,k=1):
+    global t
+    assert t.count(a)==k,(t.count(a),a[:70]); t=t.replace(a,b)
+gtm_head=re.search(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->\n',base,re.S).group(0)
+gtm_body=re.search(r'<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(noscript\) -->\n',base,re.S).group(0)
+titulo=re.search(r'<title>.*?</title>',base,re.S).group(0)
+quita('<meta name="robots" content="noindex">\n','')
+quita('<title>Vista previa · Inicio Sustancia P Merch</title>',titulo)
+quita("// Vista previa: aquí no se cobra ni se envían pedidos\nwindow.pagarWompi = window.pedirContraentrega = function(){\n  alert('Vista previa: aquí no se cobra ni se envían pedidos.');\n};\n",'')
+# Tag Manager en el mismo lugar que en index.html
+assert base.count(gtm_head+'</head>\n<body>\n'+gtm_body)==1  # en index.html va justo antes de </head> y justo después de <body>
+quita('</head>\n<body>\n','\n'+gtm_head+'</head>\n<body>\n'+gtm_body)
+assert t.count('GTM-WN76HX43')==2 and 'noindex' not in t and 'Vista previa: aquí no se cobra' not in t
+assert t.count('metaEvento(')==base.count('metaEvento(') and t.count('...metaIds()')==2
+open('tienda.html','w',encoding='utf-8').write(t); print('tienda.html (la que se publica)')

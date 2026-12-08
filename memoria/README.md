@@ -65,6 +65,8 @@ Resultado: descartadas por Paula (ver Decisiones).
 - El hero todavía habla solo de órganos de peluche; falta decidir el mensaje de la tienda única.
 
 ## Migración sin caídas
+- 2026-12-08 · **Vercel conectado.** Equipo paulaparradiaz-lab, proyecto `tienda-merch` (raíz `sitio`, rama de producción `tienda-merch`; la app de Vercel en GitHub solo ve el repositorio organosdepeluche). Dirección: tienda-merch.vercel.app. **Subir a `tienda-merch` publica al instante en la tienda nueva.**
+- 2026-12-08 · **Lo que ven las clientas en «/» es `sitio/tienda.html`** (`sitio/vercel.json`; `/index.html` redirige a «/»): la vista previa elegida (hero D) **con** Tag Manager, cobros y sin «noindex». Sale de `index.html` (la base que se edita) con `python3 prueba/build_merch.py` desde `sitio/`, igual que `inicio-merch.html`. Después de cambiar `index.html` o `prueba/*`: rearmar, revisar `tienda.html` y subir.
 1. ✅ Guardar el trabajo en GitHub (ramas `fix/colores-iris-carrito` y `tienda-merch`), sin tocar `main`.
 2. ✅ Armar la tienda única en `tienda-merch`.
 3. Conectar Vercel a este repositorio (raíz: `sitio`, rama: `tienda-merch`) y probar en la dirección `.vercel.app`, incluido un pedido de prueba.

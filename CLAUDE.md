@@ -18,7 +18,7 @@ Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué camb
 - Wompi: llave pública de producción en `index.html`; la firma de integridad la hace un Worker de Cloudflare (`wompi-firma…workers.dev`, acepta cualquier dominio). El monto sale de `sum(false)`.
 - Pedidos (Wompi y contraentrega): webhook de n8n `…/webhook/wompifirmaparaorganosdepeluchepedidos`, campo `productos` con nombre, talla/color y cantidad.
 - Contraentrega: +$5.000.
-- Tag Manager GTM-WN76HX43 solo en `index.html` (eventos `add_to_cart`, `initiate_checkout`).
+- Tag Manager GTM-WN76HX43 en `index.html` y `tienda.html` (no en vistas previas). Eventos `view_item`, `add_to_cart`, `initiate_checkout` con `meta` (producto, precio COP, categoría) vía `metaEvento()`. La compra (Purchase) la manda n8n, no el navegador. Los pedidos llevan fbp/fbc/navegador/pagina (`metaIds()`).
 - Para probar compras usa `prueba-cinematica.html` (cobros desactivados). No hagas pedidos reales ni envíes datos al webhook sin permiso.
 
 ## Precios (fuente de verdad: el código, sección «Precios» de `index.html`)
