@@ -27,7 +27,7 @@ hero='''<!-- PORTADA CINEMÁTICA -->
     <p>Órganos de peluche con rigor científico y ternura máxima. Relleno hipoalergénico y bordados a detalle. Para médicos, enfermeras, odontólogos, estudiantes de ciencias de la salud y cualquier curioso del cuerpo humano.</p>
     <div class="ch-btns"><a href="#catalogo" class="btn btn-green">Ver todos los órganos →</a><a href="#testimonios" class="btn ghost">Ver reseñas ★ 4.7</a></div>
     <div class="hero-metrics">
-      <div class="metric"><div class="metric-val">3.200+</div><div class="metric-label">Enviados</div></div>
+      <div class="metric"><div class="metric-val">4.200+</div><div class="metric-label">Enviados</div></div>
       <div class="metric"><div class="metric-val">4.7 ★</div><div class="metric-label">Calificación</div></div>
       <div class="metric"><div class="metric-val">1 día</div><div class="metric-label">Despacho</div></div>
       <div class="metric"><div class="metric-val">12</div><div class="metric-label">Modelos</div></div>
