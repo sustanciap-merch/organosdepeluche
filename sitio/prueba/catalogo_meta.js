@@ -2,7 +2,7 @@
 // Lee los productos, precios y fotos de tienda.html (lo que ve la clienta), así que si cambia un precio
 // basta volver a correrlo.  Uso, desde la carpeta sitio:  node prueba/catalogo_meta.js
 // Sale:  catalogo-meta.csv  (Meta lo lee todos los días en https://merch.sustanciap.com/catalogo-meta.csv)
-//        prueba/catalogo-fotos.tsv  (id → foto de la tienda; prueba/fotos_meta.swift la vuelve cuadrada en fotos/meta/)
+//        prueba/catalogo-fotos.tsv  (id → foto de la tienda; prueba/fotos_meta.swift la vuelve vertical 4:5 en fotos/meta/<id>-v.jpg)
 // El id de cada fila es el mismo que la tienda le manda a Meta (content_ids) en cada paso: así Meta sabe qué producto mostrar.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const SITIO = path.join(__dirname, '..');
@@ -25,7 +25,7 @@ const agregar = (p, { titulo, tipo, link, foto }) => {
     price: (oferta ? p.o : p.p) + ' COP',
     sale_price: oferta ? p.p + ' COP' : '',
     link,
-    image_link: BASE + 'fotos/meta/' + p.id + '.jpg',
+    image_link: BASE + 'fotos/meta/' + p.id + '-v.jpg', // «-v» = vertical 4:5 (nombre nuevo para que Meta no use la foto cuadrada guardada)
     brand: 'Sustancia P',
     product_type: tipo,
     custom_label_0: tipo,
