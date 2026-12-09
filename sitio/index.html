@@ -2022,7 +2022,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="cp-summary-row">
       <span>Envío</span>
-      <span class="cp-sum-val" id="cpEnvio">$15.000</span>
+      <span class="cp-sum-val" id="cpEnvio">$14.900</span>
     </div>
     <div class="cp-summary-row" id="cpPromoRow" style="display:none">
       <span>Descuento<small class="cp-sum-det" id="cpDescDet"></small></span>
@@ -2797,7 +2797,7 @@ function changeQ(key,d){
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PIJ_COMBO_PRICE  = 87000;   // suéter + pantalón
-const ENVIO            = 15000;   // si la compra no llega a $100.000
+const ENVIO            = 14900;   // si la compra no llega a $100.000 (Paula, 2026-12-08: antes $15.000)
 const ENVIO_GRATIS_DESDE = 100000; // envío gratis desde este valor (ya con promos)
 const CONTRA_FEE       = 5000;   // Paula (2026-12-08): se cobra, pero solo se menciona en la pantalla de pago contraentrega
 const rawTotal = () => cart.reduce((s,i)=>s+i.p*i.qty, 0);
@@ -2809,7 +2809,7 @@ const nPants = () => qtyDe(i=>esPij(i)&&i.tipo==='pants');
 const pijCombos = () => Math.min(nTops(), nPants());
 const promoActive = () => pijCombos() > 0;
 
-// Órganos: cada uno a su precio ($60.000), sin promo de 2 (Paula, 2026-12-08: 1 peluche = $60.000 + $15.000 de envío = $75.000;
+// Órganos: cada uno a su precio ($60.000), sin promo de 2 (Paula, 2026-12-08: 1 peluche = $60.000 + $14.900 de envío = $74.900;
 // con 2 la compra pasa de $100.000 y el envío sale gratis)
 const organosTotal = () => cart.filter(i=>!esPij(i)&&!esPan(i)).reduce((s,i)=>s+i.p*i.qty, 0);
 // Pijamas: cada suéter + pantalón = $87.000; lo que sobre, a precio normal
@@ -2818,7 +2818,7 @@ const pijTotal = () => {
   const pTop=PIJ.find(x=>x.tipo==='top').p, pPants=PIJ.find(x=>x.tipo==='pants').p;
   return c*PIJ_COMBO_PRICE + (nTops()-c)*pTop + (nPants()-c)*pPants;
 };
-// Envío: gratis desde $100.000 (ya con promos); si no, $15.000
+// Envío: gratis desde $100.000 (ya con promos); si no, $14.900
 // Pañoletas de la Colección Maya: siempre a su precio ($25.000), sin promo
 const panTotal = () => cart.filter(esPan).reduce((s,i)=>s+i.p*i.qty, 0);
 const subtotal = () => organosTotal()+pijTotal()+panTotal();
@@ -2886,7 +2886,7 @@ function renderCart(){
 
   document.getElementById('cpRawTotal').textContent = fmt(rawT);
   document.getElementById('cpTotal').textContent = fmt(total);
-  // El envío siempre se muestra en $15.000; si sale gratis, se descuenta abajo junto con la promo (Paula, 2026-12-08)
+  // El envío siempre se muestra en $14.900; si sale gratis, se descuenta abajo junto con la promo (Paula, 2026-12-08)
   const envGratis = !envio();
   document.getElementById('cpEnvio').textContent = fmt(ENVIO);
   document.getElementById('coTotalVal').textContent = fmt(total);

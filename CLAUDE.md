@@ -22,9 +22,9 @@ Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué camb
 - Para probar compras usa `prueba-cinematica.html` (cobros desactivados). No hagas pedidos reales ni envíes datos al webhook sin permiso.
 
 ## Precios (fuente de verdad: el código, sección «Precios» de `index.html`)
-- Órganos de peluche: todos a $60.000 (Paula, 2026-12-08); sin promo de 2. 1 solo = $60.000 + $15.000 de envío = $75.000; 2 = $120.000 con envío gratis.
+- Órganos de peluche: todos a $60.000 (Paula, 2026-12-08); sin promo de 2. 1 solo = $60.000 + $14.900 de envío = $74.900; 2 = $120.000 con envío gratis.
 - Pijamas (modelos Cardio, Neuro y General): suéter $45.000, pantalón $75.000; suéter + pantalón = $87.000 (Paula, 2026-12-08; antes $99.900).
-- Envío: gratis si la compra (ya con promos) llega a $100.000; si no, $15.000. Una pijama completa sola ($87.000) paga envío ($102.000 en total): decisión de Paula.
+- Envío: gratis si la compra (ya con promos) llega a $100.000; si no, $14.900 (Paula, 2026-12-08; antes $15.000, se igualó al anuncio en video). Una pijama completa sola ($87.000) paga envío ($101.900 en total): decisión de Paula.
 - Variantes (color de iris, talla) = renglones distintos en el carrito.
 - La «Pijama completa» (Cardio/Neuro/General) no es un producto aparte en el carrito: agrega el suéter y el pantalón con sus tallas y el carrito cobra $87.000.
 - Más vendidos, ventas y calificación: constantes `VENTAS`, `MAS_VENDIDOS`, `ORDEN_ORGANOS` y `CALIFICACION` en `index.html` (números de Paula, no inventar).
