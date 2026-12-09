@@ -618,7 +618,8 @@ h1 .c-navy{color:var(--navy);}
 .pp-comp-v{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;}
 .pp-comp-s{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.35;}
 .pp-comp-s b{color:var(--green-d);}
-.pp-comp-envio{display:inline-block;margin-top:6px;background:var(--green);color:var(--white);font-size:14px;font-weight:900;padding:4px 11px;border-radius:var(--r-pill);}
+.pp-comp-envio{display:inline-block;margin-top:6px;background:var(--green);color:var(--white);font-size:14px;font-weight:900;padding:4px 11px;border-radius:var(--r-pill);white-space:nowrap;}
+@media(max-width:420px){.pp-comp-envio{font-size:12.5px;padding:4px 9px;}}
 .pp-comp-tag{position:absolute;top:-10px;right:10px;background:var(--oferta);color:var(--navy);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:var(--r-pill);letter-spacing:.04em;white-space:nowrap;}
 .pp-seg{display:flex;flex-direction:column;gap:8px;min-width:0;border:1.5px dashed color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 5%,var(--white));border-radius:var(--r);padding:12px;}
 .pp-seg[hidden]{display:none;}
@@ -1170,7 +1171,7 @@ h1 .c-navy{color:var(--navy);}
   transition:all .15s;
 }
 .co-btn-contra:hover{background:var(--blue-d);}
-.co-btn-back{background:transparent;border:none;font-size:12px;color:var(--muted);cursor:pointer;width:100%;padding:8px;transition:color .14s;}
+.co-btn-back{background:transparent;border:none;font-family:var(--font);font-size:12px;color:var(--muted);cursor:pointer;width:100%;padding:8px;transition:color .14s;}
 .co-btn-back:hover{color:var(--text);}
 
 /* ── TOAST ── */
@@ -2148,7 +2149,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
         </label>
       </div>
       <button id="coBtnContra" onclick="pedirContraentrega()" disabled style="visibility:hidden;height:0;padding:0;margin:0;overflow:hidden;background:#1e90ff;color:#fff;border:none;border-radius:60px;width:100%;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:not-allowed;opacity:0.5;align-items:center;justify-content:center;gap:8px;display:flex;transition:all .15s;box-sizing:border-box;min-height:48px;">Confirmar pedido contraentrega</button>
-      <button class="co-btn-back" onclick="closeCo()">← Volver al carrito</button>
+      <button class="co-btn-back" onclick="closeCo();openPanel()">← Volver al carrito</button>
     </div>
   </div>
 </div>
@@ -2372,17 +2373,18 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
       <div class="footer-col">
         <h4>Tienda</h4>
         <ul>
-          <li><a href="#">Catálogo</a></li>
-          <li><a href="#">Novedades</a></li>
-          <li><a href="#">Ofertas</a></li>
+          <!-- Paula (2026-12-08): antes eran href="#" y no llevaban a nada -->
+          <li><a href="#colecciones">Catálogo</a></li>
+          <li><a href="#c-maya">Novedades</a></li><!-- lo más nuevo: la Colección Maya -->
+          <li><a href="#c-pijamas">Ofertas</a></li><!-- pijama completa: ahorras $33.000 -->
         </ul>
       </div>
       <div class="footer-col">
         <h4>Ayuda</h4>
         <ul>
-          <li><a href="#">Envíos</a></li>
-          <li><a href="#">Devoluciones</a></li>
-          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#mapa">Envíos</a></li>
+          <li><a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20quiero%20hacer%20un%20cambio%20o%20devoluci%C3%B3n" target="_blank" rel="noopener">Devoluciones</a></li>
+          <li><a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20la%20tienda" target="_blank" rel="noopener">Preguntas frecuentes</a></li>
           <li><a href="https://wa.me/573004067138?text=Hola%2C%20vengo%20del%20sitio%20web%20y%20tengo%20una%20pregunta%20sobre%20la%20tienda" target="_blank" rel="noopener">Contacto</a></li>
         </ul>
       </div>
@@ -2779,7 +2781,7 @@ function ppPromo(p){
     const lista=[p,...P.filter(x=>!esPij(x)&&!esPan(x)&&x.id!==p.id)].map(x=>({id:x.id,img:PIMGS[x.id],pos:'50% 0%',n:x.id===p.id?'Otro igual':x.n}));
     return `<div class="pp-comp" role="radiogroup" aria-label="¿Cuántos peluches?">
       ${tarjeta(1,'1 peluche',fmt(p.p),'','')}
-      ${tarjeta(2,'2 peluches',fmt(2*p.p),`${2*p.p>=ENVIO_GRATIS_DESDE?'<div class="pp-comp-envio">🚚 + Envío gratis</div>':''}`,'')}</div>
+      ${tarjeta(2,'2 peluches',fmt(2*p.p),`${2*p.p>=ENVIO_GRATIS_DESDE?'<div class="pp-comp-envio">🚚 Envío gratis</div>':''}`,'')}</div>
       <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu 2.º peluche · <b id="ppSegN">Otro ${p.n}</b></div>${fila(lista,'ppSegSel',p.id)}
         <div id="ppSegVar"></div></div>`;
   }
@@ -3035,7 +3037,7 @@ const promoDiscount = () => rawTotal() - organosTotal() - pijTotal() - panTotal(
 // Mensajes de promo para el carrito y el formulario
 function mensajePromo(){
   const o=organosQty(), c=pijCombos(), t=nTops(), pa=nPants(), ok=[], falta=[];
-  if(o===1) falta.push('Llevas <b>1 peluche: '+fmt(cart.find(i=>!esPij(i)&&!esPan(i)).p)+'</b><br>Si llevas <b>2</b>, el <b>envío es gratis</b>'); // Paula, 2026-12-08: sin promo de 2; llevar 2 da envío gratis
+  if(o===1&&envio()) falta.push('Llevas <b>1 peluche: '+fmt(cart.find(i=>!esPij(i)&&!esPan(i)).p)+'</b><br>Si llevas <b>2</b>, el <b>envío es gratis</b>'); // Paula, 2026-12-08: sin promo de 2; llevar 2 da envío gratis
   if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $87.000');
   if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$87.000</b>');
   else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$87.000</b>');
