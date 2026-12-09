@@ -28,6 +28,7 @@
   --border:     rgba(1,33,101,0.12);
   --gold:       #D97706;
   --foto-azul:  #3F9FE9; /* fondo azul de las fotos de producto */
+  --agotado:    #D64545; /* tallas agotadas */
   --oferta:     #FFD43B; /* sello de oferta (amarillo de los posts del catálogo) */
   --r:          14px;
   --r-sm:       8px;
@@ -587,7 +588,10 @@ h1 .c-navy{color:var(--navy);}
 .pp-vars{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
 .pp-vars button{min-width:44px;padding:7px 12px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-weight:800;font-size:14px;color:var(--navy);cursor:pointer;}
 .pp-vars button.on{background:var(--navy);color:var(--white);border-color:var(--navy);}
-.pp-vars button.agot{color:var(--muted);background:var(--white);border-style:dashed;text-decoration:line-through;cursor:not-allowed;opacity:.55;}
+.pp-vars button.agot{position:relative;overflow:hidden;color:var(--light);background:var(--off);border-color:var(--border);cursor:not-allowed;}
+.pp-vars button.agot::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:2px;background:var(--agotado);transform:rotate(-32deg);}
+.pp-agot-nota{margin-top:7px;font-size:13px;font-weight:800;color:var(--agotado);}
+.pp-agot-nota::before{content:'● ';font-size:10px;vertical-align:1px;}
 .pp-vars.falta button{border-color:var(--gold);}
 .pp-acc{display:flex;gap:8px;align-items:stretch;}
 .pp-cant{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-pill);overflow:hidden;}
@@ -2435,6 +2439,10 @@ const AGOTADAS={
 };
 const agotada=(id,t)=>!!t&&(AGOTADAS[id]||[]).includes(String(t).replace(/^Talla /,''));
 const btnAgot=(id,t)=>agotada(id,t)?` class="agot" disabled aria-label="Talla ${t}, agotada" title="Agotada"`:'';
+// Aviso en rojo bajo las tallas: «S y M agotadas · Quedan L y XL» (vacío si no hay agotadas)
+const yLista=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a.join('');
+const notaAgot=(id,ops)=>{ const ag=ops.filter(o=>agotada(id,o)), hay=ops.filter(o=>!agotada(id,o));
+  return ag.length?`${yLista(ag)} ${ag.length>1?'agotadas':'agotada'} · Quedan ${yLista(hay)}`:''; };
 const PIJ_MODELOS={
   Cardio:{sueter:'Suéter blanco con un corazón bordado',tela:'tela morada con corazones, electros y dibujos de cardiología'},
   Neuro:{sueter:'Suéter blanco con un cerebro bordado',tela:'tela blanca con cerebros, neuronas y dibujos de neurología'},
@@ -2689,7 +2697,7 @@ function openProduct(id,sinHistorial){
           <div><img src="${p.pants.foto}" alt="" style="object-position:50% 55%"><span><b>${p.pants.n}</b>${fmt(p.pants.p)} por separado</span></div></div>`:''}
         ${ppPromo(p)}
         ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
-          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false"${btnAgot(v.id,o)} onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div></div>`).join('')}
+          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false"${btnAgot(v.id,o)} onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div>${notaAgot(v.id,v.ops)?`<div class="pp-agot-nota">${notaAgot(v.id,v.ops)}</div>`:''}</div>`).join('')}
         <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
           <button class="pp-btn add" id="ppAdd" type="button" onclick="ppAgregar(false)">Agregar<span class="pp-lg"> al carrito</span></button>
           <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">Comprar<span class="pp-lg"> ahora</span></button></div>
@@ -2746,7 +2754,7 @@ function ppPromo(p){
     ${tarjeta(1,'Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','')}
     ${tarjeta(2,'Pijama completa',fmt(combo.p),`<div class="pp-comp-s">El ${nom} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'AHORRAS '+fmt(combo.o-combo.p))}</div>
     <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu ${nom} · <b id="ppSegN">${def.n}</b></div>${fila(otras.map(x=>({id:x.id,img:x.foto,pos:x.pos,n:x.modelo})),'ppOtraSel',def.id)}
-      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false"${btnAgot(def.id,t)} onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div></div>`;
+      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false"${btnAgot(def.id,t)} onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div><div class="pp-agot-nota" id="ppOtraNota"${notaAgot(def.id,TALLAS)?'':' hidden'}>${notaAgot(def.id,TALLAS)}</div></div>`;
 }
 function ppMarcar(cont,btn){ cont.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
 function ppModo(m){
@@ -2774,6 +2782,7 @@ function ppOtraSel(id,btn){
   document.querySelectorAll('#ppOtraT button').forEach(b=>{ const t=b.textContent, ag=agotada(id,t);
     b.disabled=ag; b.classList.toggle('agot',ag); ag?b.setAttribute('aria-label','Talla '+t+', agotada'):b.removeAttribute('aria-label'); b.title=ag?'Agotada':'';
     if(ag){ b.classList.remove('on'); b.setAttribute('aria-pressed',false); } });
+  const nota=document.getElementById('ppOtraNota'); if(nota){ nota.textContent=notaAgot(id,TALLAS); nota.hidden=!nota.textContent; }
 }
 function ppOtraTalla(t,btn){ pp.otraT=t; const g=btn.parentElement; g.classList.remove('falta'); ppMarcar(g,btn); }
 // Revisa y agrega «los 2» (devuelve false si falta algo por elegir)
