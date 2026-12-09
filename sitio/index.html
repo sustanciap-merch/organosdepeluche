@@ -3041,6 +3041,15 @@ function closeCoIfBg(e){
     if(id) sessionStorage.setItem('sp_fbc','fb.1.'+Date.now()+'.'+id);
   }catch(e){}
 })();
+// Qué productos lleva el pedido, para que n8n le diga a Meta qué se compró (catálogo / remarketing).
+// «id:cantidad» separados por coma, con los mismos id del catálogo de Meta (catalogo-meta.csv). Ej.: «1:2,101:1,201:1,301:1».
+// Si lleva suéter y pantalón del mismo modelo, suma también la pijama completa (301-303), que es la que se ve en los anuncios.
+function contenidoPedido(){
+  const q={};
+  cart.forEach(it=>{ q[it.id]=(q[it.id]||0)+it.qty; });
+  [101,102,103].forEach((top,i)=>{ const n=Math.min(q[top]||0,q[201+i]||0); if(n) q[301+i]=n; });
+  return Object.entries(q).map(([id,n])=>id+':'+n).join(',');
+}
 function metaIds(){
   const leer=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';};
   let fbc=leer('_fbc');
@@ -3121,6 +3130,7 @@ async function pagarWompi(){
       tipo: 'Pago anticipado',
       estado: 'Pendiente',
       fecha: new Date().toLocaleString('es-CO'),
+      contenido: contenidoPedido(),
       ...metaIds()
     }, 12000);
 
@@ -3197,6 +3207,7 @@ async function pedirContraentrega(){
       tipo: 'Contraentrega',
       estado: 'Pendiente',
       fecha: new Date().toLocaleString('es-CO'),
+      contenido: contenidoPedido(),
       ...metaIds()
     }, 20000);
 
