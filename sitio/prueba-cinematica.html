@@ -592,6 +592,11 @@ h1 .c-navy{color:var(--navy);}
 .pp-vars button.agot::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:2px;background:var(--agotado);transform:rotate(-32deg);}
 .pp-agot-nota{margin-top:7px;font-size:13px;font-weight:800;color:var(--agotado);}
 .pp-agot-nota::before{content:'● ';font-size:10px;vertical-align:1px;}
+.pp-sug{margin-top:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--blue-pale);}
+.pp-sug p{margin:0;font-size:13px;line-height:1.45;font-weight:700;color:var(--navy);}
+.pp-sug-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.pp-sug-btns button{padding:7px 12px;border-radius:var(--r-pill);border:1.5px solid var(--navy);background:var(--white);font-family:var(--font);font-weight:800;font-size:13px;color:var(--navy);cursor:pointer;}
+.pp-sug-btns button:hover{background:var(--navy);color:var(--white);}
 .pp-vars.falta button{border-color:var(--gold);}
 .pp-acc{display:flex;gap:8px;align-items:stretch;}
 .pp-cant{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-pill);overflow:hidden;}
@@ -2269,13 +2274,43 @@ const TALLAS=['S','M','L','XL'];
 // Tallas agotadas por prenda (id → tallas): se ven tachadas y no se pueden elegir. Cuando vuelvan, se borran de aquí.
 const AGOTADAS={
   101:['S','M'],   // Suéter Cardio: solo quedan L y XL (Paula, 2026-12-08). El pantalón Cardio sigue en todas.
+  103:['M'],       // Suéter General: sin talla M (Paula, 2026-12-08).
 };
 const agotada=(id,t)=>!!t&&(AGOTADAS[id]||[]).includes(String(t).replace(/^Talla /,''));
 const btnAgot=(id,t)=>agotada(id,t)?` class="agot" disabled aria-label="Talla ${t}, agotada" title="Agotada"`:'';
 // Aviso en rojo bajo las tallas: «S y M agotadas · Quedan L y XL» (vacío si no hay agotadas)
-const yLista=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a.join('');
+const yLista=(a,y=' y ')=>a.length>1?a.slice(0,-1).join(', ')+y+a[a.length-1]:a.join('');
 const notaAgot=(id,ops)=>{ const ag=ops.filter(o=>agotada(id,o)), hay=ops.filter(o=>!agotada(id,o));
   return ag.length?`${yLista(ag)} ${ag.length>1?'agotadas':'agotada'} · Quedan ${yLista(hay)}`:''; };
+// Si una prenda no tiene la talla, se sugiere la misma prenda de otro modelo que sí la tenga
+// (cualquier suéter + cualquier pantalón = pijama completa a $87.000). Paula, 2026-12-08.
+// modo: 'prod' = página de la prenda · 'combo' = pijama completa · 'otra' = selector de la otra prenda
+const altPrenda=id=>{ const p=PIJ.find(x=>x.id===id); if(!p) return [];
+  const ag=TALLAS.filter(t=>agotada(id,t)); if(!ag.length) return [];
+  return PIJ.filter(x=>x.tipo===p.tipo&&x.id!==id&&ag.every(t=>!agotada(x.id,t))); };
+function sugAgot(id,modo,pantsId){
+  const p=PIJ.find(x=>x.id===id), alt=altPrenda(id); if(!alt.length) return '';
+  const ag=TALLAS.filter(t=>agotada(id,t)), prenda=p.tipo==='top'?'suéter':'pantalón', otra=p.tipo==='top'?'pantalón':'suéter';
+  const quien=alt.length>1?`los ${prenda}es ${yLista(alt.map(x=>x.modelo))} sí la${ag.length>1?'s':''} tienen`:`el ${prenda} ${alt[0].modelo} sí la${ag.length>1?'s':''} tiene`;
+  const txt = modo==='combo' ? `¿Necesitas talla ${yLista(ag,' o ')}? Arma tu pijama con otro ${prenda}: ${quien}. Mismo precio, ${fmt(PIJ_COMBO_PRICE)}.`
+            : modo==='otra'  ? `¿Necesitas talla ${yLista(ag,' o ')}? ${quien[0].toUpperCase()+quien.slice(1)}, y la pijama sigue a ${fmt(PIJ_COMBO_PRICE)}.`
+            : `¿Necesitas talla ${yLista(ag,' o ')}? ${quien[0].toUpperCase()+quien.slice(1)}. Combínalo con cualquier ${otra}: la pijama completa sigue a ${fmt(PIJ_COMBO_PRICE)}.`;
+  const btn=x=> modo==='combo' ? `<button type="button" onclick="sugCombo(${pantsId},${x.id})">Armarla con el ${prenda} ${x.modelo} →</button>`
+              : modo==='otra'  ? `<button type="button" onclick="sugOtra(${x.id})">Cambiar al ${prenda} ${x.modelo}</button>`
+              : `<button type="button" onclick="openProduct(${x.id})">Ver ${prenda} ${x.modelo} →</button>`;
+  return `<div class="pp-sug"><p>💡 ${txt}</p><div class="pp-sug-btns">${alt.map(btn).join('')}</div></div>`;
+}
+// Desde la pijama completa: abre el pantalón en «Pijama completa» con el suéter sugerido ya elegido
+function sugCombo(pantsId,topId){
+  openProduct(pantsId); ppModo(2);
+  const b=[...document.querySelectorAll('#ppSeg .pp-seg-fila button')].find(x=>x.getAttribute('onclick')===`ppOtraSel(${topId},this)`);
+  if(b){ ppOtraSel(topId,b); document.getElementById('ppSeg').scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+// En el selector de la otra prenda: cambia al modelo sugerido
+function sugOtra(id){
+  const b=[...document.querySelectorAll('#ppSeg .pp-seg-fila button')].find(x=>x.getAttribute('onclick')===`ppOtraSel(${id},this)`);
+  if(b) ppOtraSel(id,b);
+}
 const PIJ_MODELOS={
   Cardio:{sueter:'Suéter blanco con un corazón bordado',tela:'tela morada con corazones, electros y dibujos de cardiología'},
   Neuro:{sueter:'Suéter blanco con un cerebro bordado',tela:'tela blanca con cerebros, neuronas y dibujos de neurología'},
@@ -2531,7 +2566,7 @@ function openProduct(id,sinHistorial){
           <div><img src="${p.pants.foto}" alt="" style="object-position:50% 55%"><span><b>${p.pants.n}</b>${fmt(p.pants.p)} por separado</span></div></div>`:''}
         ${ppPromo(p)}
         ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
-          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false"${btnAgot(v.id,o)} onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div>${notaAgot(v.id,v.ops)?`<div class="pp-agot-nota">${notaAgot(v.id,v.ops)}</div>`:''}</div>`).join('')}
+          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false"${btnAgot(v.id,o)} onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div>${notaAgot(v.id,v.ops)?`<div class="pp-agot-nota">${notaAgot(v.id,v.ops)}</div>${pij?sugAgot(v.id,combo?'combo':'prod',combo?p.pants.id:0):''}`:''}</div>`).join('')}
         <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
           <button class="pp-btn add" id="ppAdd" type="button" onclick="ppAgregar(false)">Agregar<span class="pp-lg"> al carrito</span></button>
           <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">Comprar<span class="pp-lg"> ahora</span></button></div>
@@ -2588,7 +2623,7 @@ function ppPromo(p){
     ${tarjeta(1,'Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','')}
     ${tarjeta(2,'Pijama completa',fmt(combo.p),`<div class="pp-comp-s">El ${nom} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'AHORRAS '+fmt(combo.o-combo.p))}</div>
     <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu ${nom} · <b id="ppSegN">${def.n}</b></div>${fila(otras.map(x=>({id:x.id,img:x.foto,pos:x.pos,n:x.modelo})),'ppOtraSel',def.id)}
-      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false"${btnAgot(def.id,t)} onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div><div class="pp-agot-nota" id="ppOtraNota"${notaAgot(def.id,TALLAS)?'':' hidden'}>${notaAgot(def.id,TALLAS)}</div></div>`;
+      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false"${btnAgot(def.id,t)} onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div><div class="pp-agot-nota" id="ppOtraNota"${notaAgot(def.id,TALLAS)?'':' hidden'}>${notaAgot(def.id,TALLAS)}</div><div id="ppOtraSug">${sugAgot(def.id,'otra')}</div></div>`;
 }
 function ppMarcar(cont,btn){ cont.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
 function ppModo(m){
@@ -2617,6 +2652,7 @@ function ppOtraSel(id,btn){
     b.disabled=ag; b.classList.toggle('agot',ag); ag?b.setAttribute('aria-label','Talla '+t+', agotada'):b.removeAttribute('aria-label'); b.title=ag?'Agotada':'';
     if(ag){ b.classList.remove('on'); b.setAttribute('aria-pressed',false); } });
   const nota=document.getElementById('ppOtraNota'); if(nota){ nota.textContent=notaAgot(id,TALLAS); nota.hidden=!nota.textContent; }
+  const sug=document.getElementById('ppOtraSug'); if(sug) sug.innerHTML=sugAgot(id,'otra');
 }
 function ppOtraTalla(t,btn){ pp.otraT=t; const g=btn.parentElement; g.classList.remove('falta'); ppMarcar(g,btn); }
 // Revisa y agrega «los 2» (devuelve false si falta algo por elegir)
