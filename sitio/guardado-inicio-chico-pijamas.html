@@ -515,7 +515,9 @@ h1 .c-navy{color:var(--navy);}
 .pst-x{white-space:nowrap;}
 /* celular: las reseñas/vendidos bajan a su propia línea, sin el punto */
 @media(max-width:640px){ .pcard .pst-dot{display:none;} .pcard .pst-x{flex-basis:100%;} }
-.pst .est{color:var(--gold);letter-spacing:1px;}
+.pst .est{position:relative;display:inline-block;color:color-mix(in srgb,var(--gold) 22%,transparent);letter-spacing:1px;}
+.pst .est>span{position:absolute;inset:0 auto 0 0;width:calc(var(--nota,5) / 5 * 100%);overflow:hidden;white-space:nowrap;color:var(--gold);}
+.pst .est::before{content:'★★★★★';}
 .pst b{color:var(--text);font-weight:900;}
 .mas-vend{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--navy);color:var(--white);font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:var(--r-pill);}
 .sello{position:absolute;top:10px;left:10px;z-index:2;width:62px;height:62px;border-radius:50%;background:var(--oferta);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;transform:rotate(-10deg);box-shadow:var(--sh-lg);}
@@ -2543,7 +2545,7 @@ function addMaya(id,talla){
 
 // ── Más vendidos, ventas y calificación ──
 // Datos de Paula (2026-12-04): más de 4.000 peluches vendidos; corazón ≈50 %, cerebro ≈30 %.
-// Pijamas: la más vendida es la Cardio. Calificación: la promedio de la tienda (4,7).
+// Pijamas: la más vendida es la Cardio. CALIFICACION = promedio de la tienda (4,7); cada producto usa la suya de RESENAS.
 const CALIFICACION = '4,7';
 const VENTAS = {1:3000, 2:1200};          // id → ventas aproximadas (se muestra «+3.000 vendidos»; corazón 3.000, Paula 2026-12-08)
 const MAS_VENDIDOS = [1,2,6, 301];         // Corazón, Cerebro, Neurona y la Pijama Cardio
@@ -2553,8 +2555,10 @@ P.sort((a,b)=>{ const r=x=>{ const i=ORDEN_ORGANOS.indexOf(x.id); return esPij(x
 // n = cuántas reseñas (se muestra «+n reseñas»), nota = promedio. Sin nota → la de la tienda. Sin n → no se muestra número.
 // Nunca inventar ni calcular estos números (Paula, 2026-12-05).
 const RESENAS = {
-  'Corazón':{}, 'Cerebro':{}, 'Neurona':{}, 'Pulmones':{}, 'Riñón':{}, 'Muela':{}, 'Hueso Fémur':{}, 'Útero':{}, 'Hígado':{}, 'Globo Ocular':{},
-  'Pijama Cardio':{}, 'Pijama Neuro':{}, 'Pijama General':{},   // el suéter y el pantalón usan las de su pijama
+  // Notas y reseñas de WhatsApp que eligió Paula (2026-12-10). Sin nota → no se muestran estrellas.
+  'Corazón':{nota:4.8,n:1000}, 'Cerebro':{nota:4.5,n:600}, 'Neurona':{nota:4.7,n:500}, 'Pulmones':{nota:4.4,n:300}, 'Riñón':{nota:4.5,n:200},
+  'Muela':{nota:5.0,n:200}, 'Hueso Fémur':{nota:4.3,n:188}, 'Útero':{}, 'Hígado':{}, 'Globo Ocular':{nota:4.9,n:200},
+  'Pijama Cardio':{nota:4.5,n:50}, 'Pijama Neuro':{nota:4.6,n:57}, 'Pijama General':{nota:4.4,n:45},   // el suéter y el pantalón usan las de su pijama
   'Pañoletas Maya':{}
 };
 const resenasDe = p => RESENAS[esPij(p)?'Pijama '+p.modelo:(p.cat==='panoletas'?'Pañoletas Maya':p.n)] || {};
@@ -2563,7 +2567,8 @@ const notaTxt = x => typeof x==='number' ? x.toFixed(1).replace('.',',') : x;
 const estrellas = (p,largo) => { const r=resenasDe(p), v=VENTAS[p.id], vend=v?`+${v.toLocaleString('es-CO')} vendid${esPij(p)?'as':'os'}`:'';
   const res=r.n?`+${r.n.toLocaleString('es-CO')} reseña${r.n===1?'':'s'}`:'';
   const extra=(largo?[res,vend]:[res||vend]).filter(Boolean).join(' · ');
-  return `<div class="pst"><span class="est">★★★★★</span><b>${notaTxt(r.nota??CALIFICACION)}</b>${extra?`<span class="pst-dot">·</span><span class="pst-x">${extra}</span>`:''}</div>`; };
+  if(!r.nota) return extra?`<div class="pst"><span class="pst-x">${extra}</span></div>`:'';   // sin nota propia: sin estrellas (no se usa la de la tienda)
+  return `<div class="pst"><span class="est" style="--nota:${r.nota}" aria-label="${notaTxt(r.nota)} de 5 estrellas"><span>★★★★★</span></span><b>${notaTxt(r.nota)}</b>${extra?`<span class="pst-dot">·</span><span class="pst-x">${extra}</span>`:''}</div>`; };
 const masVend = p => MAS_VENDIDOS.includes(p.id)?`<span class="mas-vend">★ Más vendid${esPij(p)?'a':'o'}</span>`:'';
 
 // ── Pijamas completas (suéter + pantalón del mismo modelo) ──

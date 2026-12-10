@@ -27,7 +27,7 @@ Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué camb
 - Envío: gratis si la compra (ya con promos) llega a $100.000; si no, $14.900 (Paula, 2026-12-08; antes $15.000, se igualó al anuncio en video). Una pijama completa sola ($87.000) paga envío ($101.900 en total): decisión de Paula.
 - Variantes (color de iris, talla) = renglones distintos en el carrito.
 - La «Pijama completa» (Cardio/Neuro/General) no es un producto aparte en el carrito: agrega el suéter y el pantalón con sus tallas y el carrito cobra $87.000.
-- Más vendidos, ventas y calificación: constantes `VENTAS`, `MAS_VENDIDOS`, `ORDEN_ORGANOS` y `CALIFICACION` en `index.html` (números de Paula, no inventar).
+- Más vendidos, ventas y calificación: constantes `VENTAS`, `MAS_VENDIDOS`, `ORDEN_ORGANOS` y `RESENAS` (nota y reseñas por producto; sin nota = sin estrellas) en `index.html` (números de Paula, no inventar). `CALIFICACION` (4,7) es solo el promedio de la tienda.
 
 ## Reglas de trabajo
 - Las imágenes deben verse como el producto real. ChatGPT puede limpiar fondos o ampliar bordes, pero no redibujar la felpa ni cambiar formas. Siempre mostrar antes/después.
