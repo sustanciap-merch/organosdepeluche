@@ -1800,7 +1800,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
 
 <!-- TOP BAR -->
 <div class="top-bar">
-  🚚 Envío gratis en compras desde $100.000 —
+  🚚 Envío gratis en compras desde $120.000 —
   <a href="#catalogo">Ver colección →</a>
 </div>
 
@@ -1854,7 +1854,7 @@ footer{background:var(--navy-d);padding:48px 48px 32px;color:white;}
     </div>
     <div>
       <div class="stat-val">Envío gratis</div>
-      <div class="stat-desc">Desde $100.000 · Toda Colombia</div>
+      <div class="stat-desc">Desde $120.000 · Toda Colombia</div>
     </div>
   </div>
 
@@ -2287,7 +2287,7 @@ const yLista=(a,y=' y ')=>a.length>1?a.slice(0,-1).join(', ')+y+a[a.length-1]:a.
 const notaAgot=(id,ops)=>{ const ag=ops.filter(o=>agotada(id,o)), hay=ops.filter(o=>!agotada(id,o));
   return ag.length?`${yLista(ag)} ${ag.length>1?'agotadas':'agotada'} · Quedan ${yLista(hay)}`:''; };
 // Si una prenda no tiene la talla, se sugiere la misma prenda de otro modelo que sí la tenga
-// (cualquier suéter + cualquier pantalón = pijama completa a $87.000). Paula, 2026-12-08.
+// (cualquier suéter + cualquier pantalón = pijama completa a $97.900). Paula, 2026-12-08.
 // modo: 'prod' = página de la prenda · 'combo' = pijama completa · 'otra' = selector de la otra prenda
 const altPrenda=id=>{ const p=PIJ.find(x=>x.id===id); if(!p) return [];
   const ag=TALLAS.filter(t=>agotada(id,t)); if(!ag.length) return [];
@@ -2326,8 +2326,8 @@ const PIJ_MODELOS={
 const pijItem=(id,tipo,modelo,p,pos,mas=[])=>{
   const top=tipo==='top', m=PIJ_MODELOS[modelo], nombre=(top?'sueter-':'pantalon-')+modelo.toLowerCase()+'.avif';
   return {id,cat:'pijamas',tipo,e:top?'👕':'👖',n:(top?'Suéter ':'Pantalón ')+modelo,c:'Pijama · '+(top?'Suéter':'Pantalón'),t:null,p,o:null,
-  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $87.000.'
-       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $87.000.',
+  d:top?m.sueter+', 100% algodón. Combínalo con cualquier pantalón: la pijama completa sale $97.900.'
+       :'Pantalón de pijama largo y elástico, '+m.tela+'. No destiñe. Combínalo con cualquier suéter: la pijama completa sale $97.900.',
   s:'',varLabel:'Talla',variantes:TALLAS.map(t=>'Talla '+t),modelo,
   foto:'fotos/pijamas/cama/'+nombre,pos:'50% 50%',
   ganchoFoto:{foto:'fotos/pijamas/gancho/'+nombre,pos:'50% 45%'},
@@ -2336,9 +2336,9 @@ const pijItem=(id,tipo,modelo,p,pos,mas=[])=>{
 };
 const fitCss = f => f&&f.fit==='contain' ? 'object-fit:contain;background:var(--white);padding:4%;' : '';
 const PIJ=[
-  pijItem(101,'top','Cardio',45000,'50% 30%'),
-  pijItem(102,'top','Neuro',45000,'50% 25%'),
-  pijItem(103,'top','General',45000,'50% 35%'),
+  pijItem(101,'top','Cardio',55000,'50% 30%'),
+  pijItem(102,'top','Neuro',55000,'50% 25%'),
+  pijItem(103,'top','General',55000,'50% 35%'),
   pijItem(201,'pants','Cardio',75000,'50% 80%'),
   pijItem(202,'pants','Neuro',75000,'50% 90%',[{foto:'fotos/pijamas/cuarto-blanco/pantalon-neuro-2.avif',pos:'50% 70%'}]),
   pijItem(203,'pants','General',75000,'50% 85%'),
@@ -2413,7 +2413,7 @@ const PIJ_COMBO_INFO = {
 };
 const COMBOS = ['Cardio','Neuro','General'].map((modelo,i)=>{
   const top=PIJ.find(x=>x.tipo==='top'&&x.modelo===modelo), pants=PIJ.find(x=>x.tipo==='pants'&&x.modelo===modelo), info=PIJ_COMBO_INFO[modelo];
-  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:87000 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
+  return {id:301+i,cat:'pijamas',tipo:'combo',modelo,n:'Pijama '+modelo,c:'Pijama completa',p:97900 /* = PIJ_COMBO_PRICE */,o:top.p+pants.p,
     foto:info.foto,pos:info.pos,incl:info.incl,top,pants,
     mas:[{foto:top.foto,pos:top.pos},{foto:pants.foto,pos:pants.pos},top.ganchoFoto,pants.ganchoFoto,top.modeloFoto,pants.modeloFoto],
     d:info.lema+' '+PIJ_MODELOS[modelo].sueter+', 100% algodón, y pantalón largo y elástico, '+PIJ_MODELOS[modelo].tela+'. No destiñe.'};
@@ -2546,8 +2546,8 @@ function openProduct(id,sinHistorial){
   const ahorro=p.o?p.o-p.p:0;
   const detalles = pij
     ? (combo? [PIJ_MODELOS[p.modelo].sueter+', 100% algodón, manga corta','Pantalón largo con resorte, tela que no destiñe',...pijDetalles(p.modelo)]
-             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $87.000']
-             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $87.000'])
+             : p.tipo==='top'? [PIJ_MODELOS[p.modelo].sueter,'100% algodón, manga corta',pijDetalles(p.modelo)[0],'Combínalo con cualquier pantalón: la pijama completa sale $97.900']
+             : ['Pantalón largo con resorte','Tela que no destiñe',pijDetalles(p.modelo)[1],'Combínalo con cualquier suéter: la pijama completa sale $97.900'])
     : FEATS_ORGANO;
   const res = RESENA_CLAVE[p.id] ? TESTIMONIOS.filter(t=>RESENA_CLAVE[p.id].test(t.text)).slice(0,3) : [];
   const rel = (pij ? [porId(1),porId(2),porId(6)] : [...[1,2,6].filter(x=>x!==p.id).map(porId),COMBOS[0]]).slice(0,3);
@@ -2691,7 +2691,7 @@ function ppAgregar(comprar){
   if(p.tipo==='combo'){
     addToCart(conVar(p.top,'Talla '+sel[0]),q,true);
     addToCart(conVar(p.pants,'Talla '+sel[1]),q,true);
-    metaEvento('add_to_cart',[{p,q}],p.p*q); // la pijama completa cuenta como un producto a $87.000
+    metaEvento('add_to_cart',[{p,q}],p.p*q); // la pijama completa cuenta como un producto a $97.900
   } else if(vars.length){
     const v=p.variantes.find(x=>x.replace(/^Talla /,'')===sel[0]);
     addToCart(conVar(p,v),q);
@@ -2842,9 +2842,9 @@ function changeQ(key,d){
   const it=cart.find(i=>i.key===key);if(!it)return;
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
-const PIJ_COMBO_PRICE  = 87000;   // suéter + pantalón
-const ENVIO            = 14900;   // si la compra no llega a $100.000 (Paula, 2026-12-08: antes $15.000)
-const ENVIO_GRATIS_DESDE = 100000; // envío gratis desde este valor (ya con promos)
+const PIJ_COMBO_PRICE  = 97900;   // suéter + pantalón (Paula, 2026-12-12: antes $87.000; suéter $55.000, envío gratis desde $120.000)
+const ENVIO            = 14900;   // si la compra no llega a $120.000 (Paula, 2026-12-08: antes $15.000)
+const ENVIO_GRATIS_DESDE = 120000; // envío gratis desde este valor (ya con promos)
 const CONTRA_FEE       = 5000;   // Paula (2026-12-08): se cobra, pero solo se menciona en la pantalla de pago contraentrega
 const rawTotal = () => cart.reduce((s,i)=>s+i.p*i.qty, 0);
 const totalQty = () => cart.reduce((s,i)=>s+i.qty, 0);
@@ -2856,15 +2856,15 @@ const pijCombos = () => Math.min(nTops(), nPants());
 const promoActive = () => pijCombos() > 0;
 
 // Órganos: cada uno a su precio ($60.000), sin promo de 2 (Paula, 2026-12-08: 1 peluche = $60.000 + $14.900 de envío = $74.900;
-// con 2 la compra pasa de $100.000 y el envío sale gratis)
+// con 2 la compra pasa de $120.000 y el envío sale gratis)
 const organosTotal = () => cart.filter(i=>!esPij(i)&&!esPan(i)).reduce((s,i)=>s+i.p*i.qty, 0);
-// Pijamas: cada suéter + pantalón = $87.000; lo que sobre, a precio normal
+// Pijamas: cada suéter + pantalón = $97.900; lo que sobre, a precio normal
 const pijTotal = () => {
   const c=pijCombos();
   const pTop=PIJ.find(x=>x.tipo==='top').p, pPants=PIJ.find(x=>x.tipo==='pants').p;
   return c*PIJ_COMBO_PRICE + (nTops()-c)*pTop + (nPants()-c)*pPants;
 };
-// Envío: gratis desde $100.000 (ya con promos); si no, $14.900
+// Envío: gratis desde $120.000 (ya con promos); si no, $14.900
 // Pañoletas de la Colección Maya: siempre a su precio ($25.000), sin promo
 const panTotal = () => cart.filter(esPan).reduce((s,i)=>s+i.p*i.qty, 0);
 const subtotal = () => organosTotal()+pijTotal()+panTotal();
@@ -2877,9 +2877,9 @@ const promoDiscount = () => rawTotal() - organosTotal() - pijTotal() - panTotal(
 function mensajePromo(){
   const o=organosQty(), c=pijCombos(), t=nTops(), pa=nPants(), ok=[], falta=[];
   if(o===1&&envio()) falta.push('Llevas <b>1 peluche: '+fmt(cart.find(i=>!esPij(i)&&!esPan(i)).p)+'</b><br>Si llevas <b>2</b>, el <b>envío es gratis</b>'); // Paula, 2026-12-08: sin promo de 2; llevar 2 da envío gratis
-  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $87.000');
-  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$87.000</b>');
-  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$87.000</b>');
+  if(c>0) ok.push(c+' pijama'+(c>1?'s':'')+' completa'+(c>1?'s':'')+' × $97.900');
+  if(t>pa) falta.push('Suma <b>un pantalón</b> y tu pijama completa sale <b>$97.900</b>');
+  else if(pa>t) falta.push('Suma <b>un suéter</b> y tu pijama completa sale <b>$97.900</b>');
   if(cart.length && envio()) falta.push('Te faltan <b>'+fmt(ENVIO_GRATIS_DESDE-subtotal())+'</b> para el <b>envío gratis</b>');
   const env = envio() ? '' : ' · Envío gratis'; // el costo del envío ya sale en el resumen; arriba solo lo que anima (Paula, 2026-12-08)
   return { ok, falta, env };
@@ -2973,7 +2973,7 @@ function renderCart(){
     </div>`).join('');
 }
 
-// Barra de arriba (Paula, 2026-12-08): con el carrito vacío dice «Envío gratis desde $100.000»;
+// Barra de arriba (Paula, 2026-12-08): con el carrito vacío dice «Envío gratis desde $120.000»;
 // al agregar cosas se llena una barrita hasta el envío gratis.
 let topBarOriginal=null;
 function barraEnvio(){
