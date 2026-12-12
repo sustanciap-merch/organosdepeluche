@@ -62,6 +62,9 @@ section[id]{scroll-margin-top:var(--hh)}
   .cine-on .ch-copy .section-tag{position:absolute;top:18px;left:0;right:0;margin:0 auto}
   .cine-on .ch-copy h1{position:absolute;top:56px;left:14px;right:14px;font-size:clamp(34px,11vw,48px)}
   .cine-on .ch-copy p{position:absolute;left:22px;right:22px;bottom:218px;margin:0}
+  /* Escondidas desde el primer instante (aparecen al deslizar): antes se veían un momento al cargar
+     y luego desaparecían, como una tablita blanca en el hero (Paula, 2026-12-12) */
+  .cine-on .ch-copy p,.cine-on .ch-copy .hero-metrics{visibility:hidden;opacity:0}
   .cine-on .ch-copy .hero-metrics{position:absolute;left:14px;right:14px;bottom:150px;margin:0;max-width:none;display:grid;grid-template-columns:repeat(4,1fr)}
   .cine-on .ch-copy .metric{padding:10px 4px;border-top:none;border-right:1px solid var(--border)}
   .cine-on .ch-copy .metric:last-child{border-right:none}
