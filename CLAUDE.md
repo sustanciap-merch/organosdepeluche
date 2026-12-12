@@ -26,6 +26,7 @@ Dueña: Paula. Escribe en español sencillo y sin tecnicismos; explica qué camb
 - Pijamas (modelos Cardio, Neuro y General): suéter $45.000, pantalón $75.000; suéter + pantalón = $87.000 (Paula, 2026-12-08; antes $99.900).
 - Envío: gratis si la compra (ya con promos) llega a $100.000; si no, $14.900 (Paula, 2026-12-08; antes $15.000, se igualó al anuncio en video). Una pijama completa sola ($87.000) paga envío ($101.900 en total): decisión de Paula.
 - Variantes (color de iris, talla) = renglones distintos en el carrito.
+- **Inventario de pijamas** (Paula, 2026-12-12): hoja «Pedidos Github», pestaña «Inventario». Paula solo cambia «Inicial» (pijamas completas = 1 suéter + 1 pantalón); «Vendidos» se calcula solo con pedidos «Pagado»/«Confirmado» desde la referencia de la celda K2. Tallas con «/» comparten unidades. Solo esa pestaña está «Publicada en la Web» como CSV (`INV_URL` en `tienda.html`); los pedidos NO. La tienda tacha lo que está en 0, muestra «Quedan X pijamas completas» y no deja agregar de más; si la hoja falla usa `INV_RESPALDO`. Los cambios tardan ~5 min en llegar a la tienda. Ya no se usa `AGOTADAS` a mano.
 - La «Pijama completa» (Cardio/Neuro/General) no es un producto aparte en el carrito: agrega el suéter y el pantalón con sus tallas y el carrito cobra $87.000.
 - Más vendidos, ventas y calificación: constantes `VENTAS`, `MAS_VENDIDOS`, `ORDEN_ORGANOS` y `RESENAS` (nota y reseñas por producto; sin nota = sin estrellas) en `index.html` (números de Paula, no inventar). `CALIFICACION` (4,7) es solo el promedio de la tienda.
 

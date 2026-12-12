@@ -593,6 +593,9 @@ h1 .c-navy{color:var(--navy);}
 .pp-vars button.agot{position:relative;overflow:hidden;color:var(--light);background:var(--off);border-color:var(--border);cursor:not-allowed;}
 .pp-vars button.agot::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:2px;background:var(--agotado);transform:rotate(-32deg);}
 .pp-agot-nota{margin-top:7px;font-size:13px;font-weight:800;color:var(--agotado);}
+.pp-stock{margin-top:8px;font-size:14px;font-weight:800;color:var(--green-d);}
+.pp-stock::before{content:'● ';font-size:10px;vertical-align:1px;}
+.pp-stock.cero{color:var(--agotado);}
 .pp-agot-nota::before{content:'● ';font-size:10px;vertical-align:1px;}
 .pp-sug{margin-top:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--blue-pale);}
 .pp-sug p{margin:0;font-size:13px;line-height:1.45;font-weight:700;color:var(--navy);}
@@ -2452,18 +2455,74 @@ const P=[
 
 // ── PIJAMAS ──
 // Fotos reales del catálogo de Canva (memoria/material-ia/pijamas-canva/paneles).
-const TALLAS=['S','M','L','XL'];
-// Tallas agotadas por prenda (id → tallas): se ven tachadas y no se pueden elegir. Cuando vuelvan, se borran de aquí.
-const AGOTADAS={
-  101:['S','M'],   // Suéter Cardio: solo quedan L y XL (Paula, 2026-12-08). El pantalón Cardio sigue en todas.
-  103:['M'],       // Suéter General: sin talla M (Paula, 2026-12-08).
+const TALLAS=['S','M','L','XL','XXL'];
+// ── INVENTARIO de pijamas (Paula, 2026-12-12) ──
+// Vive en la hoja «Pedidos Github», pestaña «Inventario»: Inicial − pedidos «Pagado»/«Confirmado» = Quedan.
+// La tienda lee esa pestaña publicada como CSV. Tallas con «/» comparten unidades (S/M = S o M).
+// Talla que no aparece = 0 (agotada). Si la hoja no responde, se usa INV_RESPALDO (las cantidades iniciales).
+// Enlace CSV de «Publicar en la Web» (solo la pestaña «Inventario»; los pedidos NO están publicados). Paula, 2026-12-12.
+const INV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vTurfSvDq4h0seEcFb6nKTm9wEYuO4D3OnOeA6ayaZZYZa0EcEPLlP1ubE09XsJZ9dxfwn0cJozfR2p/pub?gid=777001&single=true&output=csv';
+const INV_RESPALDO={
+  101:[['S/M',16],['L',0],['XL',1],['XXL',1]], 201:[['S/M',16],['L',0],['XL',1],['XXL',1]],   // Cardio
+  103:[['S/M',10],['L/XL',1]],                 203:[['S/M',10],['L/XL',1]],                   // General
+  102:[['S',0],['M',0],['L',0],['XL',1],['XXL',1]], 202:[['S',0],['M',0],['L',0],['XL',1],['XXL',1]], // Neuro
 };
-const agotada=(id,t)=>!!t&&(AGOTADAS[id]||[]).includes(String(t).replace(/^Talla /,''));
+const invArmar=o=>{ const r={}; Object.keys(o).forEach(id=>{ r[id]=o[id].map(([t,q])=>({t:t.split('/').map(s=>s.trim()),q})); }); return r; };
+let INV=invArmar(INV_RESPALDO);
+const tallaDe=t=>String(t||'').replace(/^Talla /,'');
+const invGrupo=(id,t)=>(INV[id]||[]).find(g=>g.t.includes(tallaDe(t)));
+// Cuántas quedan para agregar (descuenta lo que ya está en el carrito). Sin inventario (órganos, pañoletas) = sin límite.
+function disponible(id,t){
+  if(!INV[id]) return Infinity;
+  const g=invGrupo(id,t); if(!g) return 0;
+  const enCarrito=cart.filter(i=>i.id===id&&g.t.includes(tallaDe(i.varSeleccionada))).reduce((s,i)=>s+i.qty,0);
+  return g.q-enCarrito;
+}
+// Pijamas completas que quedan de un modelo: por cada grupo de tallas, lo que alcance para suéter + pantalón
+const completas=c=>(INV[c.top.id]||[]).reduce((s,g)=>{ const h=(INV[c.pants.id]||[]).find(x=>x.t.join('/')===g.t.join('/')); return s+Math.max(0,Math.min(g.q,h?h.q:0)); },0);
+const completasTxt=c=>{ const n=completas(c); return n<=0?'Agotada por ahora':n===1?'Queda 1 pijama completa':`Quedan ${n} pijamas completas`; };
+// CSV de Google (con comillas) → filas
+function csvFilas(txt){ const f=[]; let r=[],c='',q=false;
+  for(let i=0;i<txt.length;i++){ const ch=txt[i];
+    if(q){ if(ch==='"'){ if(txt[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=ch; }
+    else if(ch==='"') q=true; else if(ch===','){ r.push(c); c=''; }
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&txt[i+1]==='\n') i++; r.push(c); f.push(r); r=[]; c=''; }
+    else c+=ch; }
+  if(c||r.length){ r.push(c); f.push(r); } return f; }
+// Lee la hoja. Solo reemplaza las prendas que llegan completas y con números; si algo falla, queda el respaldo.
+function cargarInventario(){
+  if(!INV_URL||!window.fetch) return;
+  const ctl=window.AbortController?new AbortController():null; const t=setTimeout(()=>ctl&&ctl.abort(),6000);
+  fetch(INV_URL+(INV_URL.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/60000),{signal:ctl&&ctl.signal,cache:'no-store'})
+    .then(r=>{ if(!r.ok) throw new Error('inventario '+r.status); return r.text(); })
+    .then(txt=>{
+      const nuevo={}, malas=new Set();
+      csvFilas(txt).slice(1).forEach(f=>{ const id=+f[3], tallas=(f[2]||'').trim(), crudo=String(f[6]||'').trim();
+        if(!INV_RESPALDO[id]||!tallas) return;
+        if(!/^-?\d+$/.test(crudo)){ malas.add(String(id)); return; }   // celda con error (#REF!, vacía…): esa prenda se queda con el respaldo
+        (nuevo[id]=nuevo[id]||[]).push([tallas,+crudo]); });
+      const listo=invArmar(nuevo); let cambio=false;
+      Object.keys(listo).forEach(id=>{ if(malas.has(id)) return; INV[id]=listo[id]; cambio=true; });
+      if(cambio) ajustarCarrito();
+      if(cambio && typeof pp!=='undefined' && pp && pp.p && esPij(pp.p) && !Object.keys(pp.sel||{}).length) openProduct(pp.p.id,true);
+    })
+    .catch(()=>{})   // sin conexión con la hoja: se queda el respaldo, la compra sigue igual
+    .finally(()=>clearTimeout(t));
+}
+// Si el carrito guardado tiene más pijamas de las que quedan, se baja a lo que hay (y se avisa)
+function ajustarCarrito(){
+  const todo=cart; let bajo=false; cart=[];
+  todo.forEach(it=>{ const d=disponible(it.id,it.varSeleccionada), n=Math.min(it.qty,d);
+    if(n<it.qty) bajo=true; if(n>0) cart.push({...it,qty:n}); });
+  if(bajo){ renderCart(); showToast('Ajustamos tu carrito: algunas tallas ya no tienen tantas unidades'); }
+}
+const AGOTADAS={};   // (antes se escribían a mano; ahora manda el inventario)
+const agotada=(id,t)=>!!t&&(INV[id]?disponible(id,t)<=0:(AGOTADAS[id]||[]).includes(tallaDe(t)));
 const btnAgot=(id,t)=>agotada(id,t)?` class="agot" disabled aria-label="Talla ${t}, agotada" title="Agotada"`:'';
 // Aviso en rojo bajo las tallas: «S y M agotadas · Quedan L y XL» (vacío si no hay agotadas)
 const yLista=(a,y=' y ')=>a.length>1?a.slice(0,-1).join(', ')+y+a[a.length-1]:a.join('');
 const notaAgot=(id,ops)=>{ const ag=ops.filter(o=>agotada(id,o)), hay=ops.filter(o=>!agotada(id,o));
-  return ag.length?`${yLista(ag)} ${ag.length>1?'agotadas':'agotada'} · Quedan ${yLista(hay)}`:''; };
+  return !ag.length?'':!hay.length?'Agotada en todas las tallas':`${yLista(ag)} ${ag.length>1?'agotadas':'agotada'} · Quedan ${yLista(hay)}`; };
 // Si una prenda no tiene la talla, se sugiere la misma prenda de otro modelo que sí la tenga
 // (cualquier suéter + cualquier pantalón = pijama completa a $87.000). Paula, 2026-12-08.
 // modo: 'prod' = página de la prenda · 'combo' = pijama completa · 'otra' = selector de la otra prenda
@@ -2744,6 +2803,7 @@ function openProduct(id,sinHistorial){
         <h1>${p.n}</h1>
         ${estrellas(p,true)}
         <div class="pp-precio"><span class="p">${fmt(p.p)}</span>${p.o?`<s>${fmt(p.o)}</s><span class="pp-ahorro">Ahorras ${fmt(ahorro)}</span>`:''}</div>
+        ${combo?`<div class="pp-stock${completas(p)>0?'':' cero'}">${completasTxt(p)}</div>`:''}
         <p class="pp-desc">${p.d}</p>
         ${combo?`<div class="pp-incl">
           <div><img src="${p.top.foto}" alt="" style="object-position:55% 60%"><span><b>${p.top.n}</b>${fmt(p.top.p)} por separado</span></div>
@@ -2854,6 +2914,7 @@ function ppAgregarDos(){
   }
   if(!pp.otraT) return falta('ppOtraT','Elige la talla del '+(p.tipo==='top'?'pantalón':'suéter'));
   const o=porId(pp.otra);
+  if(!hayStock([[conVar(p,'Talla '+sel[0]),1],[conVar(o,'Talla '+pp.otraT),1]])) return false;   // las 2 o ninguna
   addToCart(conVar(p,'Talla '+sel[0]),1);
   addToCart(conVar(o,'Talla '+pp.otraT),1);
   return true;
@@ -2866,6 +2927,7 @@ function ppAgregar(comprar){
   if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
   const conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
   if(p.tipo==='combo'){
+    if(!hayStock([[conVar(p.top,'Talla '+sel[0]),q],[conVar(p.pants,'Talla '+sel[1]),q]])) return;   // suéter y pantalón, o ninguno
     addToCart(conVar(p.top,'Talla '+sel[0]),q,true);
     addToCart(conVar(p.pants,'Talla '+sel[1]),q,true);
     metaEvento('add_to_cart',[{p,q}],p.p*q); // la pijama completa cuenta como un producto a $87.000
@@ -2986,8 +3048,15 @@ function quickAdd(id){
 // CART
 // Cada variante es un renglón distinto del carrito
 const cartKey=p=>p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id);
+// ¿Alcanza el inventario? (lista de [prenda, cantidad]); avisa y devuelve false si no
+function hayStock(lista){
+  for(const [x,q] of lista){ const d=disponible(x.id,x.varSeleccionada);
+    if(d<q){ showToast(d<=0?`${x.n}: agotada`:`${x.n}: solo ${d===1?'queda 1':'quedan '+d}`); return false; } }
+  return true;
+}
 function addToCart(p,q,sinEvento){
   if(agotada(p.id,p.varSeleccionada)){ showToast('Esa talla está agotada'); return; }
+  if(!hayStock([[p,q]])) return;
   const key=cartKey(p);
   const ex=cart.find(i=>i.key===key);
   ex?ex.qty+=q:cart.push({...p,key,qty:q});
@@ -3017,6 +3086,7 @@ function cpElegirVar(k){ const x=porId(cpElegir.id), v=x.variantes[k]; cpElegir.
 function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
 function changeQ(key,d){
   const it=cart.find(i=>i.key===key);if(!it)return;
+  if(d>0&&disponible(it.id,it.varSeleccionada)<d){ showToast('No hay más unidades en esa talla'); return; }
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PIJ_COMBO_PRICE  = 87000;   // suéter + pantalón
@@ -3558,9 +3628,11 @@ function recuperarCarrito(){
     g.items.forEach(({id,v,q})=>{
       const p=porId(id)||(typeof MAYA!=='undefined'&&MAYA.find(x=>x.id===id)); if(!p||!(q>0)) return;
       if(v && !(p.variantes||[]).includes(v)) return;   // talla/color que ya no existe
-      if(agotada(id,v)) return;                          // talla agotada
       const it=v?{...p,varSeleccionada:v,n:p.n+' · '+v}:{...p};
-      items.push({...it,key:cartKey(it),qty:Math.min(q,20)});
+      // talla agotada o con menos unidades de las guardadas: se ajusta a lo que hay (cuenta lo ya recuperado)
+      const prev=cart; cart=items; const d=disponible(id,v); cart=prev;
+      const n=Math.min(q,20,d); if(!(n>0)) return;
+      items.push({...it,key:cartKey(it),qty:n});
     });
     if(items.length){ cart=items; carritoListo=true; renderCart(); }
   }catch(e){}
@@ -3602,6 +3674,7 @@ async function revisarRegresoWompi(){
   else mostrarRegresoWompi('duda',ref);
 }
 recuperarCarrito();
+cargarInventario();
 revisarRegresoWompi();
 
 window.addEventListener('pageshow', function(){
