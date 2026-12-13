@@ -3597,7 +3597,7 @@ function mkCard(t) {
     ${t.real ? `<div class="tcard-real-tag">💬 Mensaje de ${/Instagram/.test(t.role)?'Instagram':'WhatsApp'}</div>` : `<div class="tcard-stars">${t.stars}</div>`}
     <p class="tcard-quote">${t.text}</p>
     <div class="tcard-author">
-      ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" loading="lazy">` : t.real ? `<div class="tcard-foto tcard-icono" aria-hidden="true">${t.icono}</div>` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
+      ${t.foto ? `<img class="tcard-foto" src="fotos/resenas/${t.foto}.jpg" alt="Foto que mandó el cliente" decoding="async">` : t.real ? `<div class="tcard-foto tcard-icono" aria-hidden="true">${t.icono}</div>` : `<div class="tcard-avatar ${t.av}">${t.emoji}</div>`}
       <div>
         <div class="tcard-author-name">${t.name}</div>
         <div class="tcard-author-role">${t.role}</div>
