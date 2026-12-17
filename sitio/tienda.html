@@ -29,6 +29,9 @@
   --gold:       #D97706;
   --foto-azul:  #3F9FE9; /* fondo azul de las fotos de producto */
   --agotado:    #D64545; /* tallas agotadas */
+  --lote:       #0B6FD6; /* tallas agotadas que salen del nuevo lote (despacho en 10 días) */
+  --lote-l:     #EAF3FF;
+  --lote-b:     #AACDF1;
   --oferta:     #FFD43B; /* sello de oferta (amarillo de los posts del catálogo) */
   --r:          14px;
   --r-sm:       8px;
@@ -592,11 +595,28 @@ h1 .c-navy{color:var(--navy);}
 .pp-vars button.on{background:var(--navy);color:var(--white);border-color:var(--navy);}
 .pp-vars button.agot{position:relative;overflow:hidden;color:var(--light);background:var(--off);border-color:var(--border);cursor:not-allowed;}
 .pp-vars button.agot::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:2px;background:var(--agotado);transform:rotate(-32deg);}
-.pp-agot-nota{margin-top:7px;font-size:13px;font-weight:800;color:var(--agotado);}
+.pp-agot-nota{margin-top:7px;font-size:13px;font-weight:800;color:var(--lote);display:flex;gap:6px;align-items:flex-start;}
+/* Tallas agotadas que se venden igual, con despacho en 10 días (Paula, 2026-12-16: diseño «10B» azul claro) */
+.pp-vars button.lote{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;padding:5px 12px;background:var(--lote-l);border-color:var(--lote-b);color:var(--navy);}
+.pp-vars button.lote small{font-size:10px;font-weight:900;margin-top:2px;color:var(--lote);}
+.pp-vars button.lote.on{background:var(--lote);border-color:var(--lote);color:var(--white);}
+.pp-vars button.lote.on small{color:var(--white);}
+.pp-lote{margin:14px 0 2px;border:1.5px solid var(--lote);border-radius:12px;background:var(--white);overflow:hidden;}
+.pp-lote-hd{display:flex;gap:8px;align-items:center;background:var(--lote);color:var(--white);font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;}
+.pp-lote-i{display:inline-flex;width:18px;height:18px;flex-shrink:0;border-radius:50%;background:var(--white);color:var(--lote);font-size:12px;font-weight:900;font-style:italic;align-items:center;justify-content:center;}
+.pp-lote-bd{padding:13px 14px;}
+.pp-lote-bd b.t{display:block;font-size:19px;font-weight:900;color:var(--lote);}
+.pp-lote-bd p{margin:4px 0 0;font-size:13.5px;line-height:1.45;font-weight:700;color:var(--muted);}
+.pp-lote-ok{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:10px;background:var(--lote-l);border:1.5px solid var(--lote-b);font-size:14px;font-weight:800;color:var(--navy);cursor:pointer;}
+.pp-lote-ok input{width:22px;height:22px;flex-shrink:0;margin:0;accent-color:var(--lote);}
+.pp-lote.falta{animation:loteSacude .35s;} .pp-lote.falta .pp-lote-ok{border-color:var(--lote);box-shadow:0 0 0 3px rgba(11,111,214,.2);}
+@keyframes loteSacude{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pp-conf div.lote{background:var(--lote-l);border:1.5px solid var(--lote-b);color:var(--lote);font-weight:900;}
+.ci-lote{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:var(--r-pill);background:var(--lote-l);border:1.5px solid var(--lote-b);color:var(--lote);font-size:11px;font-weight:900;}
 .pp-stock{margin-top:8px;font-size:14px;font-weight:800;color:var(--green-d);}
 .pp-stock::before{content:'● ';font-size:10px;vertical-align:1px;}
-.pp-stock.cero{color:var(--agotado);}
-.pp-agot-nota::before{content:'● ';font-size:10px;vertical-align:1px;}
+.pp-stock.cero{color:var(--lote);}
+.pp-agot-nota::before{content:'i';display:inline-flex;width:16px;height:16px;flex-shrink:0;border-radius:50%;background:var(--lote);color:var(--white);font-size:11px;font-weight:900;font-style:italic;align-items:center;justify-content:center;margin-top:1px;}
 .pp-sug{margin-top:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--blue-pale);}
 .pp-sug p{margin:0;font-size:13px;line-height:1.45;font-weight:700;color:var(--navy);}
 .pp-sug-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
@@ -2475,12 +2495,12 @@ const invGrupo=(id,t)=>(INV[id]||[]).find(g=>g.t.includes(tallaDe(t)));
 function disponible(id,t){
   if(!INV[id]) return Infinity;
   const g=invGrupo(id,t); if(!g) return 0;
-  const enCarrito=cart.filter(i=>i.id===id&&g.t.includes(tallaDe(i.varSeleccionada))).reduce((s,i)=>s+i.qty,0);
+  const enCarrito=cart.filter(i=>i.id===id&&!i.lote&&g.t.includes(tallaDe(i.varSeleccionada))).reduce((s,i)=>s+i.qty,0);
   return g.q-enCarrito;
 }
 // Pijamas completas que quedan de un modelo: por cada grupo de tallas, lo que alcance para suéter + pantalón
 const completas=c=>(INV[c.top.id]||[]).reduce((s,g)=>{ const h=(INV[c.pants.id]||[]).find(x=>x.t.join('/')===g.t.join('/')); return s+Math.max(0,Math.min(g.q,h?h.q:0)); },0);
-const completasTxt=c=>{ const n=completas(c); return n<=0?'Agotada por ahora':n===1?'Queda 1 pijama completa':`Quedan ${n} pijamas completas`; };
+const completasTxt=c=>{ const n=completas(c); return n<=0?`Agotada · se despacha nuevamente en ${LOTE_DIAS} días`:n===1?'Queda 1 pijama completa':`Quedan ${n} pijamas completas`; };
 // CSV de Google (con comillas) → filas
 function csvFilas(txt){ const f=[]; let r=[],c='',q=false;
   for(let i=0;i<txt.length;i++){ const ch=txt[i];
@@ -2512,17 +2532,37 @@ function cargarInventario(){
 // Si el carrito guardado tiene más pijamas de las que quedan, se baja a lo que hay (y se avisa)
 function ajustarCarrito(){
   const todo=cart; let bajo=false; cart=[];
-  todo.forEach(it=>{ const d=disponible(it.id,it.varSeleccionada), n=Math.min(it.qty,d);
+  todo.forEach(it=>{ if(it.lote){ cart.push(it); return; }   // las del nuevo lote no dependen de lo que haya
+    const d=disponible(it.id,it.varSeleccionada), n=Math.min(it.qty,d);
     if(n<it.qty) bajo=true; if(n>0) cart.push({...it,qty:n}); });
   if(bajo){ renderCart(); showToast('Ajustamos tu carrito: algunas tallas ya no tienen tantas unidades'); }
 }
 const AGOTADAS={};   // (antes se escribían a mano; ahora manda el inventario)
-const agotada=(id,t)=>!!t&&(INV[id]?disponible(id,t)<=0:(AGOTADAS[id]||[]).includes(tallaDe(t)));
-const btnAgot=(id,t)=>agotada(id,t)?` class="agot" disabled aria-label="Talla ${t}, agotada" title="Agotada"`:'';
+// Paula, 2026-12-16: lo agotado ya no se bloquea. Se vende igual y se despacha nuevamente en LOTE_DIAS días (nuevo lote).
+// El cliente ve el «Aviso de disponibilidad» y debe marcar la casilla antes de agregarlo; en la hoja llega con
+// «· AGOTADA, DESPACHO EN 10 DÍAS» para que no se despache antes de tiempo.
+const LOTE_DIAS=10, LOTE_TXT=` · AGOTADA, DESPACHO EN ${LOTE_DIAS} DÍAS`;
+const sinStock=(id,t)=>!!t&&(INV[id]?disponible(id,t)<=0:(AGOTADAS[id]||[]).includes(tallaDe(t)));
+const agotada=()=>false;   // nada queda bloqueado (las sugerencias de «otro modelo sí la tiene» dejan de salir)
+const btnAgot=(id,t)=>sinStock(id,t)?` class="lote" aria-label="Talla ${t}, agotada: se despacha en ${LOTE_DIAS} días"`:'';
+const tallaBtn=(id,t)=>sinStock(id,t)?`${t}<small>${LOTE_DIAS} días</small>`:t;
 // Aviso en rojo bajo las tallas: «S y M agotadas · Quedan L y XL» (vacío si no hay agotadas)
 const yLista=(a,y=' y ')=>a.length>1?a.slice(0,-1).join(', ')+y+a[a.length-1]:a.join('');
-const notaAgot=(id,ops)=>{ const ag=ops.filter(o=>agotada(id,o)), hay=ops.filter(o=>!agotada(id,o));
-  return !ag.length?'':!hay.length?'Agotada en todas las tallas':`${yLista(ag)} ${ag.length>1?'agotadas':'agotada'} · Quedan ${yLista(hay)}`; };
+const notaAgot=(id,ops)=>{ const ag=ops.filter(o=>sinStock(id,o));
+  return !ag.length?'':ag.length===ops.length?`Todas las tallas agotadas · se despachan nuevamente en ${LOTE_DIAS} días`
+    :ag.length>1?`Tallas ${yLista(ag)}: agotadas · se despachan nuevamente en ${LOTE_DIAS} días`:`Talla ${ag[0]}: agotada · se despacha nuevamente en ${LOTE_DIAS} días`; };
+// ¿Lo que está elegido en la página sale del nuevo lote? (talla agotada, o más unidades de las que quedan)
+function eligioLote(){
+  if(!pp||!pp.vars) return false;
+  const falta=(id,t,q)=>!!t&&!!INV[id]&&disponible(id,'Talla '+t)<q;
+  if(pp.vars.some((v,k)=>INV[v.id]&&falta(v.id,pp.sel[k],pp.modo===2?1:pp.q))) return true;
+  return pp.modo===2&&!!pp.otra&&falta(pp.otra,pp.otraT,1);
+}
+function avisoLote(){
+  const box=document.getElementById('ppLote'); if(!box) return;
+  const si=eligioLote(); box.hidden=!si; if(!si){ box.classList.remove('falta'); const c=document.getElementById('ppLoteOk'); if(c) c.checked=false; }
+  const d=document.getElementById('ppDesp'); if(d){ d.textContent=si?`📦 Despacho en ${LOTE_DIAS} días (talla agotada)`:'📦 Despacho en 1 a 2 días hábiles'; d.classList.toggle('lote',si); }
+}
 // Si una prenda no tiene la talla, se sugiere la misma prenda de otro modelo que sí la tenga
 // (cualquier suéter + cualquier pantalón = pijama completa a $87.000). Paula, 2026-12-08.
 // modo: 'prod' = página de la prenda · 'combo' = pijama completa · 'otra' = selector de la otra prenda
@@ -2810,14 +2850,15 @@ function openProduct(id,sinHistorial){
           <div><img src="${p.pants.foto}" alt="" style="object-position:50% 55%"><span><b>${p.pants.n}</b>${fmt(p.pants.p)} por separado</span></div></div>`:''}
         ${ppPromo(p)}
         ${vars.map((v,k)=>`<div><div class="pp-var-lbl">${v.lbl}${v.medidas?`<a onclick="document.getElementById('ppMedidas').scrollIntoView({behavior:'smooth',block:'center'})">¿Qué talla soy?</a>`:''}</div>
-          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false"${btnAgot(v.id,o)} onclick="ppSel(${k},'${o}',this)">${o}</button>`).join('')}</div>${notaAgot(v.id,v.ops)?`<div class="pp-agot-nota">${notaAgot(v.id,v.ops)}</div>${pij?sugAgot(v.id,combo?'combo':'prod',combo?p.pants.id:0):''}`:''}</div>`).join('')}
+          <div class="pp-vars" id="ppVar${k}" role="group" aria-label="${v.lbl}">${v.ops.map(o=>`<button type="button" aria-pressed="false"${btnAgot(v.id,o)} onclick="ppSel(${k},'${o}',this)">${v.id?tallaBtn(v.id,o):o}</button>`).join('')}</div>${notaAgot(v.id,v.ops)?`<div class="pp-agot-nota">${notaAgot(v.id,v.ops)}</div>${pij?sugAgot(v.id,combo?'combo':'prod',combo?p.pants.id:0):''}`:''}</div>`).join('')}
+        <div class="pp-lote" id="ppLote" hidden role="alert"><div class="pp-lote-hd"><span class="pp-lote-i">i</span>Aviso de disponibilidad</div><div class="pp-lote-bd"><p style="margin-top:0">Se despacha nuevamente en <b>${LOTE_DIAS} días</b>, con el nuevo lote. Si llevas otros productos en el mismo pedido, se envía todo junto.</p><label class="pp-lote-ok"><input type="checkbox" id="ppLoteOk" onchange="document.getElementById('ppLote').classList.remove('falta')"><span>Entiendo que mi pedido se despacha en ${LOTE_DIAS} días.</span></label></div></div>
         <div class="pp-acc"><div class="pp-cant"><button type="button" aria-label="Menos" onclick="ppQ(-1)">−</button><span id="ppQty">1</span><button type="button" aria-label="Más" onclick="ppQ(1)">+</button></div>
           <button class="pp-btn add" id="ppAdd" type="button" onclick="ppAgregar(false)">Agregar<span class="pp-lg"> al carrito</span></button>
           <button class="pp-btn buy" type="button" onclick="ppAgregar(true)">Comprar<span class="pp-lg"> ahora</span></button></div>
         <div class="pp-conf">
           <div>🚚 Envío gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</div>
           <div>💵 Pago contraentrega</div>
-          <div>📦 Despacho en 1 a 2 días hábiles</div>
+          <div id="ppDesp">📦 Despacho en 1 a 2 días hábiles</div>
           <div>🛡️ Garantía por defectos de fábrica</div>
         </div>
       </div>
@@ -2844,6 +2885,7 @@ function ppSel(k,o,btn){
   pp.sel[k]=o;
   const g=document.getElementById('ppVar'+k); g.classList.remove('falta');
   g.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  avisoLote();
 }
 // Promo bien visible en la página del producto (Paula, 2026-12-08): dos tarjetas con casilla.
 // Peluche: «1 peluche» o «2 peluches» (al marcar 2 aparece para escoger el 2.º, de cualquier modelo).
@@ -2867,7 +2909,7 @@ function ppPromo(p){
     ${tarjeta(1,'Solo el '+(p.tipo==='top'?'suéter':'pantalón'),fmt(p.p),'','')}
     ${tarjeta(2,'Pijama completa',fmt(combo.p),`<div class="pp-comp-s">El ${nom} te sale a <b>${fmt(combo.p-p.p)}</b></div>`,'AHORRAS '+fmt(combo.o-combo.p))}</div>
     <div class="pp-seg" id="ppSeg" hidden><div class="pp-seg-t">Elige tu ${nom} · <b id="ppSegN">${def.n}</b></div>${fila(otras.map(x=>({id:x.id,img:x.foto,pos:x.pos,n:x.modelo})),'ppOtraSel',def.id)}
-      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false"${btnAgot(def.id,t)} onclick="ppOtraTalla('${t}',this)">${t}</button>`).join('')}</div><div class="pp-agot-nota" id="ppOtraNota"${notaAgot(def.id,TALLAS)?'':' hidden'}>${notaAgot(def.id,TALLAS)}</div><div id="ppOtraSug">${sugAgot(def.id,'otra')}</div></div>`;
+      <div class="pp-seg-t">Talla del ${nom}</div><div class="pp-vars" id="ppOtraT" role="group" aria-label="Talla del ${nom}">${TALLAS.map(t=>`<button type="button" aria-pressed="false"${btnAgot(def.id,t)} onclick="ppOtraTalla('${t}',this)">${tallaBtn(def.id,t)}</button>`).join('')}</div><div class="pp-agot-nota" id="ppOtraNota"${notaAgot(def.id,TALLAS)?'':' hidden'}>${notaAgot(def.id,TALLAS)}</div><div id="ppOtraSug">${sugAgot(def.id,'otra')}</div></div>`;
 }
 function ppMarcar(cont,btn){ cont.querySelectorAll('button').forEach(b=>{ const on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
 function ppModo(m){
@@ -2875,6 +2917,7 @@ function ppModo(m){
   info.querySelectorAll('.pp-comp-op').forEach((b,k)=>{ const on=k===m-1; b.classList.toggle('sel',on); b.setAttribute('aria-checked',on); });
   info.classList.toggle('pp-dos',m===2);
   document.getElementById('ppSeg').hidden=m!==2;
+  setTimeout(avisoLote);
   document.getElementById('ppAdd').innerHTML=m===2?'Agregar los 2':'Agregar<span class="pp-lg"> al carrito</span>';
   if(!esPij(pp.p)&&m===2&&!document.getElementById('ppSegV')){ const x=porId(pp.seg); if(x.variantes&&x.variantes.length) ppSegSel(pp.seg,document.querySelector('#ppSeg .pp-seg-fila button.on')); }
   if(esPij(pp.p)){
@@ -2891,14 +2934,13 @@ function ppSegSel(id,btn){
 function ppOtraSel(id,btn){
   pp.otra=id; ppMarcar(btn.parentElement,btn); document.getElementById('ppSegN').textContent=porId(id).n;
   // Las tallas agotadas cambian según la prenda elegida; si la talla ya marcada está agotada, se desmarca
-  if(agotada(id,pp.otraT)) pp.otraT=null;
-  document.querySelectorAll('#ppOtraT button').forEach(b=>{ const t=b.textContent, ag=agotada(id,t);
-    b.disabled=ag; b.classList.toggle('agot',ag); ag?b.setAttribute('aria-label','Talla '+t+', agotada'):b.removeAttribute('aria-label'); b.title=ag?'Agotada':'';
-    if(ag){ b.classList.remove('on'); b.setAttribute('aria-pressed',false); } });
+  document.querySelectorAll('#ppOtraT button').forEach(b=>{ const t=b.firstChild.textContent, lo=sinStock(id,t);
+    b.innerHTML=tallaBtn(id,t); b.classList.toggle('lote',lo); lo?b.setAttribute('aria-label',`Talla ${t}, agotada: se despacha en ${LOTE_DIAS} días`):b.removeAttribute('aria-label'); });
+  avisoLote();
   const nota=document.getElementById('ppOtraNota'); if(nota){ nota.textContent=notaAgot(id,TALLAS); nota.hidden=!nota.textContent; }
   const sug=document.getElementById('ppOtraSug'); if(sug) sug.innerHTML=sugAgot(id,'otra');
 }
-function ppOtraTalla(t,btn){ pp.otraT=t; const g=btn.parentElement; g.classList.remove('falta'); ppMarcar(g,btn); }
+function ppOtraTalla(t,btn){ pp.otraT=t; const g=btn.parentElement; g.classList.remove('falta'); ppMarcar(g,btn); avisoLote(); }
 // Revisa y agrega «los 2» (devuelve false si falta algo por elegir)
 function ppAgregarDos(){
   const {p,sel}=pp, conVar=(x,v)=>({...x,varSeleccionada:v,n:x.n+' · '+v});
@@ -2919,9 +2961,12 @@ function ppAgregarDos(){
   addToCart(conVar(o,'Talla '+pp.otraT),1);
   return true;
 }
-function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; }
+function ppQ(d){ pp.q=Math.max(1,pp.q+d); document.getElementById('ppQty').textContent=pp.q; avisoLote(); }
 function ppAgregar(comprar){
   const {p,vars,sel,q}=pp;
+  if(eligioLote()&&!document.getElementById('ppLoteOk').checked){   // talla agotada: primero debe aceptar los 10 días
+    const b=document.getElementById('ppLote'); b.classList.remove('falta'); void b.offsetWidth; b.classList.add('falta');
+    b.scrollIntoView({behavior:'smooth',block:'center'}); showToast(`Marca la casilla: tu pedido se despacha en ${LOTE_DIAS} días`); return; }
   if(pp.modo===2){ if(ppAgregarDos()&&comprar){ closeProduct(); openCo(false); } return; }
   const falta=vars.findIndex((v,k)=>!sel[k]);
   if(falta>=0){ const g=document.getElementById('ppVar'+falta); g.classList.add('falta'); g.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Elige: '+vars[falta].lbl.toLowerCase()); return; }
@@ -3047,16 +3092,19 @@ function quickAdd(id){
 
 // CART
 // Cada variante es un renglón distinto del carrito
-const cartKey=p=>p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id);
+const cartKey=p=>(p.varSeleccionada?p.id+'-'+p.variantes.indexOf(p.varSeleccionada):String(p.id))+(p.lote?'-lote':'');
 // ¿Alcanza el inventario? (lista de [prenda, cantidad]); avisa y devuelve false si no
 function hayStock(lista){
+  return true;   // Paula, 2026-12-16: lo que no alcance sale del nuevo lote (addToCart lo separa y lo marca)
   for(const [x,q] of lista){ const d=disponible(x.id,x.varSeleccionada);
     if(d<q){ showToast(d<=0?`${x.n}: agotada`:`${x.n}: solo ${d===1?'queda 1':'quedan '+d}`); return false; } }
   return true;
 }
 function addToCart(p,q,sinEvento){
-  if(agotada(p.id,p.varSeleccionada)){ showToast('Esa talla está agotada'); return; }
-  if(!hayStock([[p,q]])) return;
+  if(!p.lote&&p.varSeleccionada&&INV[p.id]){   // lo que no alcance del inventario va aparte, como «nuevo lote»
+    const d=Math.max(0,disponible(p.id,p.varSeleccionada));
+    if(d<q){ const lo={...p,lote:true,n:p.n+LOTE_TXT}; if(d>0){ addToCart(p,d,true); } addToCart(lo,q-d,sinEvento); return; }
+  }
   const key=cartKey(p);
   const ex=cart.find(i=>i.key===key);
   ex?ex.qty+=q:cart.push({...p,key,qty:q});
@@ -3086,7 +3134,7 @@ function cpElegirVar(k){ const x=porId(cpElegir.id), v=x.variantes[k]; cpElegir.
 function removeItem(key){cart=cart.filter(i=>i.key!==key);renderCart();}
 function changeQ(key,d){
   const it=cart.find(i=>i.key===key);if(!it)return;
-  if(d>0&&disponible(it.id,it.varSeleccionada)<d){ showToast('No hay más unidades en esa talla'); return; }
+  if(d>0&&!it.lote&&disponible(it.id,it.varSeleccionada)<d){ showToast(`No hay más unidades en esa talla. Agrégala desde el producto: se despacha en ${LOTE_DIAS} días`); return; }
   it.qty+=d;it.qty<=0?removeItem(key):renderCart();
 }
 const PIJ_COMBO_PRICE  = 87000;   // suéter + pantalón (Paula, 2026-12-12: de vuelta a $87.000; estuvo un rato en $99.000; suéter de vuelta a $45.000, envío gratis desde $120.000)
@@ -3206,7 +3254,7 @@ function renderCart(){
     <div class="ci">
       <div class="ci-emoji"><span style="font-size:36px">${it.e}</span></div>
       <div class="ci-info">
-        <div class="ci-name">${it.n}</div>
+        <div class="ci-name">${it.lote?it.n.replace(LOTE_TXT,''):it.n}${it.lote?`<br><span class="ci-lote">Agotada · se despacha en ${LOTE_DIAS} días</span>`:''}</div>
         <div class="ci-cat">${it.c||'Órgano de peluche'}</div>
         <div class="ci-price-each">Precio unitario: <b>${fmt(it.p)}</b></div>
         <div class="ci-row">
@@ -3617,7 +3665,7 @@ function guardarCarrito(){
   if(!carritoListo) return;
   try{
     if(!cart.length){ localStorage.removeItem(CARRITO_KEY); return; }
-    localStorage.setItem(CARRITO_KEY, JSON.stringify({t:Date.now(), items:cart.map(i=>({id:i.id, v:i.varSeleccionada||null, q:i.qty}))}));
+    localStorage.setItem(CARRITO_KEY, JSON.stringify({t:Date.now(), items:cart.map(i=>({id:i.id, v:i.varSeleccionada||null, q:i.qty, l:i.lote?1:0}))}));
   }catch(e){}
 }
 function recuperarCarrito(){
@@ -3625,10 +3673,12 @@ function recuperarCarrito(){
     const g=JSON.parse(localStorage.getItem(CARRITO_KEY)||'null');
     if(!g||!Array.isArray(g.items)||Date.now()-g.t>7*864e5){ localStorage.removeItem(CARRITO_KEY); return; }
     const items=[];
-    g.items.forEach(({id,v,q})=>{
+    g.items.forEach(({id,v,q,l})=>{
       const p=porId(id)||(typeof MAYA!=='undefined'&&MAYA.find(x=>x.id===id)); if(!p||!(q>0)) return;
       if(v && !(p.variantes||[]).includes(v)) return;   // talla/color que ya no existe
-      const it=v?{...p,varSeleccionada:v,n:p.n+' · '+v}:{...p};
+      const it0=v?{...p,varSeleccionada:v,n:p.n+' · '+v}:{...p};
+      const it=l?{...it0,lote:true,n:it0.n+LOTE_TXT}:it0;
+      if(l){ const n=Math.min(q,20); items.push({...it,key:cartKey(it),qty:n}); return; }   // nuevo lote: no depende del inventario
       // talla agotada o con menos unidades de las guardadas: se ajusta a lo que hay (cuenta lo ya recuperado)
       const prev=cart; cart=items; const d=disponible(id,v); cart=prev;
       const n=Math.min(q,20,d); if(!(n>0)) return;
