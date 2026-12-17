@@ -1017,6 +1017,8 @@ h1 .c-navy{color:var(--navy);}
 .cp-items::-webkit-scrollbar{width:4px;}
 .cp-items::-webkit-scrollbar-track{background:transparent;}
 .cp-items::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+/* Pantallas bajas (iPhone SE): la lista siempre deja ver ~2 productos; si no cabe todo, se desliza el carrito completo */
+@media (max-height:740px){ .cpanel{overflow-y:auto;} .cp-items{flex:1 0 210px;} }
 
 .cp-empty{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -4269,6 +4271,8 @@ function medDebajo(id){ const m=MED_ORG[id]; return (m&&MED_OP==='d')?`<div clas
     cart.forEach(function(it,i){ var f=fotoDe(it), b=fichas[i] && fichas[i].querySelector('.ci-emoji'); if(b && f) b.innerHTML='<img class="ci-foto" src="'+f+'" alt="'+it.n+'">'; });
     sinEmojis(document.getElementById('cpanel')); };
   sinEmojis(document.getElementById('cpanel'));
+  // El carrito guardado se recupera antes de llegar aquí (sin fotos): se vuelve a pintar ya con fotos (Paula, 2026-12-17: se veía el cuadro azul vacío)
+  if(cart.length) renderCart();
 })();
 // Vista previa: estética del botón flotante del carrito (?boton=a|b|c|d)
 (function(){ var b=new URLSearchParams(location.search).get('boton');
@@ -4363,7 +4367,7 @@ document.getElementById('colCerrar').addEventListener('click',cerrarColeccion);
 document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#c-"]'); if(!a) return; e.preventDefault(); abrirColeccion(a.getAttribute('href').slice(3)); });
 // Enlaces que llegan con una colección (?cat=pijamas, #c-organos): la abre al entrar.
 // organosdepeluche.sustanciap.com y pijamas.sustanciap.com redirigen aquí (sitio/vercel.json). Paula, 2026-12-08.
-(function(){ var c=new URLSearchParams(location.search).get('cat')||(location.hash.indexOf('#c-')===0?location.hash.slice(3):'');
+(function(){ var c=new URLSearchParams(location.search).get('cat')||(location.hash.indexOf('#c-')===0?location.hash.slice(3):location.hash==='#maya'?'maya':''); // #maya: enlace viejo del anuncio de la pañoleta (Meta)
   if(!NOMBRE_COL[c]) return;
   // Espera a que la página termine de cargar (las animaciones recalculan y la devolvían arriba)
   if('scrollRestoration' in history) history.scrollRestoration='manual';
