@@ -4381,5 +4381,39 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 <script src="prueba/tiempos-coordinadora.js?v=1796551028"></script>
 <script src="prueba/cobertura.js?v=1796701375"></script>
 <script src="prueba/galeria.js?v=1796761627"></script>
+<!-- AVISO NAVIDAD (Paula, 2026-12-20): sale al entrar, una vez por visita. Quitar después de Navidad. -->
+<style>
+.nav-ov{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(1,33,101,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+.nav-ov[hidden]{display:none;}
+.nav-box{width:100%;max-width:380px;background:var(--white);border-radius:var(--r-lg);padding:30px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(1,33,101,.35);font-family:'Nunito',sans-serif;}
+.nav-ico{font-size:46px;line-height:1;}
+.nav-tag{margin-top:12px;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-acc-d);}
+.nav-box h2{margin-top:6px;font-size:24px;line-height:1.2;font-weight:900;color:var(--navy);}
+.nav-box p{margin-top:10px;font-size:16px;line-height:1.5;font-weight:700;color:var(--muted);}
+.nav-box p b{color:var(--navy);font-weight:900;}
+.nav-ok{margin-top:22px;width:100%;min-height:50px;border:none;border-radius:var(--r-pill);background:var(--green);color:var(--white);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;}
+.nav-ok:active{background:var(--green-d);}
+</style>
+<div class="nav-ov" id="navOv" role="dialog" aria-modal="true" aria-labelledby="navTit" hidden>
+  <div class="nav-box">
+    <div class="nav-ico" aria-hidden="true">🎄</div>
+    <div class="nav-tag">Aviso de Navidad</div>
+    <h2 id="navTit">Tu pedido llega después de Navidad</h2>
+    <p>En este momento, <b>todos los pedidos que realices serán entregados después de Navidad.</b></p>
+    <button type="button" class="nav-ok" id="navOk">Entendido</button>
+  </div>
+</div>
+<script>
+(function(){
+  var ov=document.getElementById('navOv'), k='avisoNavidad2026';
+  try{ if(sessionStorage.getItem(k)) return; }catch(e){}
+  ov.hidden=false;
+  function cerrar(){ ov.hidden=true; try{ sessionStorage.setItem(k,'1'); }catch(e){} }
+  document.getElementById('navOk').onclick=cerrar;
+  ov.addEventListener('click',function(e){ if(e.target===ov) cerrar(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) cerrar(); });
+})();
+</script>
+<!-- FIN AVISO NAVIDAD -->
 </body>
 </html>
