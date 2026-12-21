@@ -4381,7 +4381,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 <script src="prueba/tiempos-coordinadora.js?v=1796551028"></script>
 <script src="prueba/cobertura.js?v=1796701375"></script>
 <script src="prueba/galeria.js?v=1796761627"></script>
-<!-- AVISO NAVIDAD (Paula, 2026-12-20): sale al entrar, una vez por visita. Quitar después de Navidad. -->
+<!-- AVISO NAVIDAD (Paula, 2026-12-20): sale CADA vez que alguien entra o recarga la tienda (Paula, 2026-12-21). Quitar después de Navidad. -->
 <style>
 .nav-ov{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(1,33,101,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
 .nav-ov[hidden]{display:none;}
@@ -4405,10 +4405,9 @@ document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="
 </div>
 <script>
 (function(){
-  var ov=document.getElementById('navOv'), k='avisoNavidad2026';
-  try{ if(sessionStorage.getItem(k)) return; }catch(e){}
+  var ov=document.getElementById('navOv');
   ov.hidden=false;
-  function cerrar(){ ov.hidden=true; try{ sessionStorage.setItem(k,'1'); }catch(e){} }
+  function cerrar(){ ov.hidden=true; }
   document.getElementById('navOk').onclick=cerrar;
   ov.addEventListener('click',function(e){ if(e.target===ov) cerrar(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) cerrar(); });
